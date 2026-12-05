@@ -1137,10 +1137,13 @@
       activeTab: 'cards',
       reviewStep: 0,
       reviewWordKey: null,
-      examWIdx: 0,
       examWPassed: 0,
-      examVIdx: 0,
       examVPassed: 0,
+      examWPool: null,
+      examVPool: null,
+      examWPoolIdx: 0,
+      examVPoolIdx: 0,
+      examBuiltForLvl: null,
       listenedPodcasts: [],
       reviewedWords: [],
 
@@ -1692,7 +1695,7 @@
       return cleaned.split(' ').map(w => NUM_WORDS[w] || w).join(' ');
     }
 
-    function evaluateSpeech(spokenRaw, target, keywords, resultEl) {
+    function evaluateSpeech(spokenRaw, target, keywords, resultEl, threshold) {
       const spokenNorm = normalizeText(spokenRaw);
       const targetNorm = normalizeText(target);
       if (!spokenNorm) {
@@ -1709,7 +1712,8 @@
       const score = validKeywords.length
         ? Math.round((matched.length / validKeywords.length) * 100)
         : (spokenNorm === targetNorm ? 100 : 0);
-      const passed = spokenNorm === targetNorm || score >= 75;
+      const passThreshold = Number.isFinite(threshold) ? threshold : 75;
+      const passed = spokenNorm === targetNorm || score >= passThreshold;
 
       if (resultEl) {
         resultEl.classList.remove('hidden');
@@ -1899,10 +1903,10 @@
         cardProgress: state.cardProgress,
         customCards: state.customCards,
         unlockedIdx: state.unlockedIdx,
-        examWIdx: state.examWIdx,
         examWPassed: state.examWPassed,
-        examVIdx: state.examVIdx,
         examVPassed: state.examVPassed,
+        examWPoolIdx: state.examWPoolIdx,
+        examVPoolIdx: state.examVPoolIdx,
         listenedPodcasts: state.listenedPodcasts,
         reviewedWords: state.reviewedWords,
         reviewStep: state.reviewStep,
@@ -1936,10 +1940,10 @@
         ? p.customCards.filter(c => c && typeof c.es === 'string' && c.id)
         : [];
       if (Number.isInteger(p.unlockedIdx)) state.unlockedIdx = Math.max(0, Math.min(LEVELS.length - 1, p.unlockedIdx));
-      if (Number.isInteger(p.examWIdx)) state.examWIdx = Math.max(0, p.examWIdx);
       if (Number.isInteger(p.examWPassed)) state.examWPassed = Math.max(0, p.examWPassed);
-      if (Number.isInteger(p.examVIdx)) state.examVIdx = Math.max(0, p.examVIdx);
       if (Number.isInteger(p.examVPassed)) state.examVPassed = Math.max(0, p.examVPassed);
+      if (Number.isInteger(p.examWPoolIdx)) state.examWPoolIdx = Math.max(0, p.examWPoolIdx);
+      if (Number.isInteger(p.examVPoolIdx)) state.examVPoolIdx = Math.max(0, p.examVPoolIdx);
       if (Array.isArray(p.listenedPodcasts)) state.listenedPodcasts = p.listenedPodcasts.filter(id => typeof id === 'string');
       if (Array.isArray(p.reviewedWords)) state.reviewedWords = p.reviewedWords.filter(id => typeof id === 'string');
       state.reviewStep = p.reviewStep === 1 ? 1 : 0;
@@ -1956,14 +1960,6 @@
         };
       }
       if (p.pair === 'tr' || p.pair === 'en') state.pair = p.pair;
-
-      const exam = EXAMS[LEVELS[state.unlockedIdx]];
-      if (exam) {
-        state.examWPassed = Math.min(state.examWPassed, exam.written.length);
-        state.examVPassed = Math.min(state.examVPassed, exam.voice.length);
-        state.examWIdx = Math.min(state.examWIdx, Math.max(0, exam.written.length - 1));
-        state.examVIdx = Math.min(state.examVIdx, Math.max(0, exam.voice.length - 1));
-      }
     }
 
     function resetLearningProgress() {
@@ -1972,10 +1968,13 @@
       state.unlockedIdx = 0;
       state.selectedLevel = 'Kümülatif';
       state.currentIdx = 0;
-      state.examWIdx = 0;
       state.examWPassed = 0;
-      state.examVIdx = 0;
       state.examVPassed = 0;
+      state.examWPool = null;
+      state.examVPool = null;
+      state.examWPoolIdx = 0;
+      state.examVPoolIdx = 0;
+      state.examBuiltForLvl = null;
       state.listenedPodcasts = [];
       state.reviewedWords = [];
       state.reviewStep = 0;
@@ -2708,28 +2707,60 @@
     }
 
     // ================= EXAM TAB =================
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Builds a shuffled mixed pool drawn from the current level and all lower levels
+    // that have an exam (e.g. C1 has none, so it falls back to A0–B2).
+    function buildExamPool(curLvl) {
+      const upto = LEVELS.indexOf(curLvl);
+      const levels = upto >= 0 ? LEVELS.slice(0, upto + 1).filter(l => EXAMS[l]) : [];
+      const wPool = [], vPool = [];
+      levels.forEach(l => {
+        (EXAMS[l].written || []).forEach(q => wPool.push({ lvl: l, q }));
+        (EXAMS[l].voice || []).forEach(q => vPool.push({ lvl: l, q }));
+      });
+      shuffle(wPool);
+      shuffle(vPool);
+      state.examWPool = wPool;
+      state.examVPool = vPool;
+      state.examBuiltForLvl = curLvl;
+    }
+
     function renderExam() {
       const curLvl = LEVELS[state.unlockedIdx];
       const nextLvl = LEVELS[state.unlockedIdx + 1];
-      const exam = EXAMS[curLvl];
       document.getElementById('examTitle').textContent = `${curLvl}${isEn() ? ' Final Exam' : ' Final Sınavı'}`;
       document.getElementById('examSubtitle').textContent = nextLvl
         ? (isEn() ? `Pass both written and speaking exams to unlock ${nextLvl}.` : `${nextLvl} kilidini açmak için Yazılı ve Sesli testleri %100 geçmelisin.`)
         : (isEn() ? 'You completed every level!' : 'Tüm seviyeleri tamamladın!');
-      const wTotal = exam.written.length, vTotal = exam.voice.length;
+      if (!state.examWPool || state.examBuiltForLvl !== curLvl) {
+        buildExamPool(curLvl);
+        state.examWPoolIdx = 0;
+        state.examVPoolIdx = 0;
+      }
+      const wPool = state.examWPool, vPool = state.examVPool;
+      const wTotal = wPool.length, vTotal = vPool.length;
+      state.examWPassed = Math.min(state.examWPassed, wTotal);
+      state.examVPassed = Math.min(state.examVPassed, vTotal);
       document.getElementById('examWrittenStatusText').textContent = `${state.examWPassed} / ${wTotal} ${isEn() ? 'Completed' : 'Tamamlandı'}`;
       document.getElementById('examVoiceStatusText').textContent = `${state.examVPassed} / ${vTotal} ${isEn() ? 'Completed' : 'Tamamlandı'}`;
       const wDone = state.examWPassed >= wTotal, vDone = state.examVPassed >= vTotal;
       document.getElementById('examWrittenPanel').classList.toggle('hidden', wDone);
       document.getElementById('examVoicePanel').classList.toggle('hidden', vDone);
       if (!wDone) {
-        document.getElementById('examWIndex').textContent = `${isEn() ? 'Question ' : 'Soru '}${state.examWIdx + 1} / ${wTotal}`;
-        document.getElementById('examWPrompt').textContent = bi(exam.written[state.examWIdx], 'mean');
+        document.getElementById('examWIndex').textContent = `${isEn() ? 'Question ' : 'Soru '}${state.examWPoolIdx + 1} / ${wTotal}`;
+        document.getElementById('examWPrompt').textContent = bi(wPool[state.examWPoolIdx].q, 'mean');
         document.getElementById('examWInput').value = '';
       }
       if (!vDone) {
-        document.getElementById('examVIndex').textContent = `${isEn() ? 'Sentence ' : 'Cümle '}${state.examVIdx + 1} / ${vTotal}`;
-        document.getElementById('examVPrompt').textContent = bi(exam.voice[state.examVIdx], 'mean');
+        document.getElementById('examVIndex').textContent = `${isEn() ? 'Sentence ' : 'Cümle '}${state.examVPoolIdx + 1} / ${vTotal}`;
+        document.getElementById('examVPrompt').textContent = bi(vPool[state.examVPoolIdx].q, 'mean');
         document.getElementById('examVInput').value = '';
       }
       const banner = document.getElementById('examUnlockBanner');
@@ -2744,11 +2775,13 @@
     }
 
     function checkLevelUnlock() {
-      const exam = EXAMS[LEVELS[state.unlockedIdx]];
-      if (state.examWPassed >= exam.written.length && state.examVPassed >= exam.voice.length) {
+      const wTotal = state.examWPool ? state.examWPool.length : 0;
+      const vTotal = state.examVPool ? state.examVPool.length : 0;
+      if (state.examWPassed >= wTotal && state.examVPassed >= vTotal) {
         if (state.unlockedIdx < LEVELS.length - 1) {
           state.unlockedIdx += 1;
-          state.examWIdx = 0; state.examWPassed = 0; state.examVIdx = 0; state.examVPassed = 0;
+          state.examWPoolIdx = 0; state.examWPassed = 0; state.examVPoolIdx = 0; state.examVPassed = 0;
+          state.examWPool = null; state.examVPool = null; state.examBuiltForLvl = null;
           state.selectedLevel = 'Kümülatif';
           document.getElementById('examWFeedback').classList.add('hidden');
           document.getElementById('examVFeedback').classList.add('hidden');
@@ -3523,19 +3556,25 @@
 
     // Exam Listeners
     document.getElementById('restartExamBtn').addEventListener('click', () => {
-      state.examWIdx = 0; state.examWPassed = 0; state.examVIdx = 0; state.examVPassed = 0;
+      state.examWPoolIdx = 0; state.examWPassed = 0; state.examVPoolIdx = 0; state.examVPassed = 0;
+      state.examWPool = null; state.examVPool = null; state.examBuiltForLvl = null;
       document.getElementById('examWFeedback').classList.add('hidden');
       document.getElementById('examVFeedback').classList.add('hidden');
       saveState();
       renderExam();
     });
     document.getElementById('examWListenBtn').addEventListener('click', () => {
-      const exam = EXAMS[LEVELS[state.unlockedIdx]];
-      const q = exam && exam.written[state.examWIdx];
-      if (q) speakSpanish(q.es);
+      const curLvl = LEVELS[state.unlockedIdx];
+      if (!state.examWPool || state.examBuiltForLvl !== curLvl) { buildExamPool(curLvl); state.examWPoolIdx = 0; state.examVPoolIdx = 0; }
+      const item = state.examWPool && state.examWPool[state.examWPoolIdx];
+      if (item) speakSpanish(item.q.es);
     });
     document.getElementById('examWSubmitBtn').addEventListener('click', () => {
-      const exam = EXAMS[LEVELS[state.unlockedIdx]], q = exam.written[state.examWIdx];
+      const curLvl = LEVELS[state.unlockedIdx];
+      if (!state.examWPool || state.examBuiltForLvl !== curLvl) { buildExamPool(curLvl); state.examWPoolIdx = 0; state.examVPoolIdx = 0; }
+      const item = state.examWPool && state.examWPool[state.examWPoolIdx];
+      if (!item) return;
+      const q = item.q;
       const fb = document.getElementById('examWFeedback');
       fb.classList.remove('hidden');
       const userNorm = normalizeText(document.getElementById('examWInput').value);
@@ -3544,7 +3583,7 @@
         fb.className = 'rounded-xl p-3 text-xs font-semibold fb-ok';
         fb.textContent = isEn() ? '✅ Correct!' : '✅ Doğru!';
         state.examWPassed += 1;
-        if (state.examWIdx < exam.written.length - 1) state.examWIdx += 1;
+        if (state.examWPoolIdx < state.examWPool.length - 1) state.examWPoolIdx += 1;
         logDailyAction('reviews');
         saveState();
         renderCoachAndHeader();
@@ -3563,10 +3602,14 @@
       );
     });
     document.getElementById('examVCheckBtn').addEventListener('click', () => {
-      const exam = EXAMS[LEVELS[state.unlockedIdx]], vq = exam.voice[state.examVIdx];
-      if (evaluateSpeech(document.getElementById('examVInput').value, vq.es, vq.kw, document.getElementById('examVFeedback'))) {
+      const curLvl = LEVELS[state.unlockedIdx];
+      if (!state.examVPool || state.examBuiltForLvl !== curLvl) { buildExamPool(curLvl); state.examWPoolIdx = 0; state.examVPoolIdx = 0; }
+      const item = state.examVPool && state.examVPool[state.examVPoolIdx];
+      if (!item) return;
+      const vq = item.q;
+      if (evaluateSpeech(document.getElementById('examVInput').value, vq.es, vq.kw, document.getElementById('examVFeedback'), 85)) {
         state.examVPassed += 1;
-        if (state.examVIdx < exam.voice.length - 1) state.examVIdx += 1;
+        if (state.examVPoolIdx < state.examVPool.length - 1) state.examVPoolIdx += 1;
         logDailyAction('speaks');
         saveState();
         renderCoachAndHeader();
