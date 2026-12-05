@@ -1,4 +1,4 @@
-const CACHE_NAME = 'espanol-b2-shell-v1';
+const CACHE_NAME = 'espanol-b2-shell-v2';
 const APP_SHELL = ['./', './index.html', './app.css', './manifest.webmanifest', './pwa-icon.svg'];
 
 self.addEventListener('install', event => {

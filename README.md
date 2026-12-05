@@ -1,6 +1,6 @@
 # Español B2
 
-A Turkish-language, mobile-first Spanish study app. The static app includes level-based flashcards (A0-B2), written and speaking practice, level exams, grammar patterns, Apple Podcasts recommendations and device-local progress.
+A bilingual, mobile-first Spanish study app. On first visit, choose Spanish–Turkish or Spanish–English; change the pair at any time with the language button in the header. The app includes level-based flashcards (A0-B2), written and speaking practice, level exams, grammar patterns, Apple Podcasts recommendations and device-local progress.
 
 ## Publish on GitHub Pages
 
@@ -19,11 +19,11 @@ This project and its Pages site are public. Do not commit credentials or persona
 ## Use on iPhone
 
 - Allow microphone access in Safari when prompted. If live speech recognition is unavailable, use the iOS keyboard dictation button.
-- Use the **Podcast** tab to open level-appropriate shows in Apple Podcasts. Tapping the link hands off to iOS; playback may still require a tap in Apple Podcasts.
-- Flashcard mastery, listened-show markers, exam progress and unlocked levels are stored in that browser on that device. Use **Ayar → Yedeği Kopyala** regularly; browser storage is not a cross-device backup.
+- Use the **Podcasts** tab to open level-appropriate shows in Apple Podcasts. Tapping the link hands off to iOS; playback may still require a tap in Apple Podcasts.
+- Flashcard mastery, listened-show markers, exam progress and unlocked levels are stored in that browser on that device. Browser storage is not a cross-device backup.
 
 ## Data and privacy
 
-There is no application server or account sync. The optional GitHub content writer uses a fine-grained personal access token in the current page session only; the token is not written to local storage and is cleared when the page is closed. Grant only the minimum repository content permission required, and do not use this client-side feature for sensitive repositories.
+There is no application server, account sync, admin page, or browser-side GitHub write capability. The public app cannot change this repository. App content is maintained through authenticated repository commits and published by GitHub Actions. Never put access tokens or other credentials in the app.
 
-The optional app lock only hides the interface on the current device. It is not server-side authentication or encryption.
+The language choice and study progress are saved locally in the browser. The public app does not provide authentication or protect information entered into the device.
