@@ -430,6 +430,21 @@
       body { padding-top: env(safe-area-inset-top, 0); }
       input, select, textarea { font-size: 16px !important; } /* iOS odaklanma zoomunu engelle */
       .seg-btn { padding: 0.62rem 0.8rem; min-height: 46px; font-size: 0.8rem; }
+      /* iOS ses/konuşma butonları için ≥44px dokunma hedefi */
+      #logicMicBtn, #logicSpeakBtn,
+      #examVMicBtn, #examVCheckBtn, #examWListenBtn,
+      #quizMicBtn, #quizSpeakTargetBtn,
+      #rpMicBtn, #micMainBtn, #shadowMicBtn,
+      #speakFrontBtn, #speakBackBtn, #listenSceneBtn,
+      #reviewListenBtn, #reviewSentenceMicBtn,
+      #coachSpeakBtn, #coachDueBtn, #coachPronBtn,
+      #settingsBtn, #changeLanguageBtn, #accountBtn,
+      #speechRateSelect, #coachOpenRoadmapBtn {
+        min-height: 46px;
+        min-width: 44px;
+      }
+      #logicMicBtn, #logicSpeakBtn { padding: 0.5rem 0.85rem !important; }
+      #settingsBtn, #changeLanguageBtn, #accountBtn { padding: 0.5rem 0.75rem !important; }
     }
 
   </style>
