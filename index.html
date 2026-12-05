@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Español B2" />
+  <title>Español B2 — Kişisel PWA & GitHub Koçu</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+      overflow-x: hidden;
+    }
+    .glass {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .card-flip { perspective: 1000px; cursor: pointer; }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 235px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-back { transform: rotateY(180deg); }
+    @keyframes pulseRing {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .recording-pulse { animation: pulseRing 1.3s infinite; }
+    .tab-bar { padding-bottom: max(0.6rem, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+  <!-- LOGIN / LOCK OVERLAY -->
+  <div id="authOverlay" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center px-4 hidden">
+    <div class="w-full max-w-sm glass rounded-3xl p-6 space-y-4 border border-indigo-500/30 shadow-2xl">
+      <div class="text-center space-y-1">
+        <span class="text-3xl">🔐</span>
+        <h2 id="authTitle" class="text-lg font-extrabold text-white">Kişisel Giriş</h2>
+        <p id="authDesc" class="text-xs text-slate-400">Uygulamana erişmek için kullanıcı adı ve şifreni gir.</p>
+      </div>
+      <form id="authForm" class="space-y-3">
+        <input id="authUser" type="text" required placeholder="Kullanıcı adı" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        <input id="authPass" type="password" required placeholder="Şifre" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        <p id="authError" class="hidden text-xs text-rose-400 font-semibold text-center"></p>
+        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold">Giriş Yap</button>
+      </form>
+      <p class="text-[11px] text-slate-500 text-center">Bilgiler yalnızca bu cihazda şifreli (SHA-256) saklanır.</p>
+    </div>
+  </div>
+
+  <div class="w-full max-w-md min-h-screen flex flex-col relative pb-24">
+    <!-- Top Header -->
+    <header class="px-4 pt-3.5 pb-3 flex items-center justify-between sticky top-0 z-20 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-lg">🇪🇸</span>
+          <h1 class="text-base font-extrabold tracking-tight text-white">Español B2</h1>
+          <span id="headerLevelBadge" class="px-2 py-0.5 rounded-md bg-indigo-600 text-[10px] font-extrabold text-white">A0</span>
+        </div>
+        <p id="headerSubtext" class="text-[11px] text-slate-400">Aktif Havuz: A0</p>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <select id="speechRateSelect" aria-label="Konuşma hızı" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-200 focus:outline-none">
+          <option value="0.72">🐢 0.72x Yavaş</option>
+          <option value="0.85" selected>🗣️ 0.85x Doğal</option>
+          <option value="0.98">⚡ 0.98x Akıcı</option>
+        </select>
+        <div class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold border border-amber-500/30">
+          🔥 <span id="masteredCount">0</span>/<span id="totalCount">0</span>
+        </div>
+        <button id="lockAppBtn" type="button" title="Kilitle / Çıkış" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 hover:text-white">🔒</button>
+      </div>
+    </header>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-lg max-w-xs text-center"></div>
+
+    <!-- Main -->
+    <main class="flex-1 px-4 py-4 space-y-4">
+
+      <!-- TAB 1: FLASHCARDS -->
+      <section id="tab-cards" class="space-y-3.5">
+        <div id="levelChips" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-800/90 border border-slate-700/60">
+          <button id="modeFlipBtn" type="button" class="py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Kart Çevir (Oku & Dinle)</button>
+          <button id="modeQuizBtn" type="button" class="py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Yaz & Sesle Pratik</button>
+        </div>
+
+        <div id="flipContainer" class="card-flip" role="button" tabindex="0" aria-label="Kartı çevir">
+          <div id="cardInner" class="card-inner">
+            <div class="card-face glass bg-gradient-to-br from-slate-800 to-slate-900">
+              <div class="flex items-center justify-between">
+                <span id="cardCatBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">A0</span>
+                <button id="speakFrontBtn" type="button" class="px-3 py-1.5 rounded-full bg-slate-700/80 hover:bg-slate-600 text-xs font-semibold text-white">🔊 Net Dinle</button>
+              </div>
+              <div class="my-auto text-center space-y-2 py-3">
+                <p id="cardEs" class="text-2xl font-extrabold text-white leading-snug"></p>
+                <p id="cardExampleEs" class="text-sm text-indigo-200/90 italic"></p>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span id="cardIndexLabel">1 / 10</span>
+                <span>Çevirmek için dokun ↻</span>
+              </div>
+            </div>
+            <div class="card-face card-back glass bg-gradient-to-br from-indigo-950/90 to-slate-900 border-indigo-500/30">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Türkçe Anlam</span>
+                <button id="speakBackBtn" type="button" class="px-3 py-1.5 rounded-full bg-slate-700/80 hover:bg-slate-600 text-xs font-semibold text-white">🔊 Tekrar Dinle</button>
+              </div>
+              <div class="my-auto text-center space-y-2 py-3">
+                <p id="cardTr" class="text-2xl font-extrabold text-emerald-300 leading-snug"></p>
+                <p id="cardExampleTr" class="text-sm text-slate-300"></p>
+              </div>
+              <div class="text-center text-xs text-slate-400">Aşağıdan seviyeni işaretle ↓</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="hidden glass rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-indigo-300 uppercase">Türkçeden İspanyolcaya Üret</span>
+            <button id="quizHintBtn" type="button" class="text-xs text-amber-300 underline">İpucu Göster</button>
+          </div>
+          <p id="quizPromptTr" class="text-lg font-bold text-white"></p>
+          <p id="quizHintText" class="hidden text-xs text-amber-300/90 font-mono"></p>
+          <div class="flex gap-2">
+            <input id="quizInput" type="text" placeholder="Yaz veya iPhone klavye 🎙️ ile söyle..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+            <button id="quizMicBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold" title="Sesle söyle">🎙️</button>
+          </div>
+          <div class="flex gap-2">
+            <button id="quizCheckBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold">Kontrol Et</button>
+            <button id="quizSpeakTargetBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold">🔊</button>
+          </div>
+          <div id="quizFeedback" class="hidden rounded-xl p-3 text-sm"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button id="rateHardBtn" type="button" class="py-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold hover:bg-rose-500/25">Zorlandım ↺</button>
+          <button id="rateSkipBtn" type="button" class="py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold hover:bg-slate-700">Sonraki →</button>
+          <button id="rateEasyBtn" type="button" class="py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25">Biliyorum ✓</button>
+        </div>
+
+        <button id="goExamCtaBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold hover:bg-amber-500/25">
+          🏆 Seviyeyi Bitirdin mi? Yazılı + Sesli Final Sınavına Gir →
+        </button>
+      </section>
+
+      <!-- TAB 2: VOICE & ROLEPLAY -->
+      <section id="tab-speak" class="hidden space-y-4">
+        <div class="glass rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="sceneBadge" class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">A0 Sahnesi</span>
+            <button id="nextSceneBtn" type="button" class="text-xs font-semibold text-indigo-300 hover:text-indigo-200">Sonraki Sahne →</button>
+          </div>
+          <h2 id="sceneTitle" class="text-base font-extrabold text-white"></h2>
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70 space-y-1">
+            <p class="text-[11px] font-bold uppercase text-emerald-400">Türkçe Direktif (Bunu İspanyolca Söyle):</p>
+            <p id="sceneDirective" class="text-sm text-slate-100 leading-relaxed"></p>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <button id="toggleTargetBtn" type="button" class="text-indigo-300 underline font-medium">Hedef Cümleyi Göster / Gizle</button>
+            <button id="listenSceneBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold">🔊 Net Dinle</button>
+          </div>
+          <p id="sceneTargetBox" class="hidden p-3 rounded-xl bg-indigo-950/60 border border-indigo-500/30 text-sm font-semibold text-indigo-200"></p>
+        </div>
+
+        <div class="glass rounded-2xl p-4 space-y-3 text-center">
+          <button id="micMainBtn" type="button" class="w-20 h-20 mx-auto rounded-full bg-rose-600 hover:bg-rose-500 text-white text-3xl flex items-center justify-center shadow-lg transition">🎙️</button>
+          <p id="micStatus" class="text-xs text-slate-300 font-medium">Mikrofona basıp konuş veya aşağıdaki kutuda iPhone klavye diktesini kullan</p>
+          <div class="flex gap-2 pt-1">
+            <input id="speakManualInput" type="text" placeholder="Buraya dokun → iPhone klavyesindeki 🎙️ ile konuş..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+            <button id="speakCheckBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Denetle</button>
+          </div>
+          <div id="speakResult" class="hidden text-left rounded-xl p-3 space-y-1.5 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LEVEL EXAM -->
+      <section id="tab-exam" class="hidden space-y-4">
+        <div class="glass rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="examTitle" class="text-base font-extrabold text-white">A0 Final Sınavı</h2>
+              <p id="examSubtitle" class="text-xs text-slate-400">A1 kilidini açmak için Yazılı ve Sesli testleri %100 geçmelisin.</p>
+            </div>
+            <button id="restartExamBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-slate-300">Sıfırla</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs">
+              <p class="font-bold text-slate-300">✍️ Yazılı Test</p>
+              <p id="examWrittenStatusText" class="text-amber-300 mt-0.5">0 / 4 Tamamlandı</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs">
+              <p class="font-bold text-slate-300">🎙️ Sesli Test</p>
+              <p id="examVoiceStatusText" class="text-amber-300 mt-0.5">0 / 3 Tamamlandı</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="examWrittenPanel" class="glass rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-indigo-300">Bölüm 1: Yazılı Sınav</span>
+            <span id="examWIndex" class="text-xs text-slate-400">Soru 1 / 4</span>
+          </div>
+          <p id="examWPrompt" class="text-base font-bold text-white"></p>
+          <input id="examWInput" type="text" placeholder="Tam İspanyolca karşılığını yaz..." class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500" />
+          <button id="examWSubmitBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold">Yazılı Cevabı Onayla</button>
+          <div id="examWFeedback" class="hidden rounded-xl p-3 text-xs"></div>
+        </div>
+
+        <div id="examVoicePanel" class="glass rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-rose-300">Bölüm 2: Sesli Sınav</span>
+            <span id="examVIndex" class="text-xs text-slate-400">Cümle 1 / 3</span>
+          </div>
+          <p id="examVPrompt" class="text-sm font-bold text-white"></p>
+          <div class="flex items-center gap-2">
+            <button id="examVMicBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">🎙️ Konuş</button>
+            <input id="examVInput" type="text" placeholder="Veya klavye 🎙️ diktesi ile söyle..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none" />
+            <button id="examVCheckBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Geç</button>
+          </div>
+          <div id="examVFeedback" class="hidden rounded-xl p-3 text-xs"></div>
+        </div>
+
+        <div id="examUnlockBanner" class="hidden glass rounded-2xl p-4 bg-emerald-950/60 border-emerald-500/40 text-center space-y-2">
+          <p class="text-lg font-extrabold text-emerald-300">🔓 Tebrikler! Yeni Seviye Açıldı!</p>
+          <p id="examUnlockText" class="text-xs text-slate-200"></p>
+        </div>
+      </section>
+
+      <!-- TAB 4: GRAMMAR LOGIC -->
+      <section id="tab-logic" class="hidden space-y-4">
+        <div class="glass rounded-2xl p-4 space-y-3">
+          <h2 class="text-base font-extrabold text-white">Kural Mantığı Motoru</h2>
+          <p class="text-xs text-slate-400">Fiil, özne ve kipi seç; cümlenin mantığını görüp net sesle dinle.</p>
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-300">1. Fiil Seç:</label>
+            <div id="verbButtons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-300">2. Özne (Şahıs Eki):</label>
+            <div id="subjectButtons" class="grid grid-cols-4 gap-1.5"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="polPosBtn" type="button" class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white">Olumlu</button>
+            <button id="polNegBtn" type="button" class="py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Olumsuz (No)</button>
+            <button id="polQBtn" type="button" class="py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Neden?</button>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900 border border-indigo-500/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="logicRuleTag" class="text-[11px] font-mono text-amber-300"></span>
+              <button id="logicSpeakBtn" type="button" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">🔊 Dinle</button>
+            </div>
+            <p id="logicEs" class="text-xl font-extrabold text-white"></p>
+            <p id="logicTr" class="text-sm text-emerald-300"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: GITHUB SYNC & JSON COMMANDS -->
+      <section id="tab-manage" class="hidden space-y-4">
+        <!-- JSON Command Loader + Auto GitHub Writer -->
+        <div class="glass rounded-2xl p-4 space-y-3 border border-indigo-500/30">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-white">⚡ JSON Komut & GitHub Yazıcı</h2>
+            <span id="ghConnBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Bağlı Değil</span>
+          </div>
+          <p class="text-xs text-slate-400">Asistandan aldığın JSON komutunu yapıştır; hem uygulamayı günceller hem de GitHub reponda otomatik yeni dosya oluşturur/yazar.</p>
+          <input id="ghTargetFile" type="text" value="data/paket_01.json" placeholder="GitHub dosya yolu (ör. data/paket_01.json)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200" />
+          <textarea id="jsonBox" rows="4" placeholder='{"cards":[{"level":"A0","es":"Vale","tr":"Tamam","exEs":"Vale, vamos.","exTr":"Tamam, gidelim."}]}' class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="importJsonBtn" type="button" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Uygula (Yerel)</button>
+            <button id="pushGithubBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Uygula & GitHub'a Yaz</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="pullGithubBtn" type="button" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">GitHub'dan Çek</button>
+            <button id="exportJsonBtn" type="button" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Yedeği Kopyala</button>
+          </div>
+          <p id="ghStatusMsg" class="hidden text-xs p-2.5 rounded-xl"></p>
+        </div>
+
+        <!-- GitHub Repo Settings -->
+        <form id="ghConfigForm" class="glass rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-white">GitHub Bağlantı Ayarları (Tek Seferlik)</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ghOwner" type="text" placeholder="GitHub kullanıcı adın" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+            <input id="ghRepo" type="text" placeholder="Repo adı" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          </div>
+          <input id="ghToken" type="password" placeholder="Fine-Grained GitHub Token (sadece bu cihazda kalır)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <button type="submit" class="w-full py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">GitHub Ayarlarını Kaydet</button>
+        </form>
+
+        <!-- Manual Card Add + Voice Selection -->
+        <form id="addCardForm" class="glass rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-white">Tekil Kart Ekle & Ses Seçimi</h3>
+          <input id="newEs" type="text" required placeholder="İspanyolca (ör. ¡No es justo!)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <input id="newTr" type="text" required placeholder="Türkçe anlamı (ör. Bu adil değil!)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <input id="newExEs" type="text" placeholder="Örnek cümle (isteğe bağlı)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <select id="newCat" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <option value="A0">A0 — Temel</option>
+            <option value="A1">A1 — Restoran & Zaman</option>
+            <option value="A2">A2 — Seyahat & Fiiller</option>
+            <option value="B1">B1 — İş & Ekonomi</option>
+            <option value="B2">B2 — Soyut & Bağlaçlar</option>
+          </select>
+          <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ Karta Ekle</button>
+          <div class="pt-2 space-y-1">
+            <label for="voiceSelect" class="text-xs font-semibold text-slate-300">Cihazdaki İspanyolca Ses:</label>
+            <select id="voiceSelect" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="">Otomatik (En İyi İspanyolca Ses)</option>
+            </select>
+          </div>
+          <button id="resetAuthBtn" type="button" class="w-full py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">Giriş Şifresini Sıfırla</button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Bottom 5-Tab Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 glass border-t border-slate-800 tab-bar px-1 pt-2 grid grid-cols-5 gap-0.5">
+      <button type="button" data-tab="cards" class="nav-btn flex flex-col items-center py-1 rounded-xl text-indigo-400 font-bold">
+        <span class="text-base">🃏</span><span class="text-[10px]">Kartlar</span>
+      </button>
+      <button type="button" data-tab="speak" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-medium">
+        <span class="text-base">🎙️</span><span class="text-[10px]">Konuşma</span>
+      </button>
+      <button type="button" data-tab="exam" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-medium">
+        <span class="text-base">🏆</span><span class="text-[10px]">Sınav</span>
+      </button>
+      <button type="button" data-tab="logic" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-medium">
+        <span class="text-base">🧠</span><span class="text-[10px]">Mantık</span>
+      </button>
+      <button type="button" data-tab="manage" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-medium">
+        <span class="text-base">⚙️</span><span class="text-[10px]">Ayar</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'espanol_b2_pwa_v3';
+    const AUTH_KEY = 'espanol_b2_auth_v1';
+    const GH_KEY = 'espanol_b2_gh_v1';
+    const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
+
+    const DEFAULT_CARDS = [
+      { id: 'a0_1', level: 'A0', es: 'Hola / Buenos días', tr: 'Merhaba / Günaydın', exEs: 'Hola, buenos días.', exTr: 'Merhaba, günaydın.', mastered: false },
+      { id: 'a0_2', level: 'A0', es: 'Perdón / Disculpa', tr: 'Özür dilerim / Affedersin', exEs: 'Perdón, no entiendo.', exTr: 'Affedersin, anlamıyorum.', mastered: false },
+      { id: 'a0_3', level: 'A0', es: 'Por favor / Gracias', tr: 'Lütfen / Teşekkürler', exEs: 'Un café, por favor. Gracias.', exTr: 'Bir kahve lütfen. Teşekkürler.', mastered: false },
+      { id: 'a0_4', level: 'A0', es: 'Yo / Tú / Nosotros', tr: 'Ben / Sen / Biz', exEs: 'Yo hablo, tú escuchas.', exTr: 'Ben konuşuyorum, sen dinliyorsun.', mastered: false },
+      { id: 'a0_5', level: 'A0', es: 'Sí / No', tr: 'Evet / Hayır', exEs: 'No, no quiero ahora.', exTr: 'Hayır, şimdi istemiyorum.', mastered: false },
+      { id: 'a0_6', level: 'A0', es: '¿Por qué? / Porque', tr: 'Neden? / Çünkü', exEs: '¿Por qué? Porque sí.', exTr: 'Neden? Çünkü öyle.', mastered: false },
+      { id: 'a0_7', level: 'A0', es: 'Pero / Y', tr: 'Ama / Ve', exEs: 'Quiero café, pero no tengo agua.', exTr: 'Kahve istiyorum ama suyum yok.', mastered: false },
+      { id: 'a0_8', level: 'A0', es: 'Todo / Nada', tr: 'Her şey / Hiçbir şey', exEs: 'No tengo nada ahora.', exTr: 'Şu an hiçbir şeyim yok.', mastered: false },
+      { id: 'a1_1', level: 'A1', es: 'El camarero / La cuenta', tr: 'Garson / Hesap', exEs: 'Camarero, la cuenta por favor.', exTr: 'Garson, hesap lütfen.', mastered: false },
+      { id: 'a1_2', level: 'A1', es: 'La propina', tr: 'Bahşiş', exEs: 'No doy propina hoy.', exTr: 'Bugün bahşiş vermiyorum.', mastered: false },
+      { id: 'a1_3', level: 'A1', es: 'Caliente / Frío', tr: 'Sıcak / Soğuk', exEs: 'El café está frío.', exTr: 'Kahve soğuk.', mastered: false },
+      { id: 'a1_4', level: 'A1', es: 'Hoy / Mañana / Ahora', tr: 'Bugün / Yarın / Şimdi', exEs: 'Hoy trabajo, mañana descanso.', exTr: 'Bugün çalışıyorum, yarın dinleniyorum.', mastered: false },
+      { id: 'a1_5', level: 'A1', es: 'Agua / Cerveza / Vino', tr: 'Su / Bira / Şarap', exEs: 'Compro agua, pero compras cerveza.', exTr: 'Ben su alıyorum ama sen bira alıyorsun.', mastered: false },
+      { id: 'a2_1', level: 'A2', es: 'Tener (tengo / tienes)', tr: 'Sahip olmak', exEs: 'No tengo dinero, pero tienes tiempo.', exTr: 'Param yok ama senin zamanın var.', mastered: false },
+      { id: 'a2_2', level: 'A2', es: 'Ir (voy / vas)', tr: 'Gitmek', exEs: 'Voy a casa, ¿adónde vas?', exTr: 'Eve gidiyorum, nereye gidiyorsun?', mastered: false },
+      { id: 'a2_3', level: 'A2', es: 'Pagar / Gastar', tr: 'Ödemek / Harcamak', exEs: '¿Por qué gastas todo el dinero?', exTr: 'Neden tüm parayı harcıyorsun?', mastered: false },
+      { id: 'a2_4', level: 'A2', es: 'Derecha / Izquierda / Cerca', tr: 'Sağ / Sol / Yakın', exEs: 'La estación está cerca, a la derecha.', exTr: 'İstasyon yakın, sağda.', mastered: false },
+      { id: 'b1_1', level: 'B1', es: 'El presupuesto / El sueldo', tr: 'Bütçe / Maaş', exEs: 'Gastaste todo el presupuesto en dos días.', exTr: 'Tüm bütçeyi iki günde harcadın.', mastered: false },
+      { id: 'b1_2', level: 'B1', es: 'La reunión / El proyecto', tr: 'Toplantı / Proje', exEs: 'Tengo una reunión importante mañana.', exTr: 'Yarın önemli bir toplantım var.', mastered: false },
+      { id: 'b1_3', level: 'B1', es: 'Ahorro / Deuda', tr: 'Birikim / Borç', exEs: 'No tengo ahorros, solo deudas.', exTr: 'Birikimim yok, sadece borcum var.', mastered: false },
+      { id: 'b2_1', level: 'B2', es: 'Sin embargo / No obstante', tr: 'Bununla birlikte / Buna rağmen', exEs: 'No tenemos dinero; sin embargo, viajamos.', exTr: 'Paramız yok; buna rağmen seyahat ediyoruz.', mastered: false },
+      { id: 'b2_2', level: 'B2', es: 'En realidad / De hecho', tr: 'Aslında / Nitekim', exEs: 'En realidad, fue culpa tuya.', exTr: 'Aslında senin hatandı.', mastered: false },
+      { id: 'b2_3', level: 'B2', es: 'Confiar / Engañar', tr: 'Güvenmek / Kandırmak', exEs: 'Confío en ti, así que no me engañes.', exTr: 'Sana güveniyorum, bu yüzden beni kandırma.', mastered: false }
+    ];
+
+    const DEFAULT_SCENES = [
+      { level: 'A0', title: 'A0: İlk Tanışma & İtiraz', directive: '"Affedersin, şimdi seninle konuşmak istemiyorum. Neden? Çünkü hayır." de.', target: 'Perdón, no quiero hablar contigo ahora. ¿Por qué? Porque no.', keywords: ['perdón', 'no', 'quiero', 'hablar', 'ahora'] },
+      { level: 'A1', title: 'A1: Restoranda Soğuk Kahve', directive: '"Garson, bu kahve soğuk! Bugün bahşiş vermiyorum, hesabı istiyorum." de.', target: 'Camarero, este café está frío. Hoy no doy propina, quiero la cuenta.', keywords: ['camarero', 'café', 'frío', 'propina', 'cuenta'] },
+      { level: 'A2', title: 'A2: Bütçe & Eve Dönüş', directive: '"Neden tüm parayı harcıyorsun? Param yok, eve gidiyorum." de.', target: '¿Por qué gastas todo el dinero? No tengo dinero, voy a casa.', keywords: ['por qué', 'gastas', 'dinero', 'tengo', 'voy', 'casa'] },
+      { level: 'B1', title: 'B1: İş & Bütçe Hesaplaşması', directive: '"Tüm bütçeyi harcadın; birikimimiz yok, sadece borç var!" de.', target: 'Gastaste todo el presupuesto; no tenemos ahorros, solo deudas.', keywords: ['presupuesto', 'tenemos', 'ahorros', 'deudas'] },
+      { level: 'B2', title: 'B2: İroni Kapanışı', directive: '"Aslında senin hatandı; buna rağmen sana güveniyorum ama beni kandırma." de.', target: 'En realidad, fue culpa tuya; sin embargo, confío en ti, pero no me engañes.', keywords: ['realidad', 'sin embargo', 'confío', 'engañes'] }
+    ];
+
+    const EXAMS = {
+      A0: {
+        written: [
+          { tr: 'Merhaba, günaydın.', es: 'Hola, buenos días' },
+          { tr: 'Affedersin, anlamıyorum.', es: 'Perdón, no entiendo' },
+          { tr: 'Bir kahve lütfen, teşekkürler.', es: 'Un café por favor, gracias' },
+          { tr: 'Neden? Çünkü istemiyorum.', es: '¿Por qué? Porque no quiero' }
+        ],
+        voice: [
+          { tr: '"Merhaba, günaydın" de', es: 'Hola, buenos días', kw: ['hola', 'buenos', 'días'] },
+          { tr: '"Affedersin, şimdi istemiyorum" de', es: 'Perdón, no quiero ahora', kw: ['perdón', 'no', 'quiero', 'ahora'] },
+          { tr: '"Kahve istiyorum ama suyum yok" de', es: 'Quiero café pero no tengo agua', kw: ['quiero', 'café', 'pero', 'agua'] }
+        ]
+      },
+      A1: {
+        written: [
+          { tr: 'Garson, hesap lütfen.', es: 'Camarero, la cuenta por favor' },
+          { tr: 'Kahve soğuk.', es: 'El café está frío' },
+          { tr: 'Bugün bahşiş vermiyorum.', es: 'Hoy no doy propina' },
+          { tr: 'Ben su alıyorum ama sen bira alıyorsun.', es: 'Compro agua pero compras cerveza' }
+        ],
+        voice: [
+          { tr: '"Garson, hesap lütfen" de', es: 'Camarero, la cuenta por favor', kw: ['camarero', 'cuenta', 'favor'] },
+          { tr: '"Bu kahve soğuk" de', es: 'Este café está frío', kw: ['café', 'frío'] },
+          { tr: '"Bugün çalışıyorum, yarın dinleniyorum" de', es: 'Hoy trabajo, mañana descanso', kw: ['hoy', 'trabajo', 'mañana'] }
+        ]
+      },
+      A2: {
+        written: [
+          { tr: 'Neden tüm parayı harcıyorsun?', es: '¿Por qué gastas todo el dinero?' },
+          { tr: 'Param yok ama senin zamanın var.', es: 'No tengo dinero pero tienes tiempo' },
+          { tr: 'Eve gidiyorum, sen nereye gidiyorsun?', es: 'Voy a casa, ¿adónde vas?' },
+          { tr: 'İstasyon yakın, sağda.', es: 'La estación está cerca, a la derecha' }
+        ],
+        voice: [
+          { tr: '"Neden tüm parayı harcıyorsun?" de', es: '¿Por qué gastas todo el dinero?', kw: ['por qué', 'gastas', 'dinero'] },
+          { tr: '"Param yok ama zamanın var" de', es: 'No tengo dinero pero tienes tiempo', kw: ['tengo', 'dinero', 'tienes', 'tiempo'] },
+          { tr: '"Eve gidiyorum, nereye gidiyorsun?" de', es: 'Voy a casa, ¿adónde vas?', kw: ['voy', 'casa', 'vas'] }
+        ]
+      },
+      B1: {
+        written: [
+          { tr: 'Tüm bütçeyi harcadın.', es: 'Gastaste todo el presupuesto' },
+          { tr: 'Yarın önemli bir toplantım var.', es: 'Tengo una reunión importante mañana' },
+          { tr: 'Birikimim yok, sadece borcum var.', es: 'No tengo ahorros, solo deudas' },
+          { tr: 'Sen delisin ama ben sinirliyim.', es: 'Eres loco pero estoy enfadado' }
+        ],
+        voice: [
+          { tr: '"Tüm bütçeyi harcadın" de', es: 'Gastaste todo el presupuesto', kw: ['gastaste', 'presupuesto'] },
+          { tr: '"Yarın toplantım var" de', es: 'Tengo una reunión mañana', kw: ['tengo', 'reunión', 'mañana'] },
+          { tr: '"Birikimim yok, sadece borç var" de', es: 'No tengo ahorros solo deudas', kw: ['tengo', 'ahorros', 'deudas'] }
+        ]
+      },
+      B2: {
+        written: [
+          { tr: 'Paramız yok, buna rağmen seyahat ediyoruz.', es: 'No tenemos dinero, sin embargo viajamos' },
+          { tr: 'Aslında senin hatandı.', es: 'En realidad, fue culpa tuya' },
+          { tr: 'Sana güveniyorum, bu yüzden beni kandırma.', es: 'Confío en ti, así que no me engañes' },
+          { tr: 'Yorgun olmama rağmen çok çalışıyorum.', es: 'Trabajo mucho aunque estoy cansado' }
+        ],
+        voice: [
+          { tr: '"Aslında senin hatandı" de', es: 'En realidad, fue culpa tuya', kw: ['realidad', 'culpa', 'tuya'] },
+          { tr: '"Buna rağmen seyahat ediyoruz" de', es: 'Sin embargo, viajamos', kw: ['sin embargo', 'viajamos'] },
+          { tr: '"Sana güveniyorum, beni kandırma" de', es: 'Confío en ti, no me engañes', kw: ['confío', 'engañes'] }
+        ]
+      }
+    };
+
+    const VERBS = [
+      { inf: 'hablar', tr: 'konuşmak', forms: { yo: 'hablo', tu: 'hablas', el: 'habla', nos: 'hablamos' }, objEs: 'español', objTr: 'İspanyolca' },
+      { inf: 'comprar', tr: 'satın almak', forms: { yo: 'compro', tu: 'compras', el: 'compra', nos: 'compramos' }, objEs: 'café', objTr: 'kahve' },
+      { inf: 'gastar', tr: 'harcamak', forms: { yo: 'gasto', tu: 'gastas', el: 'gasta', nos: 'gastamos' }, objEs: 'todo el dinero', objTr: 'tüm parayı' },
+      { inf: 'tener', tr: 'sahip olmak', forms: { yo: 'tengo', tu: 'tienes', el: 'tiene', nos: 'tenemos' }, objEs: 'tiempo', objTr: 'zaman' },
+      { inf: 'ir', tr: 'gitmek', forms: { yo: 'voy', tu: 'vas', el: 'va', nos: 'vamos' }, objEs: 'a casa', objTr: 'eve' }
+    ];
+
+    const SUBJECTS = [
+      { id: 'yo', label: 'Ben (-o)', trPrefix: 'Ben' },
+      { id: 'tu', label: 'Sen (-as)', trPrefix: 'Sen' },
+      { id: 'el', label: 'O (-a)', trPrefix: 'O' },
+      { id: 'nos', label: 'Biz (-amos)', trPrefix: 'Biz' }
+    ];
+
+    let state = {
+      cards: [],
+      scenes: [],
+      unlockedIdx: 0,
+      selectedLevel: 'Kümülatif',
+      currentIdx: 0,
+      flipped: false,
+      sceneIdx: 0,
+      verbIdx: 0,
+      subjId: 'yo',
+      polarity: 'pos',
+      activeTab: 'cards',
+      examWIdx: 0,
+      examWPassed: 0,
+      examVIdx: 0,
+      examVPassed: 0,
+      gh: { owner: '', repo: '', token: '' }
+    };
+
+    async function hashStr(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function initAuth() {
+      let savedAuth = null;
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        if (raw) savedAuth = JSON.parse(raw);
+      } catch (e) {}
+
+      const overlay = document.getElementById('authOverlay');
+      const title = document.getElementById('authTitle');
+      const desc = document.getElementById('authDesc');
+      const btn = document.getElementById('authSubmitBtn');
+      const errEl = document.getElementById('authError');
+
+      if (!savedAuth) {
+        title.textContent = 'İlk Kurulum: Şifre Belirle';
+        desc.textContent = 'Uygulamanı korumak için bir kullanıcı adı ve şifre oluştur.';
+        btn.textContent = 'Kaydet & Başla';
+      } else {
+        title.textContent = 'Kişisel Giriş';
+        desc.textContent = 'Devam etmek için kullanıcı adı ve şifreni gir.';
+        btn.textContent = 'Kilidi Aç';
+      }
+      overlay.classList.remove('hidden');
+
+      document.getElementById('authForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const u = document.getElementById('authUser').value.trim();
+        const p = document.getElementById('authPass').value;
+        if (!u || !p) return;
+        const h = await hashStr(u + ':' + p);
+        if (!savedAuth) {
+          try { localStorage.setItem(AUTH_KEY, JSON.stringify({ user: u, hash: h })); } catch (err) {}
+          overlay.classList.add('hidden');
+          showToast('Giriş şifren kaydedildi!');
+        } else if (savedAuth.hash === h) {
+          overlay.classList.add('hidden');
+          errEl.classList.add('hidden');
+        } else {
+          errEl.textContent = 'Kullanıcı adı veya şifre hatalı.';
+          errEl.classList.remove('hidden');
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (Array.isArray(p.cards) && p.cards.length) state.cards = p.cards;
+          if (Array.isArray(p.scenes) && p.scenes.length) state.scenes = p.scenes;
+          if (typeof p.unlockedIdx === 'number') state.unlockedIdx = p.unlockedIdx;
+        }
+        const ghRaw = localStorage.getItem(GH_KEY);
+        if (ghRaw) state.gh = JSON.parse(ghRaw);
+      } catch (e) {}
+      if (!state.cards.length) state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      if (!state.scenes.length) state.scenes = JSON.parse(JSON.stringify(DEFAULT_SCENES));
+      updateGhUI();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          cards: state.cards,
+          scenes: state.scenes,
+          unlockedIdx: state.unlockedIdx
+        }));
+      } catch (e) {}
+    }
+
+    function updateGhUI() {
+      document.getElementById('ghOwner').value = state.gh.owner || '';
+      document.getElementById('ghRepo').value = state.gh.repo || '';
+      document.getElementById('ghToken').value = state.gh.token || '';
+      const badge = document.getElementById('ghConnBadge');
+      if (state.gh.owner && state.gh.repo && state.gh.token) {
+        badge.textContent = `Bağlı: ${state.gh.owner}/${state.gh.repo}`;
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      } else {
+        badge.textContent = 'Bağlı Değil';
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400';
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl text-white text-xs font-semibold shadow-lg max-w-xs text-center ${isError ? 'bg-rose-600' : 'bg-emerald-600'}`;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    let cachedVoices = [];
+    function refreshVoices() {
+      if (!('speechSynthesis' in window)) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+      const sel = document.getElementById('voiceSelect');
+      if (!sel) return;
+      const prevVal = sel.value;
+      const esVoices = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+      sel.innerHTML = '<option value="">Otomatik (En İyi İspanyolca Ses)</option>';
+      esVoices.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+      if (prevVal) sel.value = prevVal;
+    }
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function pickBestSpanishVoice() {
+      if (!cachedVoices.length) refreshVoices();
+      const esVoices = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+      if (!esVoices.length) return null;
+      const sel = document.getElementById('voiceSelect');
+      if (sel && sel.value) {
+        const chosen = esVoices.find(v => v.name === sel.value);
+        if (chosen) return chosen;
+      }
+      const prefs = ['natural', 'enhanced', 'premium', 'google español', 'monica', 'mónica', 'jorge', 'lucia', 'lucía', 'paulina'];
+      for (const kw of prefs) {
+        const m = esVoices.find(v => (v.name || '').toLowerCase().includes(kw));
+        if (m) return m;
+      }
+      return esVoices.find(v => v.lang.toLowerCase() === 'es-es') || esVoices[0];
+    }
+
+    function speakSpanish(text) {
+      if (!text || !('speechSynthesis' in window)) {
+        showToast('Bu tarayıcı sesli okumayı desteklemiyor.', true);
+        return;
+      }
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'es-ES';
+        const rateEl = document.getElementById('speechRateSelect');
+        utter.rate = rateEl ? parseFloat(rateEl.value) : 0.85;
+        utter.pitch = 1.0;
+        const v = pickBestSpanishVoice();
+        if (v) utter.voice = v;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Ses oynatılamadı.', true);
+      }
+    }
+
+    function normalizeText(s) {
+      return (s || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[¿¡!?.,;:"'()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getUnlockedLevels() { return LEVELS.slice(0, state.unlockedIdx + 1); }
+
+    function getFilteredCards() {
+      const unlocked = getUnlockedLevels();
+      if (state.selectedLevel === 'Kümülatif') return state.cards.filter(c => unlocked.includes(c.level));
+      return state.cards.filter(c => c.level === state.selectedLevel && unlocked.includes(c.level));
+    }
+
+    function renderLevelChips() {
+      const unlocked = getUnlockedLevels();
+      document.getElementById('headerLevelBadge').textContent = LEVELS[state.unlockedIdx];
+      document.getElementById('headerSubtext').textContent = `Aktif Havuz: ${unlocked.join(' + ')}`;
+
+      const container = document.getElementById('levelChips');
+      container.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      const isAll = state.selectedLevel === 'Kümülatif';
+      allBtn.className = `whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold transition ${isAll ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300 border border-slate-700'}`;
+      allBtn.textContent = unlocked.length > 1 ? `Tümü (${unlocked.join('+')})` : 'A0 Başlangıç';
+      allBtn.addEventListener('click', () => { state.selectedLevel = 'Kümülatif'; state.currentIdx = 0; state.flipped = false; renderCards(); renderLevelChips(); });
+      container.appendChild(allBtn);
+
+      LEVELS.forEach((lvl, idx) => {
+        const isLocked = idx > state.unlockedIdx;
+        const active = state.selectedLevel === lvl;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        if (isLocked) {
+          btn.className = 'whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-500 border border-slate-800 cursor-not-allowed';
+          btn.textContent = `🔒 ${lvl}`;
+          btn.addEventListener('click', () => showToast(`${lvl} kilitli! Önce ${LEVELS[state.unlockedIdx]} sınavını geç.`, true));
+        } else {
+          btn.className = `whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300 border border-slate-700'}`;
+          btn.textContent = idx < state.unlockedIdx ? `✅ ${lvl}` : `🔓 ${lvl}`;
+          btn.addEventListener('click', () => { state.selectedLevel = lvl; state.currentIdx = 0; state.flipped = false; renderCards(); renderLevelChips(); });
+        }
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const list = getFilteredCards();
+      document.getElementById('masteredCount').textContent = list.filter(c => c.mastered).length;
+      document.getElementById('totalCount').textContent = list.length;
+      if (!list.length) {
+        document.getElementById('cardEs').textContent = 'Kart yok';
+        document.getElementById('cardTr').textContent = 'Yeni kart ekle';
+        return;
+      }
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      const card = list[state.currentIdx];
+      document.getElementById('cardCatBadge').textContent = card.level + (card.mastered ? ' ✓' : '');
+      document.getElementById('cardEs').textContent = card.es;
+      document.getElementById('cardExampleEs').textContent = card.exEs || '';
+      document.getElementById('cardTr').textContent = card.tr;
+      document.getElementById('cardExampleTr').textContent = card.exTr || '';
+      document.getElementById('cardIndexLabel').textContent = `${state.currentIdx + 1} / ${list.length}`;
+      document.getElementById('cardInner').classList.toggle('flipped', state.flipped);
+      document.getElementById('quizPromptTr').textContent = card.exTr ? `${card.tr} — "${card.exTr}"` : card.tr;
+      document.getElementById('quizHintText').textContent = `İpucu: ${card.es.slice(0, 4)}...`;
+      document.getElementById('quizHintText').classList.add('hidden');
+      document.getElementById('quizInput').value = '';
+      document.getElementById('quizFeedback').classList.add('hidden');
+    }
+
+    function getUnlockedScenes() {
+      const unlocked = getUnlockedLevels();
+      const list = state.scenes.filter(s => unlocked.includes(s.level));
+      return list.length ? list : [state.scenes[0]];
+    }
+
+    function renderScene() {
+      const list = getUnlockedScenes();
+      if (state.sceneIdx >= list.length) state.sceneIdx = 0;
+      const sc = list[state.sceneIdx];
+      document.getElementById('sceneBadge').textContent = `${sc.level} Sahne (${state.sceneIdx + 1}/${list.length})`;
+      document.getElementById('sceneTitle').textContent = sc.title;
+      document.getElementById('sceneDirective').textContent = sc.directive;
+      document.getElementById('sceneTargetBox').textContent = sc.target;
+      document.getElementById('speakResult').classList.add('hidden');
+      document.getElementById('speakManualInput').value = '';
+    }
+
+    function renderExam() {
+      const curLvl = LEVELS[state.unlockedIdx];
+      const nextLvl = LEVELS[state.unlockedIdx + 1];
+      const exam = EXAMS[curLvl];
+      document.getElementById('examTitle').textContent = `${curLvl} Final Sınavı`;
+      document.getElementById('examSubtitle').textContent = nextLvl ? `${nextLvl} kilidini açmak için Yazılı ve Sesli testleri %100 geçmelisin.` : 'Tüm seviyeleri tamamladın!';
+      const wTotal = exam.written.length, vTotal = exam.voice.length;
+      document.getElementById('examWrittenStatusText').textContent = `${state.examWPassed} / ${wTotal} Tamamlandı`;
+      document.getElementById('examVoiceStatusText').textContent = `${state.examVPassed} / ${vTotal} Tamamlandı`;
+      const wDone = state.examWPassed >= wTotal, vDone = state.examVPassed >= vTotal;
+      document.getElementById('examWrittenPanel').classList.toggle('hidden', wDone);
+      document.getElementById('examVoicePanel').classList.toggle('hidden', vDone);
+      if (!wDone) {
+        document.getElementById('examWIndex').textContent = `Soru ${state.examWIdx + 1} / ${wTotal}`;
+        document.getElementById('examWPrompt').textContent = exam.written[state.examWIdx].tr;
+        document.getElementById('examWInput').value = '';
+      }
+      if (!vDone) {
+        document.getElementById('examVIndex').textContent = `Cümle ${state.examVIdx + 1} / ${vTotal}`;
+        document.getElementById('examVPrompt').textContent = exam.voice[state.examVIdx].tr;
+        document.getElementById('examVInput').value = '';
+      }
+      const banner = document.getElementById('examUnlockBanner');
+      if (wDone && vDone) {
+        banner.classList.remove('hidden');
+        document.getElementById('examUnlockText').textContent = nextLvl ? `${curLvl} geçildi! ${nextLvl} açıldı.` : 'A0–B2 tamamlandı!';
+      } else banner.classList.add('hidden');
+    }
+
+    function checkLevelUnlock() {
+      const exam = EXAMS[LEVELS[state.unlockedIdx]];
+      if (state.examWPassed >= exam.written.length && state.examVPassed >= exam.voice.length) {
+        if (state.unlockedIdx < LEVELS.length - 1) {
+          state.unlockedIdx += 1;
+          state.examWIdx = 0; state.examWPassed = 0; state.examVIdx = 0; state.examVPassed = 0;
+          state.selectedLevel = 'Kümülatif';
+          saveState();
+          showToast(`🔓 Tebrikler! ${LEVELS[state.unlockedIdx]} açıldı!`);
+          renderAll();
+        } else renderExam();
+      }
+    }
+
+    function renderLogic() {
+      const vContainer = document.getElementById('verbButtons');
+      vContainer.innerHTML = '';
+      VERBS.forEach((v, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${i === state.verbIdx ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`;
+        btn.textContent = `${v.inf} (${v.tr})`;
+        btn.addEventListener('click', () => { state.verbIdx = i; renderLogic(); });
+        vContainer.appendChild(btn);
+      });
+      const sContainer = document.getElementById('subjectButtons');
+      sContainer.innerHTML = '';
+      SUBJECTS.forEach(s => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `py-2 rounded-lg text-xs font-bold transition ${s.id === state.subjId ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300'}`;
+        btn.textContent = s.label;
+        btn.addEventListener('click', () => { state.subjId = s.id; renderLogic(); });
+        sContainer.appendChild(btn);
+      });
+      const verb = VERBS[state.verbIdx], subj = SUBJECTS.find(s => s.id === state.subjId), conj = verb.forms[state.subjId];
+      let esText = `${conj} ${verb.objEs}.`, trText = `${subj.trPrefix} ${verb.objTr} (${verb.tr}).`, tag = `Fiil çekimi: ${conj}`;
+      if (state.polarity === 'neg') { esText = `No ${conj} ${verb.objEs}.`; trText = `${subj.trPrefix} ${verb.objTr} — OLUMSUZ`; tag = `no + ${conj}`; }
+      else if (state.polarity === 'q') { esText = `¿Por qué ${conj} ${verb.objEs}?`; trText = `Neden ${subj.trPrefix.toLowerCase()} ${verb.objTr}...?`; tag = `¿Por qué + ${conj}?`; }
+      document.getElementById('logicRuleTag').textContent = tag;
+      document.getElementById('logicEs').textContent = esText;
+      document.getElementById('logicTr').textContent = trText;
+    }
+
+    function evaluateSpeech(spokenRaw, target, keywords, resultEl) {
+      const spokenNorm = normalizeText(spokenRaw), targetNorm = normalizeText(target);
+      if (!spokenNorm) { showToast('Önce konuş veya bir cümle yaz.', true); return false; }
+      const matched = keywords.filter(k => spokenNorm.includes(normalizeText(k)));
+      const score = Math.round((matched.length / keywords.length) * 100);
+      const passed = spokenNorm === targetNorm || score >= 80;
+      if (resultEl) {
+        resultEl.classList.remove('hidden');
+        if (passed) {
+          resultEl.className = 'text-left rounded-xl p-3 space-y-1 text-sm bg-emerald-500/15 border border-emerald-500/30 text-emerald-200';
+          resultEl.innerHTML = `<p class="font-bold">✅ Başarılı! (%${score})</p><p class="text-xs">Söylediğin: <em>${spokenRaw}</em></p>`;
+        } else {
+          resultEl.className = 'text-left rounded-xl p-3 space-y-1 text-sm bg-rose-500/15 border border-rose-500/30 text-rose-200';
+          resultEl.innerHTML = `<p class="font-bold">🔁 Eksik (%${score}) — Tekrar Dene</p><p class="text-xs">Algılanan: <em>${spokenRaw}</em></p><p class="text-xs text-white">Hedef: <strong>${target}</strong></p>`;
+        }
+      }
+      return passed;
+    }
+
+    let activeRecognition = null, activeRecBtn = null;
+    function stopActiveRecognition() {
+      if (activeRecognition) { try { activeRecognition.stop(); } catch (e) {} activeRecognition = null; }
+      if (activeRecBtn) { activeRecBtn.classList.remove('recording-pulse'); activeRecBtn.textContent = activeRecBtn.dataset.idleLabel || '🎙️'; activeRecBtn = null; }
+    }
+    function startVoiceRecognition(onInterim, onFinal, btnEl, statusEl) {
+      if (activeRecognition && activeRecBtn === btnEl) { stopActiveRecognition(); if (statusEl) statusEl.textContent = 'Durduruldu.'; return; }
+      stopActiveRecognition();
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        const msg = 'Tarayıcıda canlı mikrofon yok; iPhone klavyesindeki 🎙️ dikte tuşunu kullan!';
+        if (statusEl) statusEl.textContent = msg;
+        showToast(msg, true);
+        return;
+      }
+      try {
+        const rec = new SR();
+        rec.lang = 'es-ES'; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+        activeRecognition = rec; activeRecBtn = btnEl;
+        if (btnEl && !btnEl.dataset.idleLabel) btnEl.dataset.idleLabel = btnEl.textContent;
+        let finalTranscript = '';
+        if (btnEl) { btnEl.classList.add('recording-pulse'); btnEl.textContent = '⏹️'; }
+        if (statusEl) statusEl.textContent = 'Dinliyorum... Bitince ⏹️ tuşuna bas.';
+        rec.onresult = (ev) => {
+          let interim = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const txt = ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) finalTranscript += (finalTranscript ? ' ' : '') + txt;
+            else interim += txt;
+          }
+          const combined = (finalTranscript + ' ' + interim).trim();
+          if (onInterim && combined) onInterim(combined);
+        };
+        rec.onerror = () => {
+          const msg = 'Ses alınamadı; iPhone klavyesindeki 🎙️ dikte tuşunu kullanabilirsin.';
+          if (statusEl) statusEl.textContent = msg; showToast(msg, true); stopActiveRecognition();
+        };
+        rec.onend = () => { const res = finalTranscript.trim(); stopActiveRecognition(); if (res && onFinal) onFinal(res); };
+        rec.start();
+      } catch (e) { stopActiveRecognition(); showToast('Mikrofon açılamadı.', true); }
+    }
+
+    function applyJsonCommand(rawText) {
+      const parsed = JSON.parse(rawText);
+      let cardsAdded = 0, scenesAdded = 0;
+      const cardsArr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : []);
+      const scenesArr = !Array.isArray(parsed) && Array.isArray(parsed.scenes) ? parsed.scenes : [];
+      cardsArr.forEach(item => {
+        if (item.es && item.tr) {
+          state.cards.unshift({
+            id: 'cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            level: LEVELS.includes(item.level) ? item.level : 'A0',
+            es: item.es, tr: item.tr, exEs: item.exEs || '', exTr: item.exTr || '', mastered: false
+          });
+          cardsAdded++;
+        }
+      });
+      scenesArr.forEach(sc => {
+        if (sc.title && sc.directive && sc.target) {
+          state.scenes.unshift({
+            level: LEVELS.includes(sc.level) ? sc.level : 'A0',
+            title: sc.title, directive: sc.directive, target: sc.target,
+            keywords: Array.isArray(sc.keywords) ? sc.keywords : normalizeText(sc.target).split(' ').slice(0, 5)
+          });
+          scenesAdded++;
+        }
+      });
+      saveState();
+      renderAll();
+      return { cardsAdded, scenesAdded };
+    }
+
+    async function pushFileToGitHub(filePath, contentStr) {
+      const { owner, repo, token } = state.gh;
+      if (!owner || !repo || !token) throw new Error('Önce aşağıdan GitHub Kullanıcı Adı, Repo ve Token bilgilerini kaydet.');
+      const cleanPath = filePath.replace(/^\/+/, '');
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath}`;
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      let sha = undefined;
+      const checkRes = await fetch(url, { headers });
+      if (checkRes.ok) {
+        const existing = await checkRes.json();
+        sha = existing.sha;
+      }
+      const b64 = btoa(unescape(encodeURIComponent(contentStr)));
+      const body = { message: `Español B2 JSON güncellemesi: ${cleanPath}`, content: b64 };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || `GitHub hatası (${putRes.status})`);
+      }
+      return await putRes.json();
+    }
+
+    async function pullFileFromGitHub(filePath) {
+      const { owner, repo, token } = state.gh;
+      if (!owner || !repo) throw new Error('Önce GitHub Kullanıcı Adı ve Repo adını kaydet.');
+      const cleanPath = filePath.replace(/^\/+/, '');
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath}`;
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      const res = await fetch(url, { headers });
+      if (!res.ok) throw new Error(`Dosya bulunamadı (${res.status})`);
+      const data = await res.json();
+      return decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+    }
+
+    function setGhStatus(msg, isErr = false) {
+      const el = document.getElementById('ghStatusMsg');
+      el.textContent = msg;
+      el.className = `text-xs p-2.5 rounded-xl ${isErr ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}`;
+      el.classList.remove('hidden');
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['cards', 'speak', 'exam', 'logic', 'manage'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `nav-btn flex flex-col items-center py-1 rounded-xl ${active ? 'text-indigo-400 font-bold' : 'text-slate-400 font-medium'}`;
+      });
+    }
+
+    function renderAll() { renderLevelChips(); renderCards(); renderScene(); renderExam(); renderLogic(); }
+
+    // Event Listeners
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('goExamCtaBtn').addEventListener('click', () => switchTab('exam'));
+    document.getElementById('lockAppBtn').addEventListener('click', () => initAuth());
+    document.getElementById('resetAuthBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+      initAuth();
+    });
+
+    document.getElementById('flipContainer').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      state.flipped = !state.flipped;
+      document.getElementById('cardInner').classList.toggle('flipped', state.flipped);
+    });
+    document.getElementById('speakFrontBtn').addEventListener('click', (e) => { e.stopPropagation(); const c = getFilteredCards()[state.currentIdx]; if (c) speakSpanish(c.exEs ? `${c.es}. ${c.exEs}` : c.es); });
+    document.getElementById('speakBackBtn').addEventListener('click', (e) => { e.stopPropagation(); const c = getFilteredCards()[state.currentIdx]; if (c) speakSpanish(c.exEs ? `${c.es}. ${c.exEs}` : c.es); });
+    document.getElementById('modeFlipBtn').addEventListener('click', () => {
+      document.getElementById('flipContainer').classList.remove('hidden');
+      document.getElementById('quizContainer').classList.add('hidden');
+      document.getElementById('modeFlipBtn').className = 'py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
+      document.getElementById('modeQuizBtn').className = 'py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+    });
+    document.getElementById('modeQuizBtn').addEventListener('click', () => {
+      document.getElementById('flipContainer').classList.add('hidden');
+      document.getElementById('quizContainer').classList.remove('hidden');
+      document.getElementById('modeQuizBtn').className = 'py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition';
+      document.getElementById('modeFlipBtn').className = 'py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+    });
+    document.getElementById('quizHintBtn').addEventListener('click', () => document.getElementById('quizHintText').classList.toggle('hidden'));
+    document.getElementById('quizSpeakTargetBtn').addEventListener('click', () => { const c = getFilteredCards()[state.currentIdx]; if (c) speakSpanish(c.exEs || c.es); });
+    document.getElementById('quizMicBtn').addEventListener('click', () => {
+      startVoiceRecognition(live => { document.getElementById('quizInput').value = live; }, finalTxt => { document.getElementById('quizInput').value = finalTxt; document.getElementById('quizCheckBtn').click(); }, document.getElementById('quizMicBtn'), null);
+    });
+    document.getElementById('quizCheckBtn').addEventListener('click', () => {
+      const c = getFilteredCards()[state.currentIdx]; if (!c) return;
+      const words = normalizeText(c.es).split(' ').filter(w => w.length > 1);
+      evaluateSpeech(document.getElementById('quizInput').value, c.exEs || c.es, words.length ? words : [c.es], document.getElementById('quizFeedback'));
+    });
+
+    function advanceCard(markMastered) {
+      const list = getFilteredCards(); if (!list.length) return;
+      if (markMastered !== null) { list[state.currentIdx].mastered = markMastered; saveState(); }
+      state.currentIdx = (state.currentIdx + 1) % list.length; state.flipped = false; renderCards();
+    }
+    document.getElementById('rateHardBtn').addEventListener('click', () => advanceCard(false));
+    document.getElementById('rateSkipBtn').addEventListener('click', () => advanceCard(null));
+    document.getElementById('rateEasyBtn').addEventListener('click', () => advanceCard(true));
+
+    document.getElementById('nextSceneBtn').addEventListener('click', () => { state.sceneIdx = (state.sceneIdx + 1) % getUnlockedScenes().length; renderScene(); });
+    document.getElementById('toggleTargetBtn').addEventListener('click', () => document.getElementById('sceneTargetBox').classList.toggle('hidden'));
+    document.getElementById('listenSceneBtn').addEventListener('click', () => speakSpanish(getUnlockedScenes()[state.sceneIdx].target));
+    document.getElementById('micMainBtn').addEventListener('click', () => {
+      const sc = getUnlockedScenes()[state.sceneIdx];
+      startVoiceRecognition(
+        live => { document.getElementById('speakManualInput').value = live; document.getElementById('micStatus').textContent = 'Dinleniyor: "' + live + '"'; },
+        finalTxt => { document.getElementById('speakManualInput').value = finalTxt; document.getElementById('micStatus').textContent = 'Denetlendi!'; evaluateSpeech(finalTxt, sc.target, sc.keywords, document.getElementById('speakResult')); },
+        document.getElementById('micMainBtn'), document.getElementById('micStatus')
+      );
+    });
+    document.getElementById('speakCheckBtn').addEventListener('click', () => {
+      const sc = getUnlockedScenes()[state.sceneIdx];
+      evaluateSpeech(document.getElementById('speakManualInput').value, sc.target, sc.keywords, document.getElementById('speakResult'));
+    });
+
+    document.getElementById('restartExamBtn').addEventListener('click', () => {
+      state.examWIdx = 0; state.examWPassed = 0; state.examVIdx = 0; state.examVPassed = 0;
+      document.getElementById('examWFeedback').classList.add('hidden');
+      document.getElementById('examVFeedback').classList.add('hidden');
+      renderExam();
+    });
+    document.getElementById('examWSubmitBtn').addEventListener('click', () => {
+      const exam = EXAMS[LEVELS[state.unlockedIdx]], q = exam.written[state.examWIdx];
+      const fb = document.getElementById('examWFeedback'); fb.classList.remove('hidden');
+      if (normalizeText(document.getElementById('examWInput').value) === normalizeText(q.es)) {
+        fb.className = 'rounded-xl p-3 text-xs bg-emerald-500/15 border border-emerald-500/30 text-emerald-200'; fb.textContent = '✅ Doğru!';
+        state.examWPassed += 1; if (state.examWIdx < exam.written.length - 1) state.examWIdx += 1;
+        renderExam(); checkLevelUnlock();
+      } else {
+        fb.className = 'rounded-xl p-3 text-xs bg-rose-500/15 border border-rose-500/30 text-rose-200';
+        fb.innerHTML = `❌ Tam eşleşmedi. Doğrusu: <strong>${q.es}</strong>`;
+      }
+    });
+    document.getElementById('examVMicBtn').addEventListener('click', () => {
+      startVoiceRecognition(live => { document.getElementById('examVInput').value = live; }, finalTxt => { document.getElementById('examVInput').value = finalTxt; document.getElementById('examVCheckBtn').click(); }, document.getElementById('examVMicBtn'), null);
+    });
+    document.getElementById('examVCheckBtn').addEventListener('click', () => {
+      const exam = EXAMS[LEVELS[state.unlockedIdx]], vq = exam.voice[state.examVIdx];
+      if (evaluateSpeech(document.getElementById('examVInput').value, vq.es, vq.kw, document.getElementById('examVFeedback'))) {
+        state.examVPassed += 1; if (state.examVIdx < exam.voice.length - 1) state.examVIdx += 1;
+        renderExam(); checkLevelUnlock();
+      }
+    });
+
+    document.getElementById('polPosBtn').addEventListener('click', () => { state.polarity = 'pos'; document.getElementById('polPosBtn').className = 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white'; document.getElementById('polNegBtn').className = 'py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300'; document.getElementById('polQBtn').className = 'py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300'; renderLogic(); });
+    document.getElementById('polNegBtn').addEventListener('click', () => { state.polarity = 'neg'; document.getElementById('polNegBtn').className = 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white'; document.getElementById('polPosBtn').className = 'py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300'; document.getElementById('polQBtn').className = 'py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300'; renderLogic(); });
+    document.getElementById('polQBtn').addEventListener('click', () => { state.polarity = 'q'; document.getElementById('polQBtn').className = 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white'; document.getElementById('polPosBtn').className = 'py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300'; document.getElementById('polNegBtn').className = 'py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300'; renderLogic(); });
+    document.getElementById('logicSpeakBtn').addEventListener('click', () => speakSpanish(document.getElementById('logicEs').textContent));
+
+    document.getElementById('ghConfigForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.gh = {
+        owner: document.getElementById('ghOwner').value.trim(),
+        repo: document.getElementById('ghRepo').value.trim(),
+        token: document.getElementById('ghToken').value.trim()
+      };
+      try { localStorage.setItem(GH_KEY, JSON.stringify(state.gh)); } catch (err) {}
+      updateGhUI();
+      showToast('GitHub ayarları kaydedildi!');
+    });
+
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      try {
+        const res = applyJsonCommand(document.getElementById('jsonBox').value);
+        setGhStatus(`✅ Yerel olarak uygulandı: ${res.cardsAdded} kart, ${res.scenesAdded} sahne eklendi.`);
+      } catch (e) { setGhStatus('❌ Geçersiz JSON formatı.', true); }
+    });
+
+    document.getElementById('pushGithubBtn').addEventListener('click', async () => {
+      const raw = document.getElementById('jsonBox').value.trim();
+      const targetFile = document.getElementById('ghTargetFile').value.trim() || 'data/paket_01.json';
+      try {
+        const res = applyJsonCommand(raw);
+        setGhStatus(`⏳ GitHub'a yazılıyor (${targetFile})...`);
+        await pushFileToGitHub(targetFile, raw);
+        setGhStatus(`✅ Başarılı! ${res.cardsAdded} kart + ${res.scenesAdded} sahne eklendi ve GitHub'da "${targetFile}" dosyası oluşturuldu/güncellendi.`);
+      } catch (e) { setGhStatus('❌ ' + e.message, true); }
+    });
+
+    document.getElementById('pullGithubBtn').addEventListener('click', async () => {
+      const targetFile = document.getElementById('ghTargetFile').value.trim() || 'data/paket_01.json';
+      try {
+        setGhStatus(`⏳ GitHub'dan okunuyor (${targetFile})...`);
+        const content = await pullFileFromGitHub(targetFile);
+        document.getElementById('jsonBox').value = content;
+        const res = applyJsonCommand(content);
+        setGhStatus(`✅ "${targetFile}" çekildi: ${res.cardsAdded} kart, ${res.scenesAdded} sahne yüklendi.`);
+      } catch (e) { setGhStatus('❌ ' + e.message, true); }
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const json = JSON.stringify({ cards: state.cards, scenes: state.scenes }, null, 2);
+      document.getElementById('jsonBox').value = json;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json);
+        else { document.getElementById('jsonBox').select(); document.execCommand('copy'); }
+        showToast('Tüm veri JSON olarak kopyalandı!');
+      } catch (e) { showToast('JSON kutuya aktarıldı.'); }
+    });
+
+    document.getElementById('addCardForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const es = document.getElementById('newEs').value.trim(), tr = document.getElementById('newTr').value.trim(), exEs = document.getElementById('newExEs').value.trim(), level = document.getElementById('newCat').value;
+      if (!es || !tr) return;
+      state.cards.unshift({ id: 'u_' + Date.now(), level, es, tr, exEs, exTr: '', mastered: false });
+      saveState(); e.target.reset(); renderAll(); showToast(`${level} havuzuna eklendi!`);
+    });
+
+    loadState();
+    renderAll();
+    initAuth();
+  </script>
+</body>
+</html>
