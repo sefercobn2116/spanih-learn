@@ -30,7 +30,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const files = ['index.html', 'manifest.webmanifest', 'pwa-icon.svg', 'sw.js', 'tailwind.input.css'];
+            const files = ['index.html', 'manifest.webmanifest', 'pwa-icon.svg', 'sw.js', 'tailwind.input.css', 'supabase-config.js'];
             await fs.promises.mkdir('public', { recursive: true });
             for (const file of files) {
               const { data } = await github.rest.repos.getContent({

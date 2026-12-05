@@ -1,6 +1,6 @@
 # Español B2
 
-A bilingual, mobile-first Spanish study app. On first visit, choose Spanish–Turkish or Spanish–English; change the pair at any time with the language button in the header. The app includes level-based flashcards (A0-B2), written and speaking practice, level exams, grammar patterns, Apple Podcasts recommendations and device-local progress.
+A bilingual, mobile-first Spanish study app. On first visit, choose Spanish–Turkish or Spanish–English; change the pair at any time with the language button in the header. The app includes level-based flashcards (A0-B2), written and speaking practice, level exams, grammar patterns, Apple Podcasts recommendations, word review and optional account-based progress sync.
 
 ## Publish on GitHub Pages
 
@@ -8,22 +8,43 @@ A bilingual, mobile-first Spanish study app. On first visit, choose Spanish–Tu
 2. Set the build source to **GitHub Actions**.
 3. Push to `main` (or manually run **Deploy app to GitHub Pages** under **Actions**).
 4. Wait for the deployment to finish and open the HTTPS URL shown by the workflow.
-5. On iPhone, open that URL in Safari, tap **Share → Add to Home Screen**.
+5. To enable account sync, follow **Set up private progress sync** below.
+6. On iPhone, open that URL in Safari, tap **Share → Add to Home Screen**.
 
 The project URL is <https://sefercobn2116.github.io/spanih-learn/>.
 
-The deployment workflow builds the Tailwind stylesheet locally and publishes it with the app, avoiding a runtime dependency on a third-party JavaScript CDN. The service worker caches the app shell and resources as they are successfully loaded. Open the app online at least once before relying on offline access. Podcast playback requires an internet connection.
+The deployment workflow builds the Tailwind stylesheet locally and publishes it with the app. Supabase JS v2.120.0 is loaded from jsDelivr for account login and cloud sync; without Supabase configuration, the app continues to save progress on the current device. The service worker caches the app shell and resources as they are successfully loaded. Open the app online at least once before relying on offline access. Podcast playback requires an internet connection.
 
-This project and its Pages site are public. Do not commit credentials or personal study data; learning progress stays in this browser on your device.
+This project and its Pages site are public. Never commit a Supabase `service_role` key, personal study data, or any other secret.
 
 ## Use on iPhone
 
 - Allow microphone access in Safari when prompted. If live speech recognition is unavailable, use the iOS keyboard dictation button.
 - Use the **Podcasts** tab to open level-appropriate shows in Apple Podcasts. Tapping the link hands off to iOS; playback may still require a tap in Apple Podcasts.
-- Flashcard mastery, listened-show markers, exam progress and unlocked levels are stored in that browser on that device. Browser storage is not a cross-device backup.
+- Use the cloud account button to create an account or sign in. Email confirmation may be required depending on the Supabase Auth settings.
+- Once sync is configured, flashcard mastery, reviewed words, podcast markers, exam progress, unlocked levels and language preference are stored for the signed-in user and follow them across devices.
+- Without an account, progress is stored only in that browser on that device. If a cloud request fails, local changes remain on the device and an error is shown.
+- Sentence review checks that the sentence has at least four words and uses a target word; it does not claim to validate Spanish grammar.
 
 ## Data and privacy
 
-There is no application server, account sync, admin page, or browser-side GitHub write capability. The public app cannot change this repository. App content is maintained through authenticated repository commits and published by GitHub Actions. Never put access tokens or other credentials in the app.
+The public app has no admin page or browser-side GitHub write capability. App content is maintained through authenticated repository commits and published by GitHub Actions. Supabase Auth handles account credentials; the browser only receives the project URL and publishable/anon key. Row Level Security restricts progress records to their owner.
 
-The language choice and study progress are saved locally in the browser. The public app does not provide authentication or protect information entered into the device.
+### Set up private progress sync
+
+1. Create a Supabase project and open **SQL Editor**.
+2. Run the contents of [`supabase-schema.sql`](./supabase-schema.sql). It creates `public.user_progress` and enables row-level policies so an authenticated user can only read or change the row whose `user_id` equals `auth.uid()`.
+3. In Supabase **Project Settings → API**, copy the Project URL and the **publishable key** (or legacy anon key). Add them to `supabase-config.js`:
+
+   ```js
+   window.SUPABASE_CONFIG = {
+     url: 'https://YOUR-PROJECT.supabase.co',
+     anonKey: 'YOUR-PUBLISHABLE-OR-ANON-KEY'
+   };
+   ```
+
+4. In **Authentication → URL Configuration**, set the site URL to the GitHub Pages URL and allow that URL as a redirect URL. Configure email confirmation to match your preference.
+5. Commit and push `supabase-config.js` with the public URL/key. This key is designed for browser use; **never use or publish a `service_role` key**.
+6. Wait for the GitHub Pages workflow, then reload the app and create an account. If an account has no existing cloud record, signing up imports the current browser's saved progress once.
+
+Each user has one JSON progress record keyed by their Supabase user ID. RLS is the security boundary; do not remove or weaken the policies. Changes sync after a short debounce, with the most recently saved full progress record winning if multiple devices edit simultaneously. A failed sync does not delete the local copy.

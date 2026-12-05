@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./app.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #0f172a;
@@ -21,11 +22,25 @@
       margin: 0;
       padding-bottom: env(safe-area-inset-bottom, 20px);
       overflow-x: hidden;
+      background-image: radial-gradient(ellipse at 12% -8%, rgba(99, 102, 241, 0.2), transparent 42%),
+        radial-gradient(ellipse at 92% 18%, rgba(14, 165, 233, 0.11), transparent 38%);
+      background-attachment: fixed;
     }
     .glass {
       background: rgba(30, 41, 59, 0.85);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 16px 38px rgba(2, 6, 23, 0.18);
+    }
+    main section:not(.hidden) { animation: section-enter 0.28s ease-out both; }
+    .nav-btn { min-height: 3.25rem; transition: color 0.2s ease, transform 0.2s ease; }
+    .nav-btn:active, button:active { transform: scale(0.97); }
+    .card-face { box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 20px 50px rgba(2,6,23,0.25); }
+    .review-input { min-height: 3rem; }
+    @keyframes section-enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 380px) {
+      #speechRateSelect { max-width: 6.5rem; }
+      .tab-label { font-size: 9px; }
     }
     .card-flip { perspective: 1000px; cursor: pointer; }
     .card-inner {
@@ -77,6 +92,31 @@
     </div>
   </div>
 
+  <div id="accountOverlay" class="fixed inset-0 z-40 bg-slate-950/90 backdrop-blur-md flex items-center justify-center px-4 hidden" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="w-full max-w-sm glass rounded-3xl p-6 space-y-4 border border-sky-400/25 shadow-2xl">
+      <div class="text-center space-y-1">
+        <span class="text-3xl">☁️</span>
+        <h2 id="accountTitle" class="text-lg font-extrabold text-white">İlerlemeni eşitle</h2>
+        <p id="accountDescription" class="text-xs text-slate-400">Seviyeni ve çalışmalarını her cihazda korumak için hesap oluştur.</p>
+      </div>
+      <form id="accountForm" class="space-y-3">
+        <label id="accountEmailLabel" class="sr-only" for="accountEmail">Email</label>
+        <input id="accountEmail" type="email" required autocomplete="email" placeholder="E-posta" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        <label id="accountPasswordLabel" class="sr-only" for="accountPassword">Password</label>
+        <input id="accountPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Şifre (en az 8 karakter)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        <p id="accountError" class="hidden text-xs text-rose-300 font-semibold"></p>
+        <button id="accountSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold">Giriş yap</button>
+      </form>
+      <p id="accountStatus" role="status" class="hidden text-xs text-center text-slate-300"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="accountModeBtn" type="button" class="py-2 rounded-xl bg-slate-800 text-xs font-semibold text-slate-200">Hesap oluştur</button>
+        <button id="accountSignOutBtn" type="button" class="hidden py-2 rounded-xl bg-rose-900/70 text-xs font-semibold text-rose-100">Çıkış yap</button>
+        <button id="accountCloseBtn" type="button" class="py-2 rounded-xl bg-slate-800 text-xs font-semibold text-slate-200">Bu cihazda devam et</button>
+      </div>
+      <p id="accountPrivacyNote" class="text-[11px] text-slate-500 text-center">İlerlemen hesabında özel tutulur. Çevrimdışı değişiklikler bağlantı gelince eşitlenir.</p>
+    </div>
+  </div>
+
   <div class="w-full max-w-md min-h-screen flex flex-col relative pb-24">
     <!-- Top Header -->
     <header class="px-4 pt-3.5 pb-3 flex items-center justify-between sticky top-0 z-20 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
@@ -98,6 +138,7 @@
           🔥 <span id="masteredCount">0</span>/<span id="totalCount">0</span>
         </div>
         <button id="changeLanguageBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 hover:text-white" aria-label="Change learning languages">🌐 EN</button>
+        <button id="accountBtn" type="button" class="px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-400/25 text-[10px] font-bold text-sky-200">☁️</button>
       </div>
     </header>
 
@@ -173,6 +214,53 @@
         <button id="goExamCtaBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold hover:bg-amber-500/25">
           🏆 Seviyeyi Bitirdin mi? Yazılı + Sesli Final Sınavına Gir →
         </button>
+      </section>
+
+      <section id="tab-review" class="hidden space-y-4">
+        <div class="glass rounded-3xl p-5 space-y-3 border border-sky-400/20 bg-gradient-to-br from-sky-950/50 via-slate-900/80 to-indigo-950/40">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p id="reviewKicker" class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-sky-300">Daily practice</p>
+              <h2 id="reviewTitle" class="mt-1 text-xl font-black text-white">Word review</h2>
+              <p id="reviewIntro" class="mt-1 text-xs leading-relaxed text-slate-300">Review every word in your unlocked levels. Write it, then use it in your own sentence.</p>
+            </div>
+            <span class="rounded-2xl bg-sky-400/10 px-3 py-2 text-center">
+              <span id="reviewCount" class="block text-lg font-black text-sky-200">0</span>
+              <span id="reviewCountLabel" class="block text-[9px] font-bold uppercase text-sky-300">words</span>
+            </span>
+          </div>
+          <div class="h-2 overflow-hidden rounded-full bg-slate-800">
+            <div id="reviewProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-sky-400 to-indigo-400 transition-all duration-300"></div>
+          </div>
+          <p id="reviewProgressText" class="text-[11px] font-semibold text-slate-400">0 of 0 words completed</p>
+        </div>
+        <div id="reviewEmpty" class="hidden glass rounded-2xl p-6 text-center">
+          <span class="text-3xl">🎉</span>
+          <h3 id="reviewEmptyTitle" class="mt-2 font-bold text-white">Review complete</h3>
+          <p id="reviewEmptyText" class="mt-1 text-xs text-slate-400">You have reviewed every unlocked word.</p>
+          <button id="reviewRestartBtn" type="button" class="mt-4 rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white">Review again</button>
+        </div>
+        <article id="reviewCard" class="glass rounded-3xl p-5 space-y-4 border border-slate-700/80">
+          <div class="flex items-center justify-between">
+            <span id="reviewLevel" class="rounded-full bg-indigo-500/15 px-3 py-1 text-[10px] font-extrabold tracking-wider text-indigo-200">A0</span>
+            <span id="reviewStage" class="text-[10px] font-bold uppercase tracking-widest text-sky-300">Step 1 of 2 · Write</span>
+          </div>
+          <div class="rounded-2xl bg-slate-950/60 p-5 text-center">
+            <p id="reviewPrompt" class="text-xl font-black leading-snug text-white"></p>
+            <p id="reviewExample" class="mt-2 text-sm italic text-slate-400"></p>
+          </div>
+          <div id="reviewWritePanel" class="space-y-3">
+            <label id="reviewWriteLabel" for="reviewWriteInput" class="text-xs font-semibold text-slate-300">Write the Spanish translation</label>
+            <input id="reviewWriteInput" type="text" autocomplete="off" class="review-input w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+            <button id="reviewWriteSubmit" type="button" class="w-full rounded-xl bg-sky-600 py-3 text-sm font-bold text-white hover:bg-sky-500">Check translation</button>
+          </div>
+          <div id="reviewSentencePanel" class="hidden space-y-3">
+            <label id="reviewSentenceLabel" for="reviewSentenceInput" class="text-xs font-semibold text-slate-300">Write an original Spanish sentence with this word</label>
+            <textarea id="reviewSentenceInput" rows="3" class="review-input w-full resize-y rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none"></textarea>
+            <button id="reviewSentenceSubmit" type="button" class="w-full rounded-xl bg-indigo-600 py-3 text-sm font-bold text-white hover:bg-indigo-500">Check sentence & continue</button>
+          </div>
+          <p id="reviewFeedback" role="status" class="hidden rounded-xl p-3 text-xs font-semibold"></p>
+        </article>
       </section>
 
       <!-- TAB 2: VOICE & ROLEPLAY -->
@@ -300,8 +388,11 @@
 
     </main>
 
-    <!-- Bottom 5-Tab Bar -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 glass border-t border-slate-800 tab-bar px-1 pt-2 grid grid-cols-5 gap-0.5">
+    <!-- Bottom 6-Tab Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 glass border-t border-slate-800 tab-bar px-1 pt-2 grid grid-cols-6 gap-0.5">
+      <button type="button" data-tab="review" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-medium">
+        <span class="text-base">🔁</span><span class="tab-label text-[10px]">Review</span>
+      </button>
       <button type="button" data-tab="cards" class="nav-btn flex flex-col items-center py-1 rounded-xl text-indigo-400 font-bold">
         <span class="text-base">🃏</span><span class="text-[10px]">Kartlar</span>
       </button>
@@ -320,9 +411,12 @@
     </nav>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="./supabase-config.js"></script>
   <script>
     const STORAGE_KEY = 'espanol_b2_pwa_v3';
     const LANGUAGE_KEY = 'espanol_b2_language_v1';
+    const MIGRATION_KEY = 'espanol_b2_pending_migration_v1';
     const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
     const PODCASTS = [
       { id: '201598403', level: 'A0', title: 'Coffee Break Spanish', publisher: 'Coffee Break Languages', description: 'Sıfırdan başlayanlar için yapılandırılmış dersler; başlangıçta kelime ve temel cümlelere odaklan.' },
@@ -463,13 +557,24 @@
       subjId: 'yo',
       polarity: 'pos',
       activeTab: 'cards',
+      reviewStep: 0,
+      reviewWordKey: null,
       examWIdx: 0,
       examWPassed: 0,
       examVIdx: 0,
       examVPassed: 0,
       listenedPodcasts: [],
+      reviewedWords: [],
       pair: null
     };
+    let cloudClient = null;
+    let cloudUser = null;
+    let cloudReady = false;
+    let cloudDirty = false;
+    let accountMode = 'signin';
+    let cloudSaveTimer = null;
+    let authLoadGeneration = 0;
+    let cloudSyncWarningShown = false;
 
     const ENGLISH = {
       'Kartlar': 'Cards', 'Konuşma': 'Speaking', 'Sınav': 'Exams', 'Mantık': 'Grammar', 'Podcast': 'Podcasts',
@@ -766,9 +871,31 @@
       document.getElementById('changeLanguageBtn').setAttribute('aria-label', state.pair === 'en' ? 'Change learning languages' : 'Öğrenme dillerini değiştir');
       document.getElementById('languageTitle').textContent = state.pair === 'en' ? 'Choose your learning languages' : 'Öğrenme dilini seç';
       document.getElementById('languageDescription').textContent = state.pair === 'en' ? 'Which language would you like to use to learn Spanish?' : 'İspanyolca öğrenirken hangi dili kullanmak istersin?';
-      document.getElementById('languagePrivacyNote').textContent = state.pair === 'en' ? 'Your choice and learning progress are saved only in this browser.' : 'Dil tercihin ve öğrenme ilerlemen yalnızca bu tarayıcıya kaydedilir.';
+      document.getElementById('languagePrivacyNote').textContent = state.pair === 'en'
+        ? 'Without an account, your choice and progress stay in this browser. Sign in to sync progress across devices.'
+        : 'Hesap olmadan dil tercihin ve ilerlemen bu tarayıcıda kalır. Cihazlar arasında eşitlemek için giriş yap.';
       document.querySelector('[data-language-pair="tr"]').textContent = '🇹🇷 Español + Türkçe';
       document.querySelector('[data-language-pair="en"]').textContent = '🇬🇧 Español + English';
+      const english = state.pair === 'en';
+      document.querySelector('[data-tab="review"] .tab-label').textContent = english ? 'Review' : 'Tekrar';
+      document.getElementById('reviewCountLabel').textContent = english ? 'words' : 'kelime';
+      document.getElementById('reviewKicker').textContent = english ? 'Daily practice' : 'Günlük çalışma';
+      document.getElementById('reviewTitle').textContent = english ? 'Word review' : 'Kelime tekrarı';
+      document.getElementById('reviewIntro').textContent = english
+        ? 'Review every word in your unlocked levels. Write it, then use it in your own sentence.'
+        : 'Açık seviyelerdeki kelimeleri tekrar et. Önce yaz, sonra kendi cümlende kullan.';
+      document.getElementById('reviewEmptyTitle').textContent = english ? 'Review complete' : 'Tekrar tamamlandı';
+      document.getElementById('reviewEmptyText').textContent = english
+        ? 'You have reviewed every unlocked word.' : 'Açık seviyelerdeki bütün kelimeleri tekrar ettin.';
+      document.getElementById('reviewRestartBtn').textContent = english ? 'Review again' : 'Yeniden başla';
+      document.getElementById('reviewWriteLabel').textContent = english ? 'Write the Spanish translation' : 'İspanyolca karşılığını yaz';
+      document.getElementById('reviewWriteInput').placeholder = english ? 'Type the Spanish word or phrase…' : 'İspanyolca kelimeyi veya ifadeyi yaz…';
+      document.getElementById('reviewWriteSubmit').textContent = english ? 'Check translation' : 'Çeviriyi kontrol et';
+      document.getElementById('reviewSentenceLabel').textContent = english
+        ? 'Write an original Spanish sentence with this word' : 'Bu kelimeyi kullanarak özgün bir İspanyolca cümle yaz';
+      document.getElementById('reviewSentenceInput').placeholder = english ? 'Write at least 4 words…' : 'En az 4 kelime yaz…';
+      document.getElementById('reviewSentenceSubmit').textContent = english ? 'Check sentence & continue' : 'Cümleyi kontrol et ve devam et';
+      updateAccountUI();
     }
 
     function selectLanguagePair(pair) {
@@ -782,27 +909,23 @@
       document.getElementById('languageOverlay').classList.add('hidden');
       applyStaticLanguage();
       renderAll();
+      saveState();
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (Array.isArray(p.cards) && p.cards.length) state.cards = p.cards;
-          if (Array.isArray(p.scenes) && p.scenes.length) state.scenes = p.scenes;
-          if (Number.isInteger(p.unlockedIdx)) state.unlockedIdx = Math.max(0, Math.min(LEVELS.length - 1, p.unlockedIdx));
-          if (Number.isInteger(p.examWIdx)) state.examWIdx = Math.max(0, p.examWIdx);
-          if (Number.isInteger(p.examWPassed)) state.examWPassed = Math.max(0, p.examWPassed);
-          if (Number.isInteger(p.examVIdx)) state.examVIdx = Math.max(0, p.examVIdx);
-          if (Number.isInteger(p.examVPassed)) state.examVPassed = Math.max(0, p.examVPassed);
-          if (Array.isArray(p.listenedPodcasts)) state.listenedPodcasts = p.listenedPodcasts.filter(id => typeof id === 'string');
-        }
-        const savedPair = localStorage.getItem(LANGUAGE_KEY);
-        if (savedPair === 'tr' || savedPair === 'en') state.pair = savedPair;
-      } catch (e) {
-        showToast(translate('Kayıtlı veriler okunamadı. Varsayılan içerik yüklendi; verini dışa aktarıp yedekle.'), true);
-      }
+    function applyProgressData(p) {
+      if (!p || typeof p !== 'object' || Array.isArray(p)) return;
+      if (Array.isArray(p.cards) && p.cards.length) state.cards = p.cards;
+      if (Array.isArray(p.scenes) && p.scenes.length) state.scenes = p.scenes;
+      if (Number.isInteger(p.unlockedIdx)) state.unlockedIdx = Math.max(0, Math.min(LEVELS.length - 1, p.unlockedIdx));
+      if (Number.isInteger(p.examWIdx)) state.examWIdx = Math.max(0, p.examWIdx);
+      if (Number.isInteger(p.examWPassed)) state.examWPassed = Math.max(0, p.examWPassed);
+      if (Number.isInteger(p.examVIdx)) state.examVIdx = Math.max(0, p.examVIdx);
+      if (Number.isInteger(p.examVPassed)) state.examVPassed = Math.max(0, p.examVPassed);
+      if (Array.isArray(p.listenedPodcasts)) state.listenedPodcasts = p.listenedPodcasts.filter(id => typeof id === 'string');
+      if (Array.isArray(p.reviewedWords)) state.reviewedWords = p.reviewedWords.filter(id => typeof id === 'string');
+      if (p.reviewStep === 1) state.reviewStep = 1;
+      if (typeof p.reviewWordKey === 'string') state.reviewWordKey = p.reviewWordKey;
+      if (p.pair === 'tr' || p.pair === 'en') state.pair = p.pair;
       if (!state.cards.length) state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
       if (!state.scenes.length) state.scenes = JSON.parse(JSON.stringify(DEFAULT_SCENES));
       const exam = EXAMS[LEVELS[state.unlockedIdx]];
@@ -810,6 +933,36 @@
       state.examVPassed = Math.min(state.examVPassed, exam.voice.length);
       state.examWIdx = Math.min(state.examWIdx, Math.max(0, exam.written.length - 1));
       state.examVIdx = Math.min(state.examVIdx, Math.max(0, exam.voice.length - 1));
+    }
+
+    function getProgressData() {
+      return {
+        cards: state.cards,
+        scenes: state.scenes,
+        unlockedIdx: state.unlockedIdx,
+        examWIdx: state.examWIdx,
+        examWPassed: state.examWPassed,
+        examVIdx: state.examVIdx,
+        examVPassed: state.examVPassed,
+        listenedPodcasts: state.listenedPodcasts,
+        reviewedWords: state.reviewedWords,
+        reviewStep: state.reviewStep,
+        reviewWordKey: state.reviewWordKey,
+        pair: state.pair
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) applyProgressData(JSON.parse(raw));
+        const savedPair = localStorage.getItem(LANGUAGE_KEY);
+        if (savedPair === 'tr' || savedPair === 'en') state.pair = savedPair;
+      } catch (e) {
+        showToast(translate('Kayıtlı veriler okunamadı. Varsayılan içerik yüklendi; verini dışa aktarıp yedekle.'), true);
+      }
+      if (!state.cards.length) state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      if (!state.scenes.length) state.scenes = JSON.parse(JSON.stringify(DEFAULT_SCENES));
       try {
         localStorage.removeItem('espanol_b2_auth_v1');
         localStorage.removeItem('espanol_b2_gh_v1');
@@ -820,19 +973,13 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          cards: state.cards,
-          scenes: state.scenes,
-          unlockedIdx: state.unlockedIdx,
-          examWIdx: state.examWIdx,
-          examWPassed: state.examWPassed,
-          examVIdx: state.examVIdx,
-          examVPassed: state.examVPassed,
-          listenedPodcasts: state.listenedPodcasts
-        }));
+        const key = cloudUser ? `${STORAGE_KEY}:user:${cloudUser.id}` : STORAGE_KEY;
+        localStorage.setItem(key, JSON.stringify(getProgressData()));
       } catch (e) {
         showToast(translate('Bu cihazda kayıt yapılamadı. Tarayıcı depolama alanını kontrol et ve verini dışa aktar.'), true);
       }
+      if (cloudUser && !cloudReady) cloudDirty = true;
+      if (cloudUser && cloudClient && cloudReady) scheduleCloudSave();
     }
 
     function showToast(msg, isError = false) {
@@ -842,6 +989,284 @@
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function setAccountStatus(message, isError = false) {
+      const status = document.getElementById('accountStatus');
+      status.textContent = message;
+      status.className = `text-xs text-center ${isError ? 'text-rose-300' : 'text-slate-300'}`;
+    }
+
+    function updateAccountUI() {
+      const english = state.pair === 'en';
+      const signedIn = Boolean(cloudUser);
+      const accountButton = document.getElementById('accountBtn');
+      accountButton.textContent = signedIn ? '☁️✓' : '☁️';
+      accountButton.title = signedIn
+        ? (english ? `Synced as ${cloudUser.email}` : `${cloudUser.email} olarak eşitlendi`)
+        : (english ? 'Sign in to sync progress' : 'İlerlemeyi eşitlemek için giriş yap');
+      accountButton.setAttribute('aria-label', accountButton.title);
+      document.getElementById('accountTitle').textContent = signedIn
+        ? (english ? 'Your account' : 'Hesabın')
+        : (english ? 'Sync your progress' : 'İlerlemeni eşitle');
+      document.getElementById('accountDescription').textContent = signedIn
+        ? (english ? `Signed in as ${cloudUser.email}.` : `${cloudUser.email} hesabıyla giriş yapıldı.`)
+        : (english
+          ? 'Create an account to keep your level and practice on every device.'
+          : 'Seviyeni ve çalışmalarını her cihazda korumak için hesap oluştur.');
+      document.getElementById('accountEmail').placeholder = english ? 'Email' : 'E-posta';
+      document.getElementById('accountPassword').placeholder = english ? 'Password (at least 8 characters)' : 'Şifre (en az 8 karakter)';
+      document.getElementById('accountEmailLabel').textContent = english ? 'Email' : 'E-posta';
+      document.getElementById('accountPasswordLabel').textContent = english ? 'Password' : 'Şifre';
+      document.getElementById('accountPassword').autocomplete = accountMode === 'signup' ? 'new-password' : 'current-password';
+      document.getElementById('accountSubmitBtn').textContent = accountMode === 'signup'
+        ? (english ? 'Create account' : 'Hesap oluştur')
+        : (english ? 'Sign in' : 'Giriş yap');
+      document.getElementById('accountModeBtn').textContent = accountMode === 'signup'
+        ? (english ? 'I already have an account' : 'Zaten hesabım var')
+        : (english ? 'Create account' : 'Hesap oluştur');
+      document.getElementById('accountCloseBtn').textContent = english ? 'Continue on this device' : 'Bu cihazda devam et';
+      document.getElementById('accountSignOutBtn').textContent = english ? 'Sign out' : 'Çıkış yap';
+      document.getElementById('accountPrivacyNote').textContent = english
+        ? 'Progress is private to your account. Offline changes sync when you reconnect.'
+        : 'İlerlemen hesabında özel tutulur. Çevrimdışı değişiklikler bağlantı gelince eşitlenir.';
+      document.getElementById('accountForm').classList.toggle('hidden', signedIn);
+      document.getElementById('accountModeBtn').classList.toggle('hidden', signedIn);
+      document.getElementById('accountSignOutBtn').classList.toggle('hidden', !signedIn);
+      document.getElementById('accountSubmitBtn').disabled = !cloudClient;
+      if (!cloudClient && !signedIn) {
+        const config = window.SUPABASE_CONFIG;
+        const configured = config && typeof config.url === 'string' && config.url.trim()
+          && typeof config.anonKey === 'string' && config.anonKey.trim();
+        const message = !configured
+          ? (english
+            ? 'Cloud sync is not configured yet. Add the Supabase project URL and publishable key in supabase-config.js.'
+            : 'Bulut eşitlemesi henüz kurulmadı. supabase-config.js dosyasına Supabase proje URL’si ve publishable anahtarı ekle.')
+          : (english
+            ? 'The Supabase client could not load. Check your internet connection and reload the app.'
+            : 'Supabase istemcisi yüklenemedi. İnternet bağlantını kontrol edip uygulamayı yenile.');
+        setAccountStatus(message, true);
+      }
+    }
+
+    function scheduleCloudSave() {
+      if (!cloudClient || !cloudUser || !cloudReady) return;
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(async () => {
+        const userId = cloudUser && cloudUser.id;
+        if (!userId) return;
+        try {
+          const { error } = await cloudClient.from('user_progress').upsert({
+            user_id: userId,
+            data: getProgressData(),
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'user_id' });
+          if (error) throw error;
+          cloudDirty = false;
+          cloudSyncWarningShown = false;
+          if (!document.getElementById('accountOverlay').classList.contains('hidden')) {
+            setAccountStatus(state.pair === 'en' ? 'Progress synced to your account.' : 'İlerlemen hesabınla eşitlendi.');
+          }
+        } catch (error) {
+          console.error('Cloud progress sync failed:', error);
+          if (!cloudSyncWarningShown) {
+            showToast(state.pair === 'en'
+              ? 'Cloud sync failed. Your changes remain saved on this device.'
+              : 'Bulut eşitlemesi başarısız. Değişikliklerin bu cihazda kayıtlı kaldı.', true);
+            cloudSyncWarningShown = true;
+          }
+        }
+      }, 500);
+    }
+
+    function applyGuestProgress() {
+      state.cards = [];
+      state.scenes = [];
+      state.unlockedIdx = 0;
+      state.examWIdx = 0;
+      state.examWPassed = 0;
+      state.examVIdx = 0;
+      state.examVPassed = 0;
+      state.listenedPodcasts = [];
+      state.reviewedWords = [];
+      state.reviewStep = 0;
+      state.reviewWordKey = null;
+      cloudDirty = false;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) applyProgressData(JSON.parse(raw));
+        const pair = localStorage.getItem(LANGUAGE_KEY);
+        if (pair === 'tr' || pair === 'en') state.pair = pair;
+      } catch (error) {
+        console.error('Could not restore this device progress:', error);
+        showToast(translate('Kayıtlı veriler okunamadı. Varsayılan içerik yüklendi; verini dışa aktarıp yedekle.'), true);
+      }
+      if (!state.cards.length) state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      if (!state.scenes.length) state.scenes = JSON.parse(JSON.stringify(DEFAULT_SCENES));
+      renderAll();
+      applyStaticLanguage();
+    }
+
+    async function loadProgressForUser(user) {
+      const generation = ++authLoadGeneration;
+      const localKey = `${STORAGE_KEY}:user:${user.id}`;
+      let localData = null;
+      try {
+        const raw = localStorage.getItem(localKey);
+        if (raw) localData = JSON.parse(raw);
+      } catch (error) {
+        console.error('Could not read the account progress cache:', error);
+        showToast(state.pair === 'en' ? 'The saved account cache could not be read.' : 'Hesap kayıt önbelleği okunamadı.', true);
+      }
+
+      let cloudData = null;
+      try {
+        const { data, error } = await cloudClient
+          .from('user_progress')
+          .select('data')
+          .eq('user_id', user.id)
+          .maybeSingle();
+        if (generation !== authLoadGeneration) return;
+        if (error) throw error;
+        cloudData = data && data.data ? data.data : null;
+      } catch (error) {
+        console.error('Could not load cloud progress:', error);
+        cloudUser = user;
+        cloudReady = Boolean(localData);
+        if (localData) {
+          applyProgressData(localData);
+        } else {
+          resetLearningProgress();
+        }
+        updateAccountUI();
+        renderAll();
+        applyStaticLanguage();
+        setAccountStatus(state.pair === 'en'
+          ? 'Could not load cloud progress. Local changes are kept on this device; check your Supabase table and connection.'
+          : 'Bulut ilerlemesi yüklenemedi. Yerel değişiklikler bu cihazda korunuyor; Supabase tablosu ve bağlantıyı kontrol et.', true);
+        return;
+      }
+
+      if (generation !== authLoadGeneration) return;
+      cloudUser = user;
+      cloudReady = true;
+      let shouldUpload = false;
+      if (cloudData && !(cloudDirty && localData)) {
+        applyProgressData(cloudData);
+        if (cloudData.pair === 'tr' || cloudData.pair === 'en') {
+          try { localStorage.setItem(LANGUAGE_KEY, cloudData.pair); }
+          catch (error) {
+            console.error('Could not cache the account language preference:', error);
+            showToast(state.pair === 'en' ? 'Could not save your language choice on this device.' : 'Dil tercihi bu cihazda kaydedilemedi.', true);
+          }
+        }
+      } else {
+        let migrateGuest = false;
+        try {
+          migrateGuest = !cloudData && (localStorage.getItem(MIGRATION_KEY) || '').toLowerCase() === String(user.email || '').toLowerCase();
+          if (migrateGuest) {
+            const guestRaw = localStorage.getItem(STORAGE_KEY);
+            if (guestRaw) applyProgressData(JSON.parse(guestRaw));
+            shouldUpload = true;
+          } else if (localData) {
+            applyProgressData(localData);
+            shouldUpload = !cloudData || cloudDirty;
+          } else {
+            resetLearningProgress();
+            shouldUpload = !cloudData;
+          }
+        } catch (error) {
+          console.error('Could not migrate local progress:', error);
+          showToast(state.pair === 'en' ? 'Local progress could not be imported.' : 'Yerel ilerleme hesaba aktarılamadı.', true);
+        }
+        if (migrateGuest) {
+          try { localStorage.removeItem(MIGRATION_KEY); }
+          catch (error) {
+            console.error('Could not clear the pending progress import:', error);
+            showToast(state.pair === 'en' ? 'The local import marker could not be cleared.' : 'Yerel aktarım işareti temizlenemedi.', true);
+          }
+        }
+      }
+      cloudDirty = false;
+      try {
+        localStorage.setItem(localKey, JSON.stringify(getProgressData()));
+      } catch (error) {
+        console.error('Could not save the account progress cache:', error);
+        showToast(state.pair === 'en' ? 'Cloud data loaded, but the device cache could not be saved.' : 'Bulut verisi yüklendi ancak cihaz önbelleği kaydedilemedi.', true);
+      }
+      updateAccountUI();
+      renderAll();
+      applyStaticLanguage();
+      if (shouldUpload) scheduleCloudSave();
+      setAccountStatus(cloudData
+        ? (state.pair === 'en' ? 'Cloud progress loaded for this account.' : 'Bulut ilerlemesi bu hesap için yüklendi.')
+        : (state.pair === 'en' ? 'Progress is now linked to this account.' : 'İlerlemen bu hesaba bağlandı.'));
+    }
+
+    function resetLearningProgress() {
+      state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      state.scenes = JSON.parse(JSON.stringify(DEFAULT_SCENES));
+      state.unlockedIdx = 0;
+      state.examWIdx = 0;
+      state.examWPassed = 0;
+      state.examVIdx = 0;
+      state.examVPassed = 0;
+      state.listenedPodcasts = [];
+      state.reviewedWords = [];
+      state.reviewStep = 0;
+      state.reviewWordKey = null;
+    }
+
+    async function initializeCloudAuth() {
+      const config = window.SUPABASE_CONFIG;
+      if (!window.supabase || !config || typeof config.url !== 'string' || typeof config.anonKey !== 'string'
+        || !config.url.trim() || !config.anonKey.trim()) {
+        updateAccountUI();
+        return;
+      }
+      try {
+        const parsedUrl = new URL(config.url);
+        const isLocalDevelopment = ['localhost', '127.0.0.1', '[::1]'].includes(parsedUrl.hostname);
+        if (parsedUrl.protocol !== 'https:' && !(isLocalDevelopment && parsedUrl.protocol === 'http:')) {
+          throw new Error('Supabase URL must use HTTPS, except for a local development server.');
+        }
+        cloudClient = window.supabase.createClient(config.url, config.anonKey, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
+        updateAccountUI();
+        const { data, error } = await cloudClient.auth.getSession();
+        if (error) throw error;
+        if (data.session && data.session.user) await loadProgressForUser(data.session.user);
+        else setAccountStatus(state.pair === 'en'
+          ? 'Cloud sync is ready. Sign in to sync your progress.'
+          : 'Bulut eşitlemesi hazır. İlerlemeni eşitlemek için giriş yap.');
+        cloudClient.auth.onAuthStateChange((event, session) => {
+          if (event === 'SIGNED_OUT') {
+            authLoadGeneration += 1;
+            cloudUser = null;
+            cloudReady = false;
+            cloudSyncWarningShown = false;
+            accountMode = 'signin';
+            clearTimeout(cloudSaveTimer);
+            applyGuestProgress();
+            updateAccountUI();
+          } else if (session && session.user && (!cloudUser || cloudUser.id !== session.user.id)) {
+            cloudUser = null;
+            cloudReady = false;
+            cloudSyncWarningShown = false;
+            clearTimeout(cloudSaveTimer);
+            applyGuestProgress();
+            setTimeout(() => loadProgressForUser(session.user), 0);
+          }
+        });
+      } catch (error) {
+        cloudClient = null;
+        console.error('Supabase could not be initialized:', error);
+        updateAccountUI();
+        setAccountStatus(state.pair === 'en'
+          ? `Cloud sync is unavailable: ${error.message}`
+          : `Bulut eşitlemesi kullanılamıyor: ${error.message}`, true);
+      }
     }
 
     let cachedVoices = [];
@@ -976,6 +1401,107 @@
       document.getElementById('quizHintText').classList.add('hidden');
       document.getElementById('quizInput').value = '';
       document.getElementById('quizFeedback').classList.add('hidden');
+    }
+
+    function getReviewCards() {
+      const unlocked = getUnlockedLevels();
+      return state.cards.filter(card => unlocked.includes(card.level));
+    }
+
+    function reviewKey(card) {
+      return String(card.id || `${card.level}:${card.es}`);
+    }
+
+    function renderReview() {
+      const cards = getReviewCards();
+      const completed = cards.filter(card => state.reviewedWords.includes(reviewKey(card))).length;
+      const pending = cards.filter(card => !state.reviewedWords.includes(reviewKey(card)));
+      const current = pending.find(card => reviewKey(card) === state.reviewWordKey) || pending[0];
+      document.getElementById('reviewCount').textContent = `${completed}/${cards.length}`;
+      document.getElementById('reviewProgressText').textContent = state.pair === 'en'
+        ? `${completed} of ${cards.length} words completed`
+        : `${completed} / ${cards.length} kelime tamamlandı`;
+      document.getElementById('reviewProgressBar').style.width = cards.length ? `${(completed / cards.length) * 100}%` : '0%';
+      document.getElementById('reviewCard').classList.toggle('hidden', !current);
+      document.getElementById('reviewEmpty').classList.toggle('hidden', Boolean(current));
+      if (!current) return;
+
+      const isSentence = state.reviewStep === 1 && reviewKey(current) === state.reviewWordKey;
+      if (state.reviewWordKey && reviewKey(current) !== state.reviewWordKey) {
+        state.reviewStep = 0;
+        state.reviewWordKey = null;
+      }
+      document.getElementById('reviewLevel').textContent = current.level;
+      document.getElementById('reviewStage').textContent = state.pair === 'en'
+        ? (isSentence ? 'Step 2 of 2 · Sentence' : 'Step 1 of 2 · Write')
+        : (isSentence ? '2. adım · Cümle kur' : '1. adım · Yaz');
+      document.getElementById('reviewPrompt').textContent = isSentence ? current.es : translate(current.tr);
+      document.getElementById('reviewExample').textContent = isSentence
+        ? (state.pair === 'en' ? 'Use the Spanish word in an original sentence.' : 'İspanyolca kelimeyi özgün bir cümlede kullan.')
+        : (state.pair === 'en' ? 'Write its Spanish translation from memory.' : 'İspanyolca karşılığını hafızandan yaz.');
+      document.getElementById('reviewWritePanel').classList.toggle('hidden', isSentence);
+      document.getElementById('reviewSentencePanel').classList.toggle('hidden', !isSentence);
+      document.getElementById('reviewFeedback').classList.add('hidden');
+      document.getElementById('reviewWriteInput').value = '';
+      document.getElementById('reviewSentenceInput').value = '';
+    }
+
+    function showReviewFeedback(message, isCorrect) {
+      const feedback = document.getElementById('reviewFeedback');
+      feedback.className = `rounded-xl border p-3 text-xs font-semibold ${isCorrect
+        ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+        : 'border-rose-500/30 bg-rose-500/10 text-rose-200'}`;
+      feedback.textContent = message;
+    }
+
+    function checkReviewTranslation() {
+      const card = getReviewCards().find(item => reviewKey(item) === state.reviewWordKey) || getReviewCards().find(item => !state.reviewedWords.includes(reviewKey(item)));
+      if (!card) return;
+      const answer = normalizeText(document.getElementById('reviewWriteInput').value).replace(/[\/|]/g, ' ').replace(/\s+/g, ' ').trim();
+      const alternatives = [];
+      const outsideParentheses = card.es.replace(/\(([^)]*)\)/g, (_match, group) => {
+        alternatives.push(...group.split(/[\/|]/));
+        return ' ';
+      });
+      alternatives.push(...outsideParentheses.split(/[\/|]/));
+      const normalizedAlternatives = alternatives.map(value => normalizeText(value).replace(/\s+/g, ' ').trim());
+      const fullPhrase = normalizeText(card.es).replace(/[\/|]/g, ' ').replace(/\s+/g, ' ').trim();
+      const correct = normalizedAlternatives.includes(answer) || answer === fullPhrase;
+      if (!correct) {
+        showReviewFeedback(state.pair === 'en'
+          ? `Not quite. Correct answer: ${card.es}`
+          : `Tam eşleşmedi. Doğru cevap: ${card.es}`, false);
+        return;
+      }
+      state.reviewStep = 1;
+      state.reviewWordKey = reviewKey(card);
+      saveState();
+      renderReview();
+      showReviewFeedback(state.pair === 'en' ? 'Correct. Now write an original sentence with the word.' : 'Doğru. Şimdi bu kelimeyle özgün bir cümle yaz.', true);
+    }
+
+    function checkReviewSentence() {
+      const card = getReviewCards().find(item => reviewKey(item) === state.reviewWordKey);
+      if (!card || state.reviewStep !== 1) return;
+      const sentence = normalizeText(document.getElementById('reviewSentenceInput').value);
+      const words = sentence.split(' ').filter(Boolean);
+      const stopWords = new Set(['que', 'los', 'las', 'una', 'uno', 'unos', 'unas', 'del', 'por', 'para', 'con', 'sin', 'pero', 'como', 'muy', 'esto', 'esta', 'este', 'eso', 'ese', 'ella', 'ellos', 'ellas']);
+      const tokens = normalizeText(card.es).split(/[\s/|,;]+/).filter(Boolean);
+      let keywords = tokens.filter(word => word.length >= 3 && !stopWords.has(word));
+      if (!keywords.length) keywords = tokens.filter(word => word.length >= 2 && !stopWords.has(word));
+      const containsTarget = keywords.some(keyword => words.includes(keyword));
+      if (words.length < 4 || !containsTarget) {
+        showReviewFeedback(state.pair === 'en'
+          ? `Write at least 4 words and include a word from “${card.es}”. This checks length and word use, not grammar.`
+          : `En az 4 kelime yaz ve “${card.es}” içinden bir kelime kullan. Bu kontrol uzunluk ve kelime kullanımını denetler, dil bilgisini değil.`, false);
+        return;
+      }
+      state.reviewedWords.push(reviewKey(card));
+      state.reviewStep = 0;
+      state.reviewWordKey = null;
+      saveState();
+      renderReview();
+      showToast(state.pair === 'en' ? 'Word reviewed — nice work!' : 'Kelime tekrar edildi, harika!');
     }
 
     function getUnlockedScenes() {
@@ -1240,14 +1766,14 @@
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ['cards', 'speak', 'exam', 'logic', 'podcasts'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName));
+      ['review', 'cards', 'speak', 'exam', 'logic', 'podcasts'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName));
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.className = `nav-btn flex flex-col items-center py-1 rounded-xl ${active ? 'text-indigo-400 font-bold' : 'text-slate-400 font-medium'}`;
       });
     }
 
-    function renderAll() { renderLevelChips(); renderCards(); renderScene(); renderExam(); renderLogic(); renderPodcasts(); }
+    function renderAll() { renderLevelChips(); renderCards(); renderReview(); renderScene(); renderExam(); renderLogic(); renderPodcasts(); }
 
     // Event Listeners
     document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -1255,8 +1781,92 @@
     document.getElementById('changeLanguageBtn').addEventListener('click', () => {
       document.getElementById('languageOverlay').classList.remove('hidden');
     });
+    document.getElementById('accountBtn').addEventListener('click', () => {
+      updateAccountUI();
+      document.getElementById('accountOverlay').classList.remove('hidden');
+    });
+    document.getElementById('accountCloseBtn').addEventListener('click', () => {
+      document.getElementById('accountOverlay').classList.add('hidden');
+    });
+    document.getElementById('accountModeBtn').addEventListener('click', () => {
+      accountMode = accountMode === 'signin' ? 'signup' : 'signin';
+      document.getElementById('accountError').classList.add('hidden');
+      updateAccountUI();
+    });
+    document.getElementById('accountForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const errorEl = document.getElementById('accountError');
+      errorEl.classList.add('hidden');
+      if (!cloudClient) {
+        setAccountStatus(state.pair === 'en' ? 'Cloud sync is not configured.' : 'Bulut eşitlemesi kurulmamış.', true);
+        return;
+      }
+      const email = document.getElementById('accountEmail').value.trim();
+      const password = document.getElementById('accountPassword').value;
+      const submit = document.getElementById('accountSubmitBtn');
+      submit.disabled = true;
+      try {
+        if (accountMode === 'signup') {
+          localStorage.setItem(MIGRATION_KEY, email);
+          const { data, error } = await cloudClient.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.session && data.session.user) {
+            setAccountStatus(state.pair === 'en'
+              ? 'Account created. Your existing device progress will be imported.'
+              : 'Hesap oluşturuldu. Bu cihazdaki ilerlemen aktarılacak.');
+          } else {
+            setAccountStatus(state.pair === 'en'
+              ? 'Check your email to confirm the account, then sign in here.'
+              : 'Hesabını doğrulamak için e-postanı kontrol et, ardından buradan giriş yap.');
+          }
+        } else {
+          const { error } = await cloudClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          setAccountStatus(state.pair === 'en' ? 'Signed in. Loading your progress…' : 'Giriş yapıldı. İlerlemen yükleniyor…');
+        }
+      } catch (error) {
+        console.error('Account authentication failed:', error);
+        if (accountMode === 'signup') {
+          try {
+            if ((localStorage.getItem(MIGRATION_KEY) || '').toLowerCase() === email.toLowerCase()) {
+              localStorage.removeItem(MIGRATION_KEY);
+            }
+          } catch (storageError) {
+            console.error('Could not clear the pending progress import:', storageError);
+          }
+        }
+        errorEl.textContent = error.message || (state.pair === 'en' ? 'Could not authenticate.' : 'Kimlik doğrulanamadı.');
+        errorEl.classList.remove('hidden');
+      } finally {
+        submit.disabled = !cloudClient;
+      }
+    });
+    document.getElementById('accountSignOutBtn').addEventListener('click', async () => {
+      if (!cloudClient) return;
+      const button = document.getElementById('accountSignOutBtn');
+      button.disabled = true;
+      try {
+        const { error } = await cloudClient.auth.signOut();
+        if (error) throw error;
+        document.getElementById('accountOverlay').classList.add('hidden');
+      } catch (error) {
+        console.error('Could not sign out:', error);
+        setAccountStatus(state.pair === 'en' ? `Could not sign out: ${error.message}` : `Çıkış yapılamadı: ${error.message}`, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
     document.querySelectorAll('.language-choice').forEach(button => {
       button.addEventListener('click', () => selectLanguagePair(button.dataset.languagePair));
+    });
+    document.getElementById('reviewWriteSubmit').addEventListener('click', checkReviewTranslation);
+    document.getElementById('reviewSentenceSubmit').addEventListener('click', checkReviewSentence);
+    document.getElementById('reviewRestartBtn').addEventListener('click', () => {
+      state.reviewedWords = [];
+      state.reviewStep = 0;
+      state.reviewWordKey = null;
+      saveState();
+      renderReview();
     });
 
     document.getElementById('flipContainer').addEventListener('click', (e) => {
@@ -1364,6 +1974,7 @@
     } else {
       document.getElementById('languageOverlay').classList.remove('hidden');
     }
+    initializeCloudAuth();
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       window.addEventListener('load', () => {
@@ -1371,6 +1982,11 @@
           .catch(() => showToast('Çevrimdışı kullanım hazırlanamadı; uygulama çevrimiçi çalışmaya devam ediyor.', true));
       });
     }
+    window.addEventListener('online', () => {
+      if (!cloudClient || !cloudUser) return;
+      if (cloudReady) scheduleCloudSave();
+      else loadProgressForUser(cloudUser);
+    });
   </script>
 </body>
 </html>
