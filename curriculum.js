@@ -31,6 +31,10 @@ window.SPANISH_CURRICULUM = (function () {
     ds2_flort: { tr: "Flört, İltifat ve Etkileme Cümleri", en: "Flirting, Compliments & Pick-up Lines" },
     ds2_quedar: { tr: "İletişim Bilgisi İsteme ve Buluşma Teklifi", en: "Contact Exchange & Meeting Invitations" },
     ds2_argo: { tr: "Sokak Dili Argo Sözlüğü ve Kök/Çekimleri", en: "Street Slang Glossary & Roots/Conjugations" },
+    speak_street: { tr: "Sokak Konuşması", en: "Street Conversation" },
+    speak_flirt: { tr: "Flört ve İltifat", en: "Flirting & Compliments" },
+    speak_scene: { tr: "Sahne Senaryoları", en: "Speaking Scenes" },
+    speak_shadow: { tr: "Gölgeleme", en: "Shadowing" },
   };
 
   const CARDS = [
@@ -5232,7 +5236,19 @@ window.SPANISH_CURRICULUM = (function () {
     { level: 'B1', titleTr: 'B1: Daire Gösterimi', titleEn: 'B1: Apartment Viewing', directiveTr: '"Bu daireyi kiralamak istiyorum. Depozit ve aidat ne kadar?" de.', directiveEn: 'Say: "I want to rent this apartment. How much are the deposit and maintenance fee?"', target: 'Quiero alquilar este piso. ¿Cuánto son la fianza y la comunidad?', keywords: ['alquilar', 'piso', 'fianza', 'comunidad'] },
     { level: 'B1', titleTr: 'B1: İş Görüşmesi', titleEn: 'B1: Job Interview', directiveTr: '"Deneyimin neler ve neden bu pozisyonu istiyorsun?" de.', directiveEn: 'Say: "What is your experience and why do you want this position?"', target: 'Tengo dos años de experiencia y quiero crecer profesionalmente en esta empresa.', keywords: ['experiencia', 'crecer', 'empresa', 'profesionalmente'] },
     { level: 'B2', titleTr: 'B2: Doktor Randevusu', titleEn: 'B2: Doctor Appointment', directiveTr: '"Son birkaç gündür ağrım var ve çok yorgunum. Ne yapmalıyım?" de.', directiveEn: 'Say: "I have had pain for a few days and I am very tired. What should I do?"', target: 'Hace varios días que tengo dolor y estoy muy cansado. ¿Qué debo hacer?', keywords: ['dolor', 'cansado', 'varios', 'días', 'debo'] },
-    { level: 'B2', titleTr: 'B2: Otel Şikayeti', titleEn: 'B2: Hotel Complaint', directiveTr: '"Odam temizlenmemiş ve duştan su sızıyor. Yöneticiyle konuşmak istiyorum." de.', directiveEn: 'Say: "My room has not been cleaned and the shower is leaking. I want to speak to the manager."', target: 'Mi habitación no se ha limpiado y la ducha gotea. Quiero hablar con el gerente.', keywords: ['habitación', 'limpiado', 'ducha', 'gerente'] }
+    { level: 'B2', titleTr: 'B2: Otel Şikayeti', titleEn: 'B2: Hotel Complaint', directiveTr: '"Odam temizlenmemiş ve duştan su sızıyor. Yöneticiyle konuşmak istiyorum." de.', directiveEn: 'Say: "My room has not been cleaned and the shower is leaking. I want to speak to the manager."', target: 'Mi habitación no se ha limpiado y la ducha gotea. Quiero hablar con el gerente.', keywords: ['habitación', 'limpiado', 'ducha', 'gerente'] },
+    { level: 'A0', titleTr: 'A0: Taksi Çağırma', titleEn: 'A0: Calling a Taxi', directiveTr: '"Bir taksi çağırabilir misin lütfen?" de.', directiveEn: 'Say: "Can you call me a taxi, please?"', target: '¿Puede llamarme un taxi, por favor?', keywords: ['puede', 'llamar', 'taxi', 'favor'] },
+    { level: 'A0', titleTr: 'A0: Eczanede Ağrı İsteği', titleEn: 'A0: At the Pharmacy', directiveTr: '"Başım ağrıyor, bunun için bir şey alabilir miyim?" de.', directiveEn: 'Say: "My head hurts, can I get something for this?"', target: 'Necesito algo para el dolor de cabeza.', keywords: ['necesito', 'algo', 'dolor', 'cabeza'] },
+    { level: 'A1', titleTr: 'A1: Otel Girişi', titleEn: 'A1: Hotel Check-in', directiveTr: '"Benim adım üzerinden bir rezervasyonum var." de.', directiveEn: 'Say: "I have a reservation under my name."', target: 'Tengo una reserva a nombre de...', keywords: ['reserva', 'nombre'] },
+    { level: 'A1', titleTr: 'A1: Pazarda Fiyat', titleEn: 'A1: Market Price', directiveTr: '"Bu elmalar kaça?" de.', directiveEn: 'Say: "How much are the apples?"', target: '¿Cuánto cuestan las manzanas?', keywords: ['cuánto', 'cuestan', 'manzanas'] },
+    { level: 'A2', titleTr: 'A2: Restoran Şikayeti', titleEn: 'A2: Restaurant Complaint', directiveTr: '"Bu yemek soğuk, değiştirebilir misiniz?" de.', directiveEn: 'Say: "This dish is cold, can you change it?"', target: 'Este plato está frío, ¿puede cambiarlo?', keywords: ['plato', 'frío', 'cambiar'] },
+    { level: 'A2', titleTr: 'A2: Tren Saati', titleEn: 'A2: Train Time', directiveTr: '"Sonraki tren kaçta kalkıyor?" de.', directiveEn: 'Say: "What time does the next train leave?"', target: '¿A qué hora sale el próximo tren?', keywords: ['qué', 'hora', 'sale', 'tren'] },
+    { level: 'B1', titleTr: 'B1: İş Deneyimi', titleEn: 'B1: Work Experience', directiveTr: '"Müşteri ilişkileri alanında üç yıl deneyimim var." de.', directiveEn: 'Say: "I have three years of experience in customer relations."', target: 'Tengo tres años de experiencia en atención al cliente.', keywords: ['años', 'experiencia', 'atención', 'cliente'] },
+    { level: 'B1', titleTr: 'B1: Evcil Hayvan İzni', titleEn: 'B1: Pet Permission', directiveTr: '"Bu evde kediyi tutabilir miyim?" de.', directiveEn: 'Say: "Can I keep my cat in this flat?"', target: '¿Se admiten mascotas en este piso?', keywords: ['admiten', 'mascotas', 'piso'] },
+    { level: 'B2', titleTr: 'B2: Bütçe Görüşmesi', titleEn: 'B2: Budget Discussion', directiveTr: '"Cuma gününden önce bütçeyi gözden geçirelim." de.', directiveEn: 'Say: "Let us review the budget before Friday."', target: 'Propongo que revisemos el presupuesto antes del viernes.', keywords: ['propongo', 'revisemos', 'presupuesto', 'viernes'] },
+    { level: 'B2', titleTr: 'B2: Uçak Gecikmesi', titleEn: 'B2: Flight Delay', directiveTr: '"Uçağım gecikti, biletimi değiştirebilir miyim?" de.', directiveEn: 'Say: "My flight has been delayed, can I change my ticket?"', target: 'Mi vuelo se ha retrasado, ¿puedo cambiar mi billete?', keywords: ['vuelo', 'retrasado', 'cambiar', 'billete'] },
+    { level: 'C1', titleTr: 'C1: Akademik Sunum', titleEn: 'C1: Academic Presentation', directiveTr: '"Kentsel sürdürülebilirlik konulu sunumumu yapmak istiyorum." de.', directiveEn: 'Say: "I would like to present my paper on urban sustainability."', target: 'Me gustaría presentar mi ponencia sobre sostenibilidad urbana.', keywords: ['presentar', 'ponencia', 'sostenibilidad', 'urbana'] },
+    { level: 'C1', titleTr: 'C1: Hukuki Danışmanlık', titleEn: 'C1: Legal Consultation', directiveTr: '"Bu sözleşme hakkında hukuki danışmanlık almak istiyorum." de.', directiveEn: 'Say: "I need legal advice on this contract."', target: 'Necesito asesoramiento legal sobre este contrato.', keywords: ['asesoramiento', 'legal', 'contrato'] }
   ];
 
   // Multi-Turn Interactive Roleplay Dialogues (16 scenarios across A0-B2)
@@ -5596,7 +5612,79 @@ window.SPANISH_CURRICULUM = (function () {
           keywords: ['gracias', 'olvide', 'actualizar', 'llaves']
         }
       ]
-    }
+    },
+    {
+      id: 'rp_a1_market', level: 'A1',
+      titleTr: 'Pazarda Fiyat Sorgulama', titleEn: 'Market Price Inquiry',
+      contextTr: 'Yerli bir pazarda satıcıyla ürün fiyatlarını soruyorsun.',
+      contextEn: 'You are asking a vendor about prices at a local market.',
+      partnerName: 'Satıcı',
+      turns: [
+        {
+          partnerEs: '¡Hola! ¿Qué le gustaría llevar?',
+          partnerTr: 'Merhaba! Ne almak istersin?',
+          partnerEn: 'Hello! What would you like to take?',
+          promptTr: 'Elmaların kilogram fiyatını sor.',
+          promptEn: "Ask the price per kilo of apples.",
+          targetEs: '¿Cuánto cuestan las manzanas el kilo?',
+          keywords: ['cuánto', 'cuestan', 'manzanas', 'kilo']
+        },
+        {
+          partnerEs: 'Son dos euros el kilo. ¿Cuántos quiere?',
+          partnerTr: 'Kilogram iki euro. Kaç kilo istiyorsun?',
+          partnerEn: 'They are two euros per kilo. How many do you want?',
+          promptTr: 'Bir kilo istediğini ve hesabı istediğini söyle.',
+          promptEn: 'Say you want one kilo and ask for the bill.',
+          targetEs: 'Quiero un kilo, por favor. La cuenta, por favor.',
+          keywords: ['quiero', 'kilo', 'favor', 'cuenta']
+        },
+        {
+          partnerEs: 'Son dos euros en total. ¿Efectivo o tarjeta?',
+          partnerTr: 'Toplam iki euro. Nakit mi kart mı?',
+          partnerEn: 'Two euros in total. Cash or card?',
+          promptTr: '"Kartla ödeyeyim" de.',
+          promptEn: 'Say "I will pay by card."',
+          targetEs: 'Pago con tarjeta, por favor.',
+          keywords: ['pago', 'tarjeta', 'favor']
+        }
+      ]
+    },
+    {
+      id: 'rp_a2_hotel', level: 'A2',
+      titleTr: 'Otel Rezervasyonu', titleEn: 'Hotel Reservation',
+      contextTr: 'Otel resepsiyonunda bir oda rezerve ediyorsun.',
+      contextEn: 'You are reserving a room at the hotel reception.',
+      partnerName: 'Recepcionista',
+      turns: [
+        {
+          partnerEs: 'Buenas tardes. ¿En qué le puedo ayudar?',
+          partnerTr: 'İyi günler. Size nasıl yardımcı olabilirim?',
+          partnerEn: 'Good afternoon. How can I help you?',
+          promptTr: 'İki gece için iki kişilik bir oda istediğini söyle.',
+          promptEn: 'Say you want a double room for two nights.',
+          targetEs: 'Quiero una habitación doble para dos noches, por favor.',
+          keywords: ['quiero', 'habitación', 'doble', 'noches', 'favor']
+        },
+        {
+          partnerEs: '¿Llega hoy o mañana? ¿Con desayuno o sin desayuno?',
+          partnerTr: 'Bugün mü yoksa yarın mı geliyorsun? Kahvaltıyla mı değil mi?',
+          partnerEn: 'Are you arriving today or tomorrow? With or without breakfast?',
+          promptTr: 'Yarın gelceğini ve kahvaltı istediğini söyle.',
+          promptEn: 'Say you are arriving tomorrow and want breakfast.',
+          targetEs: 'Llego mañana, con desayuno, por favor.',
+          keywords: ['llego', 'mañana', 'desayuno', 'favor']
+        },
+        {
+          partnerEs: 'Son setenta euros la noche. ¿Le parece bien?',
+          partnerTr: 'Gece yedi yüz euro. Size uygun mu?',
+          partnerEn: 'Seventy euros per night. Is that all right for you?',
+          promptTr: '"Peki, kabul ediyorum" de.',
+          promptEn: 'Say "Okay, I accept."',
+          targetEs: 'Está bien, lo acepto. ¿Puedo pagar con tarjeta?',
+          keywords: ['está', 'bien', 'acepto', 'pagar', 'tarjeta']
+        }
+      ]
+    },
   ];
 
   // Shadowing / Pronunciation Sentences across A0-B2
@@ -5622,7 +5710,20 @@ window.SPANISH_CURRICULUM = (function () {
     { level: 'B1', es: 'Necesito hablar con el gerente, es importante.', tr: 'Yöneticiyle konuşmam gerekiyor, önemli.', en: 'I need to speak to the manager, it is important.' },
     { level: 'B2', es: 'Me gustaría reservar una mesa para dos personas.', tr: 'İki kişilik bir masa ayarlamak isterim.', en: 'I would like to reserve a table for two people.' },
     { level: 'B2', es: 'Llevo una hora esperando y aún no me han atendido.', tr: 'Bir saattir bekliyorum ve henüz ilgilenilmedi.', en: 'I have been waiting for an hour and they still have not attended to me.' },
-    { level: 'B2', es: '¿Podría decirme dónde está la estación de tren más cercana?', tr: 'En yakın tren istasyonu nerede bana söyler misiniz?', en: 'Could you tell me where the nearest train station is?' }
+    { level: 'B2', es: '¿Podría decirme dónde está la estación de tren más cercana?', tr: 'En yakın tren istasyonu nerede bana söyler misiniz?', en: 'Could you tell me where the nearest train station is?' },
+    { level: 'A0', es: '¿Dónde está el baño, por favor?', tr: 'Tuvalet nerede, lütfen?', en: 'Where is the bathroom, please?' },
+    { level: 'A0', es: 'No entiendo, ¿puede repetir?', tr: 'Anlamıyorum, tekrar edebilir misin?', en: 'I do not understand, can you repeat?' },
+    { level: 'A1', es: 'Me gustaría una habitación doble.', tr: 'İki kişilik bir oda istedim.', en: 'I would like a double room.' },
+    { level: 'A1', es: '¿Cuánto cuesta esto en total?', tr: 'Bu toplamda ne kadar?', en: 'How much is this in total?' },
+    { level: 'A2', es: 'Ayer salí con mis amigos al cine.', tr: 'Dün arkadaşlarımla sinemaya gittim.', en: 'Yesterday I went to the cinema with my friends.' },
+    { level: 'A2', es: 'Mañana voy a viajar a Madrid en tren.', tr: 'Yarın trene binen Madrid\'e gidiyorum.', en: 'Tomorrow I am going to travel to Madrid by train.' },
+    { level: 'B1', es: 'Llevo dos meses aprendiendo español.', tr: 'İki aydır İspanyolca öğreniyorum.', en: 'I have been learning Spanish for two months.' },
+    { level: 'B1', es: 'Si tuviera más tiempo, visitaría más museos.', tr: 'Daha fazla zamanım olsaydı daha fazla müze ziyaret ederim.', en: 'If I had more time, I would visit more museums.' },
+    { level: 'B2', es: 'Aunque el tráfico era denso, llegamos a tiempo.', tr: 'Trafik yoğun olmasına rağmen zamanında ulaştık.', en: 'Although the traffic was heavy, we arrived on time.' },
+    { level: 'B2', es: 'Es fundamental que revisemos todas las cláusulas antes de firmar.', tr: 'İmzalamadan önce tüm maddeleri gözden geçirmek zorunludur.', en: 'It is essential that we review all clauses before signing.' },
+    { level: 'C1', es: 'No cabe duda de que la situación requiere un análisis más profundo.', tr: 'Durumun daha derin bir analiz gerektiği şüphesiz.', en: 'There is no doubt that the situation requires a deeper analysis.' },
+    { level: 'C1', es: 'Dada la complejidad del asunto, es recomendable consultar a un experto.', tr: 'Konunun karmaşıklığı göz önüne alındığında bir uzmanla danışmak tavsiye edilir.', en: 'Given the complexity of the matter, it is advisable to consult an expert.' },
+    { level: 'C1', es: 'A pesar de las dificultades, el equipo mantuvo la motivación hasta el final.', tr: 'Zorluklara karşın ekipe sonuna kadar motivasyonunu korudu.', en: 'Despite the difficulties, the team kept motivation until the end.' }
   ];
 
   // Level Exams (6 Written + 4 Voice per level, with alternative accepted answers)
