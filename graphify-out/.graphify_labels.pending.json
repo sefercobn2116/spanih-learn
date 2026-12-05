@@ -21,5 +21,6 @@
   "19": "qa-verifier/SKILL.md",
   "20": "spanish-app-dev/SKILL.md",
   "21": "deploy",
-  "22": "supabase-config.example.js"
+  "22": "supabase-config.example.js",
+  "23": "renderCoachAndHeader"
 }

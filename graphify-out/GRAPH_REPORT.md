@@ -1,17 +1,17 @@
 # Graph Report - spanih-learn  (2026-12-05)
 
 ## Corpus Check
-- 14 files · ~36,254 words
+- 13 files · ~36,236 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .webmanifest 1)
 
 ## Summary
-- 118 nodes · 125 edges · 23 communities (11 shown, 12 thin omitted)
+- 119 nodes · 126 edges · 24 communities (11 shown, 13 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 57,217 input · 21,432 output
 
 ## Graph Freshness
-- Built from commit: `164c6102`
+- Built from commit: `b482bc08`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,6 +31,7 @@
 - qa-verifier/SKILL.md
 - spanish-app-dev/SKILL.md
 - deploy
+- renderCoachAndHeader
 
 ## God Nodes (most connected - your core abstractions)
 1. `renderAll()` - 13 edges
@@ -57,19 +58,19 @@
 - **SRS Engine** — index_rate_current_card, index_is_card_due, index_get_card_state, index_get_filtered_cards, index_compute_streak, index_get_current_day_number, index_log_daily_action [EXTRACTED 0.90]
 - **Architect-Builder workflow** — claude_agents_graphify_architect_graphify_architect, claude_agents_spanish_app_builder_spanish_app_builder [INFERRED 0.75]
 
-## Communities (23 total, 12 thin omitted)
+## Communities (24 total, 13 thin omitted)
 
 ### Community 0 - "deploy-pages.yml"
 Cohesion: 0.15
 Nodes (12): concurrency, cancel-in-progress, group, name, on, push, workflow_dispatch, permissions (+4 more)
 
 ### Community 1 - "rateCurrentCard"
-Cohesion: 0.21
-Nodes (6): getCardState(), getFilteredCards(), rateCurrentCard(), renderCards(), renderCoachAndHeader(), speakSpanish()
+Cohesion: 0.36
+Nodes (5): getCardState(), getFilteredCards(), rateCurrentCard(), renderCards(), speakSpanish()
 
 ### Community 2 - "steps"
-Cohesion: 0.18
-Nodes (11): steps, SUPABASE_ANON_KEY, SUPABASE_URL, env, id, name, run, uses (+3 more)
+Cohesion: 0.17
+Nodes (12): steps, SUPABASE_ANON_KEY, SUPABASE_URL, env, id, name, run, uses (+4 more)
 
 ### Community 3 - "renderAll"
 Cohesion: 0.17
@@ -105,17 +106,17 @@ Nodes (6): environment, runs-on, name, url, jobs, deploy
 
 ## Knowledge Gaps
 - **14 isolated node(s):** `graphify-architect`, `spanish-app-builder`, `App State (state)`, `Spanish Curriculum (C / window.SPANISH_CURRICULUM)`, `./curriculum.js` (+9 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 72 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 73 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `renderAll()` connect `renderAll` to `rateCurrentCard`, `saveState`, `loadProgressForUser`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+- **Why does `renderAll()` connect `renderAll` to `rateCurrentCard`, `saveState`, `loadProgressForUser`, `renderCoachAndHeader`?**
+  _High betweenness centrality (0.079) - this node is a cross-community bridge._
 - **What connects `graphify-architect`, `spanish-app-builder`, `App State (state)` to the rest of the system?**
   _14 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Why does `loadProgressForUser()` connect `loadProgressForUser` to `renderAll`, `saveState`?**
   _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Why does `deploy` connect `deploy` to `steps`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
