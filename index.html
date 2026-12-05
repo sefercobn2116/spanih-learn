@@ -999,6 +999,11 @@
             <button id="polQBtn" type="button" class="seg-btn">Soru (¿Por qué?)</button>
           </div>
 
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold txt-muted block">Seviye</label>
+            <div id="logicLevelBar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
           <div class="p-4 rounded-2xl surface-soft space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span id="logicRuleTag" class="text-[11px] font-mono font-bold txt-amber"></span>
@@ -1009,6 +1014,13 @@
             </div>
             <p id="logicEs" class="text-xl font-extrabold txt-main"></p>
             <p id="logicTr" class="text-sm font-semibold txt-emerald"></p>
+            <div id="logicBuilderCompare" class="mt-3 space-y-2 border-t border-surface pt-2.5">
+              <label class="text-xs font-bold txt-muted block">Cümleini yaz (İspanyolca):</label>
+              <input id="logicBuilderInput" type="text" class="w-full px-3 py-2 rounded-lg border text-sm" placeholder="Örn. Hablo español.">
+              <button id="logicBuilderCheckBtn" type="button" class="w-full px-3 py-2 rounded-lg btn-primary text-sm font-bold">Kontrol Et</button>
+              <div id="logicBuilderFeedback" class="hidden rounded-xl p-2.5 text-xs space-y-1.5"></div>
+              <div id="logicBuilderScore" class="text-xs font-bold txt-muted"></div>
+            </div>
             <div id="logicVoiceFeedback" class="hidden rounded-xl p-2.5 text-xs"></div>
           </div>
         </div>
@@ -1133,6 +1145,9 @@
       subjId: 'yo',
       tense: 'present',
       polarity: 'pos',
+      logicLevel: 'A0',
+      logicBuilderScore: {},
+      logicBuilderUser: '',
 
       activeTab: 'cards',
       reviewStep: 0,
@@ -2798,6 +2813,17 @@
     }
 
     // ================= GRAMMAR STUDIO TAB =================
+    function logicBuilderCompare(userEs, modelEs) {
+      const u = normalizeText(userEs || '').split(' ').filter(Boolean);
+      const m = normalizeText(modelEs || '').split(' ').filter(Boolean);
+      const mSet = new Set(m);
+      const uSet = new Set(u);
+      const correct = u.filter(w => mSet.has(w));
+      const missed = m.filter(w => !uSet.has(w));
+      const score = m.length ? Math.round((correct.length / m.length) * 100) : 0;
+      return { score, correct, missed };
+    }
+
     function renderLogic() {
       document.getElementById('logicModeBuilderBtn').classList.toggle('active', state.logicMode === 'builder');
       document.getElementById('logicModeGuidesBtn').classList.toggle('active', state.logicMode === 'guides');
@@ -2830,11 +2856,14 @@
         sContainer.appendChild(btn);
       });
 
-      // Tenses
+      // Tenses (level-appropriate: A0 present, A1 +future, A2 +past, B1+ all)
       const tContainer = document.getElementById('tenseButtons');
       tContainer.replaceChildren();
       const tenseMap = ui('tenses');
-      ['present', 'future', 'past', 'modal'].forEach(tKey => {
+      const allowedTenses = { A0: ['present'], A1: ['present', 'future'], A2: ['present', 'future', 'past'] };
+      const levelTenses = allowedTenses[state.logicLevel] || ['present', 'future', 'past', 'modal'];
+      if (!levelTenses.includes(state.tense)) state.tense = levelTenses[0];
+      levelTenses.forEach(tKey => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `py-2 px-2 rounded-lg text-xs font-bold ${state.tense === tKey ? 'btn-teal' : 'btn-ghost'}`;
@@ -2842,6 +2871,20 @@
         btn.addEventListener('click', () => { state.tense = tKey; renderLogic(); });
         tContainer.appendChild(btn);
       });
+
+      // Level selector (limited to unlocked)
+      const lvlBar = document.getElementById('logicLevelBar');
+      if (lvlBar) {
+        lvlBar.replaceChildren();
+        LEVELS.slice(0, state.unlockedIdx + 1).forEach(lvl => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold border ${state.logicLevel === lvl ? 'btn-primary border-main' : 'btn-ghost border-transparent'}`;
+          btn.textContent = lvl;
+          btn.addEventListener('click', () => { state.logicLevel = lvl; renderLogic(); });
+          lvlBar.appendChild(btn);
+        });
+      }
 
       document.getElementById('polPosBtn').classList.toggle('active', state.polarity === 'pos');
       document.getElementById('polNegBtn').classList.toggle('active', state.polarity === 'neg');
@@ -2889,6 +2932,10 @@
       document.getElementById('logicEs').textContent = esText;
       document.getElementById('logicTr').textContent = trText;
       document.getElementById('logicVoiceFeedback').classList.add('hidden');
+      const lvlScore = state.logicBuilderScore[state.logicLevel];
+      document.getElementById('logicBuilderScore').textContent = lvlScore !== undefined
+        ? (isEn() ? `Level score: ${lvlScore}%` : `Seviye puanı: %${lvlScore}`)
+        : (isEn() ? 'Level score: —' : 'Seviye puanı: —');
 
       // Render Guides & Pronunciation
       renderLogicGuides();
@@ -3626,6 +3673,70 @@
     document.getElementById('polNegBtn').addEventListener('click', () => { state.polarity = 'neg'; renderLogic(); });
     document.getElementById('polQBtn').addEventListener('click', () => { state.polarity = 'q'; renderLogic(); });
     document.getElementById('logicSpeakBtn').addEventListener('click', () => speakSpanish(document.getElementById('logicEs').textContent));
+
+    // Builder: check user sentence vs model, show error list + level score
+    document.getElementById('logicBuilderCheckBtn').addEventListener('click', () => {
+      const model = document.getElementById('logicEs').textContent;
+      const user = document.getElementById('logicBuilderInput').value;
+      const res = logicBuilderCompare(user, model);
+      const fb = document.getElementById('logicBuilderFeedback');
+      fb.classList.remove('hidden');
+      fb.replaceChildren();
+      const modelLabel = document.createElement('div');
+      modelLabel.className = 'text-xs font-bold txt-muted';
+      modelLabel.textContent = isEn() ? 'Model (correct sentence)' : 'Model (doğru cümle)';
+      fb.appendChild(modelLabel);
+      const modelText = document.createElement('div');
+      modelText.className = 'font-bold txt-main';
+      modelText.textContent = model;
+      fb.appendChild(modelText);
+      const userLabel = document.createElement('div');
+      userLabel.className = 'text-xs font-bold txt-muted mt-1';
+      userLabel.textContent = isEn() ? 'Your sentence' : 'Cümleniz';
+      fb.appendChild(userLabel);
+      const userText = document.createElement('div');
+      userText.className = 'font-bold';
+      userText.textContent = user || (isEn() ? '(empty)' : '(boş)');
+      fb.appendChild(userText);
+      const missLabel = document.createElement('div');
+      missLabel.className = 'text-xs font-bold txt-muted mt-1';
+      missLabel.textContent = isEn() ? 'Missing words' : 'Eksik kelimeler';
+      fb.appendChild(missLabel);
+      const missWrap = document.createElement('div');
+      if (res.missed.length) {
+        res.missed.forEach(w => {
+          const chip = document.createElement('span');
+          chip.className = 'diff-miss inline-block mr-1.5 rounded px-1';
+          chip.textContent = `✗ ${w}`;
+          missWrap.appendChild(chip);
+        });
+      } else { missWrap.textContent = isEn() ? '(none)' : '(yok)'; missWrap.className = 'txt-muted'; }
+      fb.appendChild(missWrap);
+      const corrLabel = document.createElement('div');
+      corrLabel.className = 'text-xs font-bold txt-muted mt-1';
+      corrLabel.textContent = isEn() ? 'Matched words' : 'Eşleşen kelimeler';
+      fb.appendChild(corrLabel);
+      const corrWrap = document.createElement('div');
+      if (res.correct.length) {
+        res.correct.forEach(w => {
+          const chip = document.createElement('span');
+          chip.className = 'diff-ok inline-block mr-1.5 rounded px-1';
+          chip.textContent = `✓ ${w}`;
+          corrWrap.appendChild(chip);
+        });
+      } else { corrWrap.textContent = isEn() ? '(none)' : '(yok)'; corrWrap.className = 'txt-muted'; }
+      fb.appendChild(corrWrap);
+      const scoreDiv = document.createElement('div');
+      scoreDiv.className = 'mt-1.5 text-xs font-bold';
+      scoreDiv.textContent = `${res.score >= 80 ? '✅' : '🔁'} ${isEn() ? 'Score' : 'Puan'}: %${res.score}`;
+      fb.appendChild(scoreDiv);
+      const prev = state.logicBuilderScore[state.logicLevel] || 0;
+      state.logicBuilderScore[state.logicLevel] = Math.max(prev, res.score);
+      document.getElementById('logicBuilderScore').textContent = state.logicBuilderScore[state.logicLevel] !== undefined
+        ? (isEn() ? `Level score: ${state.logicBuilderScore[state.logicLevel]}%` : `Seviye puanı: %${state.logicBuilderScore[state.logicLevel]}`)
+        : (isEn() ? 'Level score: —' : 'Seviye puanı: —');
+      saveState();
+    });
     document.getElementById('logicMicBtn').addEventListener('click', () => {
       const target = document.getElementById('logicEs').textContent;
       startVoiceRecognition(
