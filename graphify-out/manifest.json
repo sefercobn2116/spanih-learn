@@ -80,9 +80,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/deploy-pages.yml": {
-    "mtime": 1796508277.623319,
-    "seen": 1796508285.9916177,
-    "ast_hash": "56cde44f3df426a6754477d4fd23add1",
+    "mtime": 1796508937.1483092,
+    "seen": 1796508945.884587,
+    "ast_hash": "650a2385e50aeff1dbfba63a51655caa",
     "semantic_hash": ""
   },
   "supabase-config.example.js": {

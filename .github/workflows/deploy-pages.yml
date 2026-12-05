@@ -56,6 +56,13 @@ jobs:
           cp index.html curriculum.js manifest.webmanifest pwa-icon.svg sw.js tailwind.input.css public/
           npx --yes tailwindcss@3.4.17 -i ./public/tailwind.input.css -o ./public/app.css --content ./public/index.html --minify
 
+      - name: Verify Pages artifact inputs
+        run: |
+          test -s public/index.html
+          test -s public/app.css
+          test -s public/curriculum.js
+          test -s public/supabase-config.js
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public/
