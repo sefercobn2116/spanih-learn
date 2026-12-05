@@ -1,4 +1,4 @@
-const CACHE_NAME = 'espanol-b2-shell-v3';
+const CACHE_NAME = 'espanol-b2-shell-v4';
 const APP_SHELL = ['./', './index.html', './app.css', './manifest.webmanifest', './pwa-icon.svg', './supabase-config.js'];
 
 self.addEventListener('install', event => {
