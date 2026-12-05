@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Español B2" />
-  <meta name="theme-color" content="#0b1020" />
+  <meta name="theme-color" content="#f4f1ea" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./pwa-icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./pwa-icon.svg" />
@@ -14,31 +14,32 @@
   <link rel="stylesheet" href="./app.css" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { color-scheme: dark; scroll-behavior: smooth; }
+    html { color-scheme: light; scroll-behavior: smooth; }
     .hidden { display: none !important; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0b1020;
-      color: #f8fafc;
+      background: #f4f1ea;
+      color: #202b3b;
       margin: 0;
       padding-bottom: env(safe-area-inset-bottom, 20px);
       overflow-x: hidden;
-      background-image: radial-gradient(ellipse at 12% -8%, rgba(99, 102, 241, 0.24), transparent 42%),
-        radial-gradient(ellipse at 92% 18%, rgba(14, 165, 233, 0.14), transparent 38%),
-        linear-gradient(155deg, #0b1020 0%, #111a31 52%, #0c1428 100%);
+      background-image: radial-gradient(ellipse at 12% -8%, rgba(224, 152, 112, 0.2), transparent 42%),
+        radial-gradient(ellipse at 92% 18%, rgba(89, 153, 149, 0.16), transparent 38%),
+        linear-gradient(155deg, #f8f6f0 0%, #edf1f2 54%, #f5f0e9 100%);
       background-attachment: fixed;
     }
     .app-shell { isolation: isolate; }
     .glass {
-      background: rgba(30, 41, 59, 0.85);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      box-shadow: 0 18px 48px rgba(2, 6, 23, 0.22);
+      background: rgba(255, 253, 248, 0.88);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      box-shadow: 0 18px 48px rgba(43, 53, 67, 0.09);
     }
     header {
-      border-color: rgba(148, 163, 184, 0.12) !important;
-      box-shadow: 0 8px 32px rgba(2, 6, 23, 0.16);
+      border-color: rgba(71, 85, 105, 0.12) !important;
+      background: rgba(248, 246, 240, 0.91) !important;
+      box-shadow: 0 8px 32px rgba(43, 53, 67, 0.07);
     }
     main { width: 100%; }
     main section:not(.hidden) { animation: section-enter 0.28s ease-out both; }
@@ -53,16 +54,16 @@
     .nav-btn { min-height: 3.25rem; transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease; }
     .nav-btn:active, button:active { transform: scale(0.97); }
     .nav-btn.text-indigo-400 { background: rgba(99, 102, 241, 0.12); }
-    .card-face { box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 60px rgba(2,6,23,0.3); }
+    .card-face { box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 24px 60px rgba(43,53,67,0.12); }
     .card-face:not(.card-back) {
-      background-image: radial-gradient(ellipse at 92% 8%, rgba(129, 140, 248, 0.18), transparent 40%),
-        radial-gradient(ellipse at 6% 100%, rgba(14, 165, 233, 0.1), transparent 42%),
-        linear-gradient(145deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
-      border-color: rgba(165, 180, 252, 0.2);
+      background-image: radial-gradient(ellipse at 92% 8%, rgba(129, 104, 210, 0.13), transparent 40%),
+        radial-gradient(ellipse at 6% 100%, rgba(77, 151, 148, 0.12), transparent 42%),
+        linear-gradient(145deg, #fffefa, #edf1f5);
+      border-color: rgba(113, 95, 183, 0.2);
     }
     .card-back {
-      background-image: radial-gradient(ellipse at 90% 8%, rgba(16, 185, 129, 0.15), transparent 42%),
-        linear-gradient(145deg, rgba(30, 27, 75, 0.96), rgba(15, 23, 42, 0.98));
+      background-image: radial-gradient(ellipse at 90% 8%, rgba(34, 139, 112, 0.12), transparent 42%),
+        linear-gradient(145deg, #f0f7f3, #e8f0f2);
     }
     #levelChips { scrollbar-width: none; scroll-snap-type: x proximity; }
     #levelChips::-webkit-scrollbar { display: none; }
@@ -107,6 +108,69 @@
       header > div:last-child { gap: 0.3rem; }
       #changeLanguageBtn, #accountBtn { padding-left: 0.4rem; padding-right: 0.4rem; }
       main { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+    }
+    .text-white { color: #202b3b !important; }
+    .bg-slate-950\/60, .bg-slate-950\/80,
+    .bg-slate-900, .bg-slate-900\/80, .bg-slate-900\/90,
+    .bg-slate-800, .bg-slate-800\/90, .bg-slate-700, .bg-slate-700\/80 {
+      background-color: rgba(255, 255, 255, 0.74) !important;
+    }
+    .bg-indigo-600 { background-color: #7255c7 !important; }
+    .hover\:bg-indigo-500:hover { background-color: #6345b8 !important; }
+    .bg-sky-600 { background-color: #287c79 !important; }
+    .hover\:bg-sky-500:hover { background-color: #216a67 !important; }
+    .bg-rose-600 { background-color: #c65e49 !important; }
+    .hover\:bg-rose-500:hover { background-color: #ad4d3b !important; }
+    .bg-emerald-600 { background-color: #32816b !important; }
+    .bg-indigo-500\/15, .bg-indigo-500\/20 { background-color: rgba(114, 85, 199, 0.1) !important; }
+    .bg-sky-400\/10, .bg-sky-500\/15 { background-color: rgba(40, 124, 121, 0.09) !important; }
+    .bg-amber-500\/15, .bg-amber-500\/20 { background-color: rgba(190, 133, 34, 0.12) !important; }
+    .bg-rose-500\/10, .bg-rose-500\/15 { background-color: rgba(198, 94, 73, 0.1) !important; }
+    .bg-emerald-500\/10, .bg-emerald-500\/15, .bg-emerald-500\/20 {
+      background-color: rgba(50, 129, 107, 0.1) !important;
+    }
+    .border-slate-700, .border-slate-700\/60, .border-slate-700\/70,
+    .border-slate-700\/80, .border-slate-800 { border-color: rgba(71, 85, 105, 0.18) !important; }
+    .text-slate-100 { color: #263345 !important; }
+    .text-slate-200, .text-slate-300 { color: #465467 !important; }
+    .text-slate-400 { color: #657286 !important; }
+    .text-slate-500 { color: #748093 !important; }
+    .text-indigo-200, .text-indigo-300, .text-indigo-400 { color: #604bb0 !important; }
+    .text-indigo-200\/90 { color: #6251a0 !important; }
+    .text-sky-200, .text-sky-300 { color: #226e70 !important; }
+    .text-emerald-200, .text-emerald-300, .text-emerald-400 { color: #28745f !important; }
+    .text-amber-300 { color: #956617 !important; }
+    .text-rose-200, .text-rose-300 { color: #aa493a !important; }
+    .bg-indigo-600.text-white, .bg-sky-600.text-white, .bg-rose-600.text-white,
+    .bg-emerald-600.text-white, a.text-white,
+    .language-choice, #headerLevelBadge, #toast { color: #fff !important; }
+    #languageOverlay, #accountOverlay { background: rgba(31, 41, 55, 0.48) !important; }
+    #languageOverlay .glass, #accountOverlay .glass {
+      background: #fffefa !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 28px 80px rgba(24, 35, 49, 0.22);
+    }
+    #languageOverlay .glass h2, #accountOverlay .glass h2 { color: #202b3b; }
+    #languageOverlay [data-language-pair="en"] { color: #344256 !important; }
+    #accountRememberLabel { color: #465467 !important; }
+    #accountRememberMe { accent-color: #7255c7; }
+    #tab-review > div:first-child {
+      background: linear-gradient(135deg, rgba(231, 244, 241, 0.98), rgba(241, 238, 250, 0.96)) !important;
+    }
+    #tab-podcasts > div:first-child {
+      background: linear-gradient(135deg, rgba(250, 238, 231, 0.98), rgba(248, 244, 235, 0.96)) !important;
+    }
+    #speechRateSelect { background-color: #fffefa; color: #344256; }
+    #accountEmail, #accountPassword, #quizInput, #reviewWriteInput,
+    #reviewSentenceInput, #speakManualInput, #examWInput, #examVInput {
+      background-color: #f5f6f7 !important;
+      border-color: rgba(71, 85, 105, 0.24) !important;
+      color: #202b3b !important;
+    }
+    .nav-btn.text-indigo-400 { background: rgba(114, 85, 199, 0.1); }
+    .card-back .text-emerald-300 { color: #28745f !important; }
+    @media (prefers-color-scheme: dark) {
+      html { color-scheme: light; }
     }
     .card-flip { perspective: 1000px; cursor: pointer; }
     .card-inner {
@@ -154,15 +218,15 @@
         <button type="button" data-language-pair="tr" class="language-choice w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold">🇹🇷 Spanish + Turkish</button>
         <button type="button" data-language-pair="en" class="language-choice w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">🇬🇧 Spanish + English</button>
       </div>
-      <p id="languagePrivacyNote" class="text-[11px] text-slate-500 text-center">Your choice and learning progress are saved only in this browser.</p>
+      <p id="languagePrivacyNote" class="text-[11px] text-slate-500 text-center">Choose a pair, then create an account to sync or continue on this device.</p>
     </div>
   </div>
 
   <div id="accountOverlay" class="fixed inset-0 z-40 bg-slate-950/90 backdrop-blur-md flex items-center justify-center px-4 hidden" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
-    <div class="w-full max-w-sm glass rounded-3xl p-6 space-y-4 border border-sky-400/25 shadow-2xl">
+    <div class="account-panel w-full max-w-sm glass rounded-3xl p-6 space-y-4 border border-sky-400/25 shadow-2xl">
       <div class="text-center space-y-1">
         <span class="text-3xl">☁️</span>
-        <h2 id="accountTitle" class="text-lg font-extrabold text-white">İlerlemeni eşitle</h2>
+        <h2 id="accountTitle" class="text-lg font-extrabold text-white">Hesap oluştur</h2>
         <p id="accountDescription" class="text-xs text-slate-400">Seviyeni ve çalışmalarını her cihazda korumak için hesap oluştur.</p>
       </div>
       <form id="accountForm" class="space-y-3">
@@ -170,6 +234,10 @@
         <input id="accountEmail" type="email" required autocomplete="email" placeholder="E-posta" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
         <label id="accountPasswordLabel" class="sr-only" for="accountPassword">Password</label>
         <input id="accountPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Şifre (en az 8 karakter)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        <label id="accountRememberLabel" for="accountRememberMe" class="flex items-center gap-2 text-xs font-medium text-slate-300">
+          <input id="accountRememberMe" type="checkbox" checked class="h-4 w-4 rounded border-slate-700" />
+          <span>Beni bu cihazda hatırla</span>
+        </label>
         <p id="accountError" class="hidden text-xs text-rose-300 font-semibold"></p>
         <button id="accountSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold">Giriş yap</button>
       </form>
@@ -483,6 +551,8 @@
     const STORAGE_KEY = 'espanol_b2_pwa_v3';
     const LANGUAGE_KEY = 'espanol_b2_language_v1';
     const MIGRATION_KEY = 'espanol_b2_pending_migration_v1';
+    const AUTH_PERSISTENCE_KEY = 'espanol_b2_remember_auth_v1';
+    const ACCOUNT_PROMPT_DISMISSED_KEY = 'espanol_b2_account_prompt_dismissed_v1';
     const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
     const PODCASTS = [
       { id: '201598403', level: 'A0', title: 'Coffee Break Spanish', publisher: 'Coffee Break Languages', description: 'Sıfırdan başlayanlar için yapılandırılmış dersler; başlangıçta kelime ve temel cümlelere odaklan.' },
@@ -637,10 +707,36 @@
     let cloudUser = null;
     let cloudReady = false;
     let cloudDirty = false;
-    let accountMode = 'signin';
+    let accountMode = 'signup';
+    let rememberAuth = true;
     let cloudSaveTimer = null;
     let authLoadGeneration = 0;
     let cloudSyncWarningShown = false;
+
+    const authSessionStorage = {
+      getItem(key) {
+        const preferred = rememberAuth ? window.localStorage : window.sessionStorage;
+        const fallback = rememberAuth ? window.sessionStorage : window.localStorage;
+        const value = preferred.getItem(key);
+        if (value !== null) return value;
+        const fallbackValue = fallback.getItem(key);
+        if (fallbackValue !== null) {
+          preferred.setItem(key, fallbackValue);
+          fallback.removeItem(key);
+        }
+        return fallbackValue;
+      },
+      setItem(key, value) {
+        const preferred = rememberAuth ? window.localStorage : window.sessionStorage;
+        const fallback = rememberAuth ? window.sessionStorage : window.localStorage;
+        fallback.removeItem(key);
+        preferred.setItem(key, value);
+      },
+      removeItem(key) {
+        window.localStorage.removeItem(key);
+        window.sessionStorage.removeItem(key);
+      }
+    };
 
     const ENGLISH = {
       'Kartlar': 'Cards', 'Konuşma': 'Speaking', 'Sınav': 'Exams', 'Mantık': 'Grammar', 'Podcast': 'Podcasts',
@@ -976,6 +1072,7 @@
       applyStaticLanguage();
       renderAll();
       saveState();
+      openAccountOnboarding();
     }
 
     function applyProgressData(p) {
@@ -1063,6 +1160,18 @@
       status.className = `text-xs text-center ${isError ? 'text-rose-300' : 'text-slate-300'}`;
     }
 
+    function openAccountOnboarding() {
+      if (!state.pair || !cloudClient || cloudUser) return;
+      try {
+        if (localStorage.getItem(ACCOUNT_PROMPT_DISMISSED_KEY) === 'true') return;
+      } catch (error) {
+        console.error('Could not read the account onboarding preference:', error);
+      }
+      accountMode = 'signup';
+      updateAccountUI();
+      document.getElementById('accountOverlay').classList.remove('hidden');
+    }
+
     function updateAccountUI() {
       const english = state.pair === 'en';
       const signedIn = Boolean(cloudUser);
@@ -1074,12 +1183,18 @@
       accountButton.setAttribute('aria-label', accountButton.title);
       document.getElementById('accountTitle').textContent = signedIn
         ? (english ? 'Your account' : 'Hesabın')
-        : (english ? 'Sync your progress' : 'İlerlemeni eşitle');
+        : (accountMode === 'signup'
+          ? (english ? 'Create your account' : 'Hesap oluştur')
+          : (english ? 'Sign in with email' : 'E-posta ile giriş yap'));
       document.getElementById('accountDescription').textContent = signedIn
         ? (english ? `Signed in as ${cloudUser.email}.` : `${cloudUser.email} hesabıyla giriş yapıldı.`)
-        : (english
-          ? 'Create an account to keep your level and practice on every device.'
-          : 'Seviyeni ve çalışmalarını her cihazda korumak için hesap oluştur.');
+        : (accountMode === 'signup'
+          ? (english
+            ? 'Save your level and practice securely, then continue on any device.'
+            : 'Seviyeni ve çalışmalarını güvenle kaydet; başka cihazlarda da devam et.')
+          : (english
+            ? 'Sign in with the email address and password for your account.'
+            : 'Hesabındaki e-posta adresi ve şifreyle giriş yap.'));
       document.getElementById('accountEmail').placeholder = english ? 'Email' : 'E-posta';
       document.getElementById('accountPassword').placeholder = english ? 'Password (at least 8 characters)' : 'Şifre (en az 8 karakter)';
       document.getElementById('accountEmailLabel').textContent = english ? 'Email' : 'E-posta';
@@ -1091,6 +1206,10 @@
       document.getElementById('accountModeBtn').textContent = accountMode === 'signup'
         ? (english ? 'I already have an account' : 'Zaten hesabım var')
         : (english ? 'Create account' : 'Hesap oluştur');
+      document.querySelector('#accountRememberLabel span').textContent = english
+        ? 'Remember me on this device'
+        : 'Beni bu cihazda hatırla';
+      document.getElementById('accountRememberMe').checked = rememberAuth;
       document.getElementById('accountCloseBtn').textContent = english ? 'Continue on this device' : 'Bu cihazda devam et';
       document.getElementById('accountSignOutBtn').textContent = english ? 'Sign out' : 'Çıkış yap';
       document.getElementById('accountPrivacyNote').textContent = english
@@ -1296,16 +1415,31 @@
         if (parsedUrl.protocol !== 'https:' && !(isLocalDevelopment && parsedUrl.protocol === 'http:')) {
           throw new Error('Supabase URL must use HTTPS, except for a local development server.');
         }
+        try {
+          rememberAuth = localStorage.getItem(AUTH_PERSISTENCE_KEY) !== 'false';
+        } catch (error) {
+          console.error('Could not read the remember-me preference:', error);
+          rememberAuth = true;
+        }
+        document.getElementById('accountRememberMe').checked = rememberAuth;
         cloudClient = window.supabase.createClient(config.url, config.anonKey, {
-          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true,
+            storage: authSessionStorage
+          }
         });
         updateAccountUI();
         const { data, error } = await cloudClient.auth.getSession();
         if (error) throw error;
         if (data.session && data.session.user) await loadProgressForUser(data.session.user);
-        else setAccountStatus(state.pair === 'en'
-          ? 'Cloud sync is ready. Sign in to sync your progress.'
-          : 'Bulut eşitlemesi hazır. İlerlemeni eşitlemek için giriş yap.');
+        else {
+          setAccountStatus(state.pair === 'en'
+            ? 'Cloud sync is ready. Create an account or sign in with email.'
+            : 'Bulut eşitlemesi hazır. Hesap oluşturabilir veya e-postanla giriş yapabilirsin.');
+          openAccountOnboarding();
+        }
         cloudClient.auth.onAuthStateChange((event, session) => {
           if (event === 'SIGNED_OUT') {
             authLoadGeneration += 1;
@@ -1852,6 +1986,14 @@
       document.getElementById('accountOverlay').classList.remove('hidden');
     });
     document.getElementById('accountCloseBtn').addEventListener('click', () => {
+      try {
+        localStorage.setItem(ACCOUNT_PROMPT_DISMISSED_KEY, 'true');
+      } catch (error) {
+        console.error('Could not save the account onboarding choice:', error);
+        setAccountStatus(state.pair === 'en'
+          ? 'This device could not save your choice to continue without an account.'
+          : 'Bu cihaz, hesapsız devam etme seçimini kaydedemedi.', true);
+      }
       document.getElementById('accountOverlay').classList.add('hidden');
     });
     document.getElementById('accountModeBtn').addEventListener('click', () => {
@@ -1865,6 +2007,20 @@
       errorEl.classList.add('hidden');
       if (!cloudClient) {
         setAccountStatus(state.pair === 'en' ? 'Cloud sync is not configured.' : 'Bulut eşitlemesi kurulmamış.', true);
+        return;
+      }
+      const previousRememberAuth = rememberAuth;
+      rememberAuth = document.getElementById('accountRememberMe').checked;
+      try {
+        localStorage.setItem(AUTH_PERSISTENCE_KEY, String(rememberAuth));
+      } catch (error) {
+        console.error('Could not save the remember-me preference:', error);
+        rememberAuth = previousRememberAuth;
+        document.getElementById('accountRememberMe').checked = previousRememberAuth;
+        errorEl.textContent = state.pair === 'en'
+          ? 'This device could not save your remember-me choice.'
+          : 'Bu cihaz “Beni hatırla” seçimini kaydedemedi.';
+        errorEl.classList.remove('hidden');
         return;
       }
       const email = document.getElementById('accountEmail').value.trim();

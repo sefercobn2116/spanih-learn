@@ -21,7 +21,8 @@ This project and its Pages site are public. Never commit a Supabase `service_rol
 
 - Allow microphone access in Safari when prompted. If live speech recognition is unavailable, use the iOS keyboard dictation button.
 - Use the **Podcasts** tab to open level-appropriate shows in Apple Podcasts. Tapping the link hands off to iOS; playback may still require a tap in Apple Podcasts.
-- Use the cloud account button to create an account or sign in. Email confirmation may be required depending on the Supabase Auth settings.
+- On first visit, choose a learning-language pair, then create an account or sign in with email. Choose **Continue on this device** to use the app without an account. Email confirmation may be required depending on the Supabase Auth settings.
+- **Remember me on this device** is selected by default and keeps the sign-in on this device. Clear it to keep the session only for the current browser session.
 - Once sync is configured, flashcard mastery, reviewed words, podcast markers, exam progress, unlocked levels and language preference are stored for the signed-in user and follow them across devices.
 - Without an account, progress is stored only in that browser on that device. If a cloud request fails, local changes remain on the device and an error is shown.
 - Sentence review checks that the sentence has at least four words and uses a target word; it does not claim to validate Spanish grammar.
