@@ -7,9 +7,9 @@
     "ast_empty": true
   },
   "curriculum.js": {
-    "mtime": 1796511003.1543958,
-    "seen": 1796511037.6151724,
-    "ast_hash": "734d5c7ac761328294d20f576f838e60",
+    "mtime": 1796513033.9267561,
+    "seen": 1796513687.00677,
+    "ast_hash": "d6e6e291d7d7b835a5240ecd43eb63c5",
     "semantic_hash": ""
   },
   "supabase-schema.sql": {
@@ -44,9 +44,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796507385.014822,
-    "seen": 1796508000.3749464,
-    "ast_hash": "0ca2a65c548145197c2578edf433f6bf",
+    "mtime": 1796513628.9346972,
+    "seen": 1796513687.00677,
+    "ast_hash": "7077b61671679be213fda3a825478a99",
     "semantic_hash": ""
   },
   "pwa-icon.svg": {
@@ -91,12 +91,6 @@
     "ast_hash": "b2e5103b951ab8878069caf0c7650b95",
     "semantic_hash": ""
   },
-  "integrate-veriseti.js": {
-    "mtime": 1796510999.7700136,
-    "seen": 1796511037.6151724,
-    "ast_hash": "2638734c396289ac2c092a6e81ddabda",
-    "semantic_hash": ""
-  },
   "veri_setleri/i_spanyolca_a0_c1_maksimum_yo_unluklu_k_k_ekim_ve_ba_lam_veri_seti.md": {
     "mtime": 1796510192.5296712,
     "seen": 1796511037.6151724,
@@ -107,6 +101,30 @@
     "mtime": 1796510198.1111543,
     "seen": 1796511037.6151724,
     "ast_hash": "3dfcf309b7b4a05ae2e1bc53a5d125fe",
+    "semantic_hash": ""
+  },
+  "scripts/integrate-veriseti.js": {
+    "mtime": 1796510999.7700136,
+    "seen": 1796513687.00677,
+    "ast_hash": "2638734c396289ac2c092a6e81ddabda",
+    "semantic_hash": ""
+  },
+  "tests/plan-check.js": {
+    "mtime": 1796513673.4260347,
+    "seen": 1796513687.00677,
+    "ast_hash": "7d3168490bc1ffa4a1728caaeddb88e5",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-06-pwa-speaking-logic-plan.md": {
+    "mtime": 1796512608.8981454,
+    "seen": 1796513687.00677,
+    "ast_hash": "7138742a2e088fbdc44939e321b322b9",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-06-pwa-speaking-logic-design.md": {
+    "mtime": 1796512572.23954,
+    "seen": 1796513687.00677,
+    "ast_hash": "d06cb2f94d3918cc014adb25dd3f8bec",
     "semantic_hash": ""
   }
 }

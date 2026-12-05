@@ -1,33 +1,34 @@
-# Graph Report - spanih-learn  (2026-12-05)
+# Graph Report - spanih-learn  (2026-12-06)
 
 ## Corpus Check
-- 16 files · ~68,681 words
+- 19 files · ~73,424 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .webmanifest 1)
 
 ## Summary
-- 158 nodes · 163 edges · 25 communities (13 shown, 12 thin omitted)
+- 188 nodes · 191 edges · 25 communities (14 shown, 11 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 57,217 input · 21,432 output
 
 ## Graph Freshness
-- Built from commit: `07e72fdc`
+- Built from commit: `eddb0766`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - deploy-pages.yml
-- rateCurrentCard
+- PWA Speaking, Scenes/Shadowing, Exam, Logic & Review Implementation Plan
 - steps
 - renderAll
 - saveState
-- loadProgressForUser
+- Tasarım — Konuşma, Sahne/Gölgeleme, Sınav, Mantık ve Tekrar iyileştirmeleri
 - Español B2 App
 - Español B2 App
 - public.user_progress
 - graphify-out/graph.json
 - graphify-architect
 - sw.js
+- plan-check.js
 - qa-verifier/SKILL.md
 - spanish-app-dev/SKILL.md
 - integrate-veriseti.js
@@ -36,15 +37,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `renderAll()` - 13 edges
-2. `ISPANYOLCA A0-C1 VERI SETI (KOK | TR | CEKIM/DONUSUM | BAGLAM)` - 9 edges
-3. `Español B2 App` - 8 edges
-4. `saveState()` - 8 edges
-5. `steps` - 7 edges
-6. `rateCurrentCard()` - 7 edges
-7. `renderCoachAndHeader()` - 7 edges
-8. `checkReviewSentence()` - 7 edges
-9. `SOKAK ISPANYOLCASI (JERGA), TANISMA VE FLORT VERI SETI (IFADE | TR | KOK/CEKIM | BAGLAM)` - 6 edges
-10. `renderCards()` - 6 edges
+2. `PWA Speaking, Scenes/Shadowing, Exam, Logic & Review Implementation Plan` - 11 edges
+3. `ISPANYOLCA A0-C1 VERI SETI (KOK | TR | CEKIM/DONUSUM | BAGLAM)` - 9 edges
+4. `Español B2 App` - 8 edges
+5. `saveState()` - 8 edges
+6. `Tasarım — Konuşma, Sahne/Gölgeleme, Sınav, Mantık ve Tekrar iyileştirmeleri` - 7 edges
+7. `steps` - 7 edges
+8. `rateCurrentCard()` - 7 edges
+9. `checkReviewSentence()` - 7 edges
+10. `renderCoachAndHeader()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `spanish-app-builder` --references--> `graphify-architect`  [EXTRACTED]
@@ -59,31 +60,31 @@
 - **SRS Engine** — index_rate_current_card, index_is_card_due, index_get_card_state, index_get_filtered_cards, index_compute_streak, index_get_current_day_number, index_log_daily_action [EXTRACTED 0.90]
 - **Architect-Builder workflow** — claude_agents_graphify_architect_graphify_architect, claude_agents_spanish_app_builder_spanish_app_builder [INFERRED 0.75]
 
-## Communities (25 total, 12 thin omitted)
+## Communities (25 total, 11 thin omitted)
 
 ### Community 0 - "deploy-pages.yml"
 Cohesion: 0.15
 Nodes (12): concurrency, cancel-in-progress, group, name, on, push, workflow_dispatch, permissions (+4 more)
 
-### Community 1 - "rateCurrentCard"
-Cohesion: 0.36
-Nodes (5): getCardState(), getFilteredCards(), rateCurrentCard(), renderCards(), speakSpanish()
+### Community 1 - "PWA Speaking, Scenes/Shadowing, Exam, Logic & Review Implementation Plan"
+Cohesion: 0.17
+Nodes (11): Global Constraints, PWA Speaking, Scenes/Shadowing, Exam, Logic & Review Implementation Plan, Review Focus, Self-review against spec, Task 1: Scaffold + test harness, Task 2: Curriculum content — scenes, shadowing, roleplays, Task 3: Curriculum content — new topics (speaking domains), Task 4: Exam — mixed pool across current + lower levels, harder (+3 more)
 
 ### Community 2 - "steps"
 Cohesion: 0.11
 Nodes (18): environment, runs-on, steps, SUPABASE_ANON_KEY, SUPABASE_URL, name, url, jobs (+10 more)
 
 ### Community 3 - "renderAll"
-Cohesion: 0.17
-Nodes (6): checkLevelUnlock(), renderAll(), renderExam(), renderLogic(), renderRoleplay(), renderSpeak()
+Cohesion: 0.10
+Nodes (11): applyLanguageUI(), applyProgressData(), checkLevelUnlock(), initializeCloudAuth(), loadProgressForUser(), renderAll(), renderExam(), renderLogic() (+3 more)
 
 ### Community 4 - "saveState"
-Cohesion: 0.17
-Nodes (14): checkReviewSentence(), checkReviewTranslation(), checkRoleplayReply(), evaluateSpeech(), getProgressData(), logDailyAction(), normalizeText(), renderCoachAndHeader() (+6 more)
+Cohesion: 0.13
+Nodes (19): checkReviewSentence(), checkReviewTranslation(), checkRoleplayReply(), evaluateSpeech(), getCardState(), getFilteredCards(), getProgressData(), logDailyAction() (+11 more)
 
-### Community 5 - "loadProgressForUser"
-Cohesion: 0.22
-Nodes (5): applyLanguageUI(), applyProgressData(), initializeCloudAuth(), loadProgressForUser(), selectLanguagePair()
+### Community 5 - "Tasarım — Konuşma, Sahne/Gölgeleme, Sınav, Mantık ve Tekrar iyileştirmeleri"
+Cohesion: 0.25
+Nodes (7): Değişiklik dosyaları, Kalanı uygulayıcıya bırakır, Kapsam (goals / non-goals), Niyet ve neden, Onay, Tasarım — Konuşma, Sahne/Gölgeleme, Sınav, Mantık ve Tekrar iyileştirmeleri, Yaklaşım (seçilen)
 
 ### Community 6 - "Español B2 App"
 Cohesion: 0.22
@@ -92,6 +93,10 @@ Nodes (8): Spanish Curriculum (C / window.SPANISH_CURRICULUM), ./curriculum.js, 
 ### Community 7 - "Español B2 App"
 Cohesion: 0.50
 Nodes (4): Español B2 App, GitHub Pages, supabase-config.js, ./supabase-schema.sql
+
+### Community 12 - "plan-check.js"
+Cohesion: 0.18
+Nodes (7): b1, b2, badTopic, cardIds, rpIds, sceneIds, speakTopics
 
 ### Community 19 - "qa-verifier/SKILL.md"
 Cohesion: 0.40
@@ -115,19 +120,23 @@ Nodes (6): 1. SOKAK AGZI SELAMLAŞMA VE GUNLUK TEPKILER, 2. KAFE, BAR VE MASADAN
 
 ## Knowledge Gaps
 - **14 isolated node(s):** `graphify-architect`, `spanish-app-builder`, `App State (state)`, `Spanish Curriculum (C / window.SPANISH_CURRICULUM)`, `./curriculum.js` (+9 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 107 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 134 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `renderAll()` connect `renderAll` to `rateCurrentCard`, `saveState`, `loadProgressForUser`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `renderAll()` connect `renderAll` to `saveState`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **What connects `graphify-architect`, `spanish-app-builder`, `App State (state)` to the rest of the system?**
   _14 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Why does `loadProgressForUser()` connect `loadProgressForUser` to `renderAll`, `saveState`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Why does `loadProgressForUser()` connect `renderAll` to `saveState`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Should `renderAll` be split into smaller, more focused modules?**
+  _Cohesion score 0.09956709956709957 - nodes in this community are weakly interconnected._
+- **Should `saveState` be split into smaller, more focused modules?**
+  _Cohesion score 0.12615384615384614 - nodes in this community are weakly interconnected._
 - **Should `integrate-veriseti.js` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._

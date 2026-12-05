@@ -1,0 +1,112 @@
+{
+  "app.css": {
+    "mtime": 1796489244.124694,
+    "seen": 1796504849.0747046,
+    "ast_hash": "1dbcf9325088eefcd7f7a03eb286cddc",
+    "semantic_hash": "1dbcf9325088eefcd7f7a03eb286cddc",
+    "ast_empty": true
+  },
+  "curriculum.js": {
+    "mtime": 1796511003.1543958,
+    "seen": 1796511037.6151724,
+    "ast_hash": "734d5c7ac761328294d20f576f838e60",
+    "semantic_hash": ""
+  },
+  "supabase-schema.sql": {
+    "mtime": 1796489058.840795,
+    "seen": 1796504849.0757055,
+    "ast_hash": "6d5ed0ecb49fe14ff79026273c1103d3",
+    "semantic_hash": "6d5ed0ecb49fe14ff79026273c1103d3"
+  },
+  "sw.js": {
+    "mtime": 1796500870.8698387,
+    "seen": 1796504849.0757055,
+    "ast_hash": "a9b759229ea6e66db8e4db917bd42fa5",
+    "semantic_hash": "a9b759229ea6e66db8e4db917bd42fa5"
+  },
+  "tailwind.input.css": {
+    "mtime": 1796485779.3728218,
+    "seen": 1796504849.0757055,
+    "ast_hash": "7294805e1e94a856333999f9c0ad4814",
+    "semantic_hash": "7294805e1e94a856333999f9c0ad4814",
+    "ast_empty": true
+  },
+  "GEMINI.md": {
+    "mtime": 1796507384.9796839,
+    "seen": 1796508000.3749464,
+    "ast_hash": "8002f66b57cd9331c0b86c44a92ea036",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796507986.877441,
+    "seen": 1796508000.3749464,
+    "ast_hash": "1af68c503e1200d31aa202e2bb8f8c15",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796507385.014822,
+    "seen": 1796508000.3749464,
+    "ast_hash": "0ca2a65c548145197c2578edf433f6bf",
+    "semantic_hash": ""
+  },
+  "pwa-icon.svg": {
+    "mtime": 1796499949.731421,
+    "seen": 1796504849.0767074,
+    "ast_hash": "1b2c50d75c85921ffffe93c9d6b7f115",
+    "semantic_hash": "1b2c50d75c85921ffffe93c9d6b7f115"
+  },
+  ".claude/agents/graphify-architect.md": {
+    "mtime": 1796507384.97114,
+    "seen": 1796508000.3749464,
+    "ast_hash": "69594c849ca0b907cafaa7dd14cd74ba",
+    "semantic_hash": ""
+  },
+  ".claude/agents/spanish-app-builder.md": {
+    "mtime": 1796507384.97114,
+    "seen": 1796508000.3749464,
+    "ast_hash": "9def7ce698257d651b965024c4114cfd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/qa-verifier/SKILL.md": {
+    "mtime": 1796507384.9736457,
+    "seen": 1796508000.3749464,
+    "ast_hash": "3e24af670e2261f9623b5452fdf968e9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/spanish-app-dev/SKILL.md": {
+    "mtime": 1796507384.9746516,
+    "seen": 1796508000.3749464,
+    "ast_hash": "2e952a2a8c123bfba79c4f9e8c0b694d",
+    "semantic_hash": ""
+  },
+  ".github/workflows/deploy-pages.yml": {
+    "mtime": 1796508937.1483092,
+    "seen": 1796508945.884587,
+    "ast_hash": "650a2385e50aeff1dbfba63a51655caa",
+    "semantic_hash": ""
+  },
+  "supabase-config.example.js": {
+    "mtime": 1796507385.014822,
+    "seen": 1796508000.3749464,
+    "ast_hash": "b2e5103b951ab8878069caf0c7650b95",
+    "semantic_hash": ""
+  },
+  "integrate-veriseti.js": {
+    "mtime": 1796510999.7700136,
+    "seen": 1796511037.6151724,
+    "ast_hash": "2638734c396289ac2c092a6e81ddabda",
+    "semantic_hash": ""
+  },
+  "veri_setleri/i_spanyolca_a0_c1_maksimum_yo_unluklu_k_k_ekim_ve_ba_lam_veri_seti.md": {
+    "mtime": 1796510192.5296712,
+    "seen": 1796511037.6151724,
+    "ast_hash": "4eb731c8f076c74737878c0cb4065372",
+    "semantic_hash": ""
+  },
+  "veri_setleri/sokak_i_spanyolcas_jerga_tan_ma_ve_fl_rt_maksimum_yo_unluklu_veri_seti.md": {
+    "mtime": 1796510198.1111543,
+    "seen": 1796511037.6151724,
+    "ast_hash": "3dfcf309b7b4a05ae2e1bc53a5d125fe",
+    "semantic_hash": ""
+  }
+}
