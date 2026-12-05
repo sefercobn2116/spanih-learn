@@ -1,0 +1,101 @@
+{
+  ".gemini/settings.json": {
+    "mtime": 1796504658.4687026,
+    "seen": 1796504849.0747046,
+    "ast_hash": "8a5819c0eb76db6a704204d6339028f1",
+    "semantic_hash": "8a5819c0eb76db6a704204d6339028f1",
+    "ast_empty": true
+  },
+  ".github/workflows/pages.yml": {
+    "mtime": 1796500870.9052918,
+    "seen": 1796504849.0747046,
+    "ast_hash": "4b41e58d486cd32b6836aee13f2c7aa7",
+    "semantic_hash": "4b41e58d486cd32b6836aee13f2c7aa7"
+  },
+  "app.css": {
+    "mtime": 1796489244.124694,
+    "seen": 1796504849.0747046,
+    "ast_hash": "1dbcf9325088eefcd7f7a03eb286cddc",
+    "semantic_hash": "1dbcf9325088eefcd7f7a03eb286cddc",
+    "ast_empty": true
+  },
+  "curriculum.js": {
+    "mtime": 1796506338.6296382,
+    "seen": 1796506374.0133436,
+    "ast_hash": "92f7a21881b673953a092f5674fa7f17",
+    "semantic_hash": ""
+  },
+  "supabase-config.js": {
+    "mtime": 1796488623.7625968,
+    "seen": 1796504849.0747046,
+    "ast_hash": "dd47887e1ee0aeba154aca5b7176393e",
+    "semantic_hash": "dd47887e1ee0aeba154aca5b7176393e"
+  },
+  "supabase-schema.sql": {
+    "mtime": 1796489058.840795,
+    "seen": 1796504849.0757055,
+    "ast_hash": "6d5ed0ecb49fe14ff79026273c1103d3",
+    "semantic_hash": "6d5ed0ecb49fe14ff79026273c1103d3"
+  },
+  "sw.js": {
+    "mtime": 1796500870.8698387,
+    "seen": 1796504849.0757055,
+    "ast_hash": "a9b759229ea6e66db8e4db917bd42fa5",
+    "semantic_hash": "a9b759229ea6e66db8e4db917bd42fa5"
+  },
+  "tailwind.input.css": {
+    "mtime": 1796485779.3728218,
+    "seen": 1796504849.0757055,
+    "ast_hash": "7294805e1e94a856333999f9c0ad4814",
+    "semantic_hash": "7294805e1e94a856333999f9c0ad4814",
+    "ast_empty": true
+  },
+  "GEMINI.md": {
+    "mtime": 1796504658.4647038,
+    "seen": 1796504849.0757055,
+    "ast_hash": "83002ea5db332b40a385c8bc35c52169",
+    "semantic_hash": "83002ea5db332b40a385c8bc35c52169"
+  },
+  "README.md": {
+    "mtime": 1796500870.934822,
+    "seen": 1796504849.0767074,
+    "ast_hash": "e6376d538003ebd2752ee536adcfc17d",
+    "semantic_hash": "e6376d538003ebd2752ee536adcfc17d"
+  },
+  "index.html": {
+    "mtime": 1796506230.4407248,
+    "seen": 1796506374.0133436,
+    "ast_hash": "4250fab3cbabc035cc67f76b3da7ca11",
+    "semantic_hash": ""
+  },
+  "pwa-icon.svg": {
+    "mtime": 1796499949.731421,
+    "seen": 1796504849.0767074,
+    "ast_hash": "1b2c50d75c85921ffffe93c9d6b7f115",
+    "semantic_hash": "1b2c50d75c85921ffffe93c9d6b7f115"
+  },
+  ".claude/agents/graphify-architect.md": {
+    "mtime": 1796505137.8641443,
+    "seen": 1796505978.2798493,
+    "ast_hash": "bc33f0e4fd5720370a54e8a9138c0b61",
+    "semantic_hash": "bc33f0e4fd5720370a54e8a9138c0b61"
+  },
+  ".claude/agents/spanish-app-builder.md": {
+    "mtime": 1796505137.866158,
+    "seen": 1796505978.2798493,
+    "ast_hash": "00def7d62fa52d0d513aa0fbae984a08",
+    "semantic_hash": "00def7d62fa52d0d513aa0fbae984a08"
+  },
+  ".claude/skills/qa-verifier/SKILL.md": {
+    "mtime": 1796506030.6464615,
+    "seen": 1796506374.0133436,
+    "ast_hash": "14d7b5ebd66e53671ba55a4591662365",
+    "semantic_hash": ""
+  },
+  ".claude/skills/spanish-app-dev/SKILL.md": {
+    "mtime": 1796506024.9806032,
+    "seen": 1796506374.0133436,
+    "ast_hash": "b876471b45ced264dd83659b00082c23",
+    "semantic_hash": ""
+  }
+}

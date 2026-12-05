@@ -35,7 +35,7 @@ The public app has no admin page or browser-side GitHub write capability. App co
 
 1. Create a Supabase project and open **SQL Editor**.
 2. Run the contents of [`supabase-schema.sql`](./supabase-schema.sql). It creates `public.user_progress` and enables row-level policies so an authenticated user can only read or change the row whose `user_id` equals `auth.uid()`.
-3. In Supabase **Project Settings → API**, copy the Project URL and the **publishable key** (or legacy anon key). Add them to `supabase-config.js`:
+3. In Supabase **Project Settings → API**, copy the Project URL and the **publishable key** (or legacy anon key). For local development, copy `supabase-config.example.js` to `supabase-config.js` and fill in those values:
 
    ```js
    window.SUPABASE_CONFIG = {
@@ -45,7 +45,9 @@ The public app has no admin page or browser-side GitHub write capability. App co
    ```
 
 4. In **Authentication → URL Configuration**, set the site URL to the GitHub Pages URL and allow that URL as a redirect URL. Configure email confirmation to match your preference.
-5. Commit and push `supabase-config.js` with the public URL/key. This key is designed for browser use; **never use or publish a `service_role` key**.
+5. In GitHub **Settings → Secrets and variables → Actions**, add repository secrets named `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The Pages workflow uses them to generate `supabase-config.js` during deployment. Do not commit the local config file.
 6. Wait for the GitHub Pages workflow, then reload the app and create an account. If an account has no existing cloud record, signing up imports the current browser's saved progress once.
 
 Each user has one JSON progress record keyed by their Supabase user ID. RLS is the security boundary; do not remove or weaken the policies. Changes sync after a short debounce, with the most recently saved full progress record winning if multiple devices edit simultaneously. A failed sync does not delete the local copy.
+
+The publishable/anon key is intended for browser use and will be visible in the deployed client-side JavaScript; GitHub Actions secrets keep it out of the source files, not out of the browser. **Never use or publish a `service_role` key.**

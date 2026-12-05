@@ -1,0 +1,10 @@
+# Yerel Supabase yapılandırması; publishable/anon anahtarı istemci uygulamasında görünür.
+supabase-config.js
+.gemini/settings.json
+
+# İşletim sistemi / editör kalıntıları
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

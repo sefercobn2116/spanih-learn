@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>graphify - graphify-out/graph.html</title>
+<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"
+        integrity="sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"
+        crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #0f0f1a; --panel: #1a1a2e; --border: #2a2a4e; --input-border: #3a3a5e;
+    --text: #e0e0e0; --text-2: #aaa; --text-3: #ccc; --muted: #555; --count: #666;
+    --neighbor-border: #333; --node-label: #ffffff;
+  }
+  [data-theme="light"] {
+    --bg: #ffffff; --panel: #f8f9fa; --border: #d9dee5; --input-border: #c3cad4;
+    --text: #222222; --text-2: #666666; --text-3: #333333; --muted: #888888; --count: #777777;
+    --neighbor-border: #ccc; --node-label: #222222;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: flex; height: 100vh; overflow: hidden; }
+  #graph { flex: 1; }
+  #sidebar { width: 280px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+  #search-wrap { padding: 12px; border-bottom: 1px solid var(--border); }
+  #search { width: 100%; background: var(--bg); border: 1px solid var(--input-border); color: var(--text); padding: 7px 10px; border-radius: 6px; font-size: 13px; outline: none; }
+  #search:focus { border-color: #4E79A7; }
+  #search-results { max-height: 140px; overflow-y: auto; padding: 4px 12px; border-bottom: 1px solid var(--border); display: none; }
+  .search-item { padding: 4px 6px; cursor: pointer; border-radius: 4px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-item:hover { background: var(--border); }
+  #info-panel { padding: 14px; border-bottom: 1px solid var(--border); min-height: 140px; }
+  #info-panel h3 { font-size: 13px; color: var(--text-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  #info-content { font-size: 13px; color: var(--text-3); line-height: 1.6; }
+  #info-content .field { margin-bottom: 5px; }
+  #info-content .field b { color: var(--text); }
+  #info-content .empty { color: var(--muted); font-style: italic; }
+  .neighbor-link { display: block; padding: 2px 6px; margin: 2px 0; border-radius: 3px; cursor: pointer; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid var(--neighbor-border); }
+  .neighbor-link:hover { background: var(--border); }
+  #neighbors-list { max-height: 160px; overflow-y: auto; margin-top: 4px; }
+  #legend-wrap { flex: 1; overflow-y: auto; padding: 12px; }
+  #legend-wrap h3 { font-size: 13px; color: var(--text-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .legend-item { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; border-radius: 4px; font-size: 12px; }
+  .legend-item:hover { background: var(--border); padding-left: 4px; }
+  .legend-item.dimmed { opacity: 0.35; }
+  .legend-grip { cursor: grab; color: inherit; background: transparent; border: 0; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .legend-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .legend-count { color: var(--count); font-size: 11px; }
+  #stats { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+  #legend-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 4px 0; }
+  #legend-controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: var(--text-2); user-select: none; }
+  #legend-controls label:hover { color: var(--text); }
+  .legend-cb, #select-all-cb, #hulls-cb { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--input-border); border-radius: 3px; background: var(--bg); cursor: pointer; position: relative; flex-shrink: 0; }
+  .legend-cb:checked, #select-all-cb:checked, #hulls-cb:checked { background: #4E79A7; border-color: #4E79A7; }
+  .legend-cb:checked::after, #select-all-cb:checked::after, #hulls-cb:checked::after { content: ''; position: absolute; left: 3.5px; top: 1px; width: 4px; height: 7px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  #select-all-cb:indeterminate { background: #4E79A7; border-color: #4E79A7; }
+  #select-all-cb:indeterminate::after { content: ''; position: absolute; left: 2px; top: 5px; width: 8px; height: 2px; background: #fff; border: none; transform: none; }
+  #theme-wrap { display: flex; gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  #theme-wrap button { flex: 1; background: var(--bg); color: var(--text-2); border: 1px solid var(--input-border); border-radius: 4px; padding: 3px 0; font-size: 11px; cursor: pointer; }
+  #theme-wrap button:hover { color: var(--text); }
+  #theme-wrap button[aria-pressed="true"] { background: #4E79A7; border-color: #4E79A7; color: #fff; }
+</style>
+<script id="graphify-theme-init">
+// Apply the saved theme before first paint (#3894). No saved choice keeps the
+// historical dark look; "system" follows prefers-color-scheme.
+(function () {
+  var pref = null;
+  try { pref = localStorage.getItem('graphify-theme'); } catch (e) {}
+  var t = pref === 'light' ? 'light'
+    : pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light'
+    : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body>
+<div id="graph"></div>
+<div id="sidebar">
+  <div id="theme-wrap" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="light">Light</button>
+    <button type="button" data-theme-choice="dark">Dark</button>
+    <button type="button" data-theme-choice="system">System</button>
+  </div>
+  <div id="search-wrap">
+    <input id="search" type="text" placeholder="Search nodes..." autocomplete="off">
+    <div id="search-results"></div>
+  </div>
+  <div id="info-panel">
+    <h3>Node Info</h3>
+    <div id="info-content"><span class="empty">Click a node to inspect it</span></div>
+  </div>
+  <div id="legend-wrap">
+    <h3>Communities</h3>
+    <div id="legend-controls">
+      <label><input type="checkbox" id="select-all-cb" checked onchange="toggleAllCommunities(!this.checked)">Select All</label>
+      <label><input type="checkbox" id="hulls-cb" checked onchange="toggleHulls(this.checked)">Hulls</label>
+    </div>
+    <div id="legend"></div>
+  </div>
+  <div id="stats">118 nodes &middot; 125 edges &middot; 23 communities</div>
+</div>
+<script>
+
+function enableLegendReordering(legend) {
+  const rows = Array.from(legend.children);
+  const key = 'graphify-legend-order:' + location.pathname;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) {
+      const remaining = new Map(rows.map(row => [row.dataset.community, row]));
+      for (const id of saved) {
+        if (remaining.has(id)) { legend.append(remaining.get(id)); remaining.delete(id); }
+      }
+      for (const row of remaining.values()) legend.append(row);
+    }
+  } catch (_) { /* Storage is optional for local HTML files. */ }
+  function move(row, before) {
+    legend.insertBefore(row, before);
+    const ids = Array.from(legend.children, item => item.dataset.community);
+    try { localStorage.setItem(key, JSON.stringify(ids)); } catch (_) {}
+  }
+  let dragged = null;
+  for (const row of rows) {
+    const grip = document.createElement('button');
+    grip.type = 'button';
+    grip.className = 'legend-grip';
+    grip.title = 'Drag to reorder, or use the up and down arrow keys';
+    grip.setAttribute('aria-label', 'Move ' + row.querySelector('.legend-label').textContent);
+    grip.textContent = '↕';
+    grip.draggable = true;
+    grip.addEventListener('click', event => event.stopPropagation());
+    grip.addEventListener('keydown', event => {
+      const up = event.key === 'ArrowUp', down = event.key === 'ArrowDown';
+      if (!up && !down) return;
+      event.preventDefault();
+      if (up && row.previousElementSibling) move(row, row.previousElementSibling);
+      if (down && row.nextElementSibling) move(row, row.nextElementSibling.nextElementSibling);
+      grip.focus();
+    });
+    grip.addEventListener('dragstart', event => {
+      dragged = row;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', row.dataset.community);
+    });
+    grip.addEventListener('dragend', () => { dragged = null; });
+    row.addEventListener('dragover', event => { if (dragged) event.preventDefault(); });
+    row.addEventListener('drop', event => {
+      if (!dragged || dragged === row) return;
+      event.preventDefault();
+      const rect = row.getBoundingClientRect();
+      move(dragged, event.clientY < rect.top + rect.height / 2 ? row : row.nextElementSibling);
+      dragged = null;
+    });
+    row.prepend(grip);
+  }
+}
+
+const RAW_NODES = [{"id": "github_workflows_deploy_pages", "label": "deploy-pages.yml", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 21.5, "font": {"size": 12, "color": "#ffffff"}, "title": "deploy-pages.yml", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 5}, {"id": "github_workflows_deploy_pages_concurrency", "label": "concurrency", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "concurrency", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 3}, {"id": "github_workflows_deploy_pages_concurrency_cancel_in_progress", "label": "cancel-in-progress", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "cancel-in-progress", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_concurrency_group", "label": "group", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "group", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_name", "label": "name", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "name", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_on", "label": "on", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "on", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 3}, {"id": "github_workflows_deploy_pages_on_push", "label": "push", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "push", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 2}, {"id": "github_workflows_deploy_pages_on_workflow_dispatch", "label": "workflow_dispatch", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "workflow_dispatch", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_permissions", "label": "permissions", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 19.2, "font": {"size": 12, "color": "#ffffff"}, "title": "permissions", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 4}, {"id": "github_workflows_deploy_pages_permissions_contents", "label": "contents", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "contents", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_permissions_id_token", "label": "id-token", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "id-token", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_permissions_pages", "label": "pages", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "pages", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_push_branches", "label": "branches", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "branches", "community": 0, "community_name": "deploy-pages.yml", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "sw", "label": "sw.js", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "sw.js", "community": 11, "community_name": "sw.js", "source_file": "sw.js", "file_type": "code", "degree": 1}, {"id": "sw_app_shell", "label": "APP_SHELL", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "APP_SHELL", "community": 11, "community_name": "sw.js", "source_file": "sw.js", "file_type": "code", "degree": 1}, {"id": "curriculum", "label": "curriculum.js", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "curriculum.js", "community": 12, "community_name": "curriculum.js", "source_file": "curriculum.js", "file_type": "code", "degree": 0}, {"id": "supabase_config", "label": "supabase-config.js", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "supabase-config.js", "community": 18, "community_name": "supabase-config.js", "source_file": "supabase-config.js", "file_type": "code", "degree": 0}, {"id": "claude_skills_qa_verifier_skill", "label": "qa-verifier/SKILL.md", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 19.2, "font": {"size": 12, "color": "#ffffff"}, "title": "qa-verifier/SKILL.md", "community": 19, "community_name": "qa-verifier/SKILL.md", "source_file": ".claude/skills/qa-verifier/SKILL.md", "file_type": "document", "degree": 4}, {"id": "claude_skills_qa_verifier_skill_do\u011frulama_ad\u0131mlar\u0131", "label": "Do\u011frulama ad\u0131mlar\u0131", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Do\u011frulama ad\u0131mlar\u0131", "community": 19, "community_name": "qa-verifier/SKILL.md", "source_file": ".claude/skills/qa-verifier/SKILL.md", "file_type": "document", "degree": 1}, {"id": "claude_skills_qa_verifier_skill_ge\u00e7i\u015f_kriterleri", "label": "Ge\u00e7i\u015f kriterleri", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Ge\u00e7i\u015f kriterleri", "community": 19, "community_name": "qa-verifier/SKILL.md", "source_file": ".claude/skills/qa-verifier/SKILL.md", "file_type": "document", "degree": 1}, {"id": "claude_skills_qa_verifier_skill_ne_zaman_\u00e7a\u011fr\u0131l\u0131r", "label": "Ne zaman \u00e7a\u011fr\u0131l\u0131r", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Ne zaman \u00e7a\u011fr\u0131l\u0131r", "community": 19, "community_name": "qa-verifier/SKILL.md", "source_file": ".claude/skills/qa-verifier/SKILL.md", "file_type": "document", "degree": 1}, {"id": "claude_skills_qa_verifier_skill_\u00e7\u0131kt\u0131", "label": "\u00c7\u0131kt\u0131", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "\u00c7\u0131kt\u0131", "community": 19, "community_name": "qa-verifier/SKILL.md", "source_file": ".claude/skills/qa-verifier/SKILL.md", "file_type": "document", "degree": 1}, {"id": "github_workflows_deploy_pages_deploy_steps", "label": "steps", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 26.2, "font": {"size": 12, "color": "#ffffff"}, "title": "steps", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 7}, {"id": "github_workflows_deploy_pages_env_supabase_anon_key", "label": "SUPABASE_ANON_KEY", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "SUPABASE_ANON_KEY", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_env_supabase_url", "label": "SUPABASE_URL", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "SUPABASE_URL", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_steps_env", "label": "env", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "env", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 3}, {"id": "github_workflows_deploy_pages_steps_id", "label": "id", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "id", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_steps_name", "label": "name", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "name", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_steps_run", "label": "run", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "run", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_steps_uses", "label": "uses", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "uses", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_steps_with", "label": "with", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "with", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 3}, {"id": "github_workflows_deploy_pages_with_enablement", "label": "enablement", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "enablement", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_with_path", "label": "path", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "path", "community": 2, "community_name": "steps", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "claude_skills_spanish_app_dev_skill", "label": "spanish-app-dev/SKILL.md", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 19.2, "font": {"size": 12, "color": "#ffffff"}, "title": "spanish-app-dev/SKILL.md", "community": 20, "community_name": "spanish-app-dev/SKILL.md", "source_file": ".claude/skills/spanish-app-dev/SKILL.md", "file_type": "document", "degree": 4}, {"id": "claude_skills_spanish_app_dev_skill_checklist", "label": "Checklist", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Checklist", "community": 20, "community_name": "spanish-app-dev/SKILL.md", "source_file": ".claude/skills/spanish-app-dev/SKILL.md", "file_type": "document", "degree": 1}, {"id": "claude_skills_spanish_app_dev_skill_gerekli_eklentiler_ortam", "label": "Gerekli eklentiler / ortam", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Gerekli eklentiler / ortam", "community": 20, "community_name": "spanish-app-dev/SKILL.md", "source_file": ".claude/skills/spanish-app-dev/SKILL.md", "file_type": "document", "degree": 1}, {"id": "claude_skills_spanish_app_dev_skill_ne_zaman_\u00e7a\u011fr\u0131l\u0131r", "label": "Ne zaman \u00e7a\u011fr\u0131l\u0131r", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Ne zaman \u00e7a\u011fr\u0131l\u0131r", "community": 20, "community_name": "spanish-app-dev/SKILL.md", "source_file": ".claude/skills/spanish-app-dev/SKILL.md", "file_type": "document", "degree": 1}, {"id": "claude_skills_spanish_app_dev_skill_\u00e7al\u0131\u015fma_kural\u0131", "label": "\u00c7al\u0131\u015fma kural\u0131", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "\u00c7al\u0131\u015fma kural\u0131", "community": 20, "community_name": "spanish-app-dev/SKILL.md", "source_file": ".claude/skills/spanish-app-dev/SKILL.md", "file_type": "document", "degree": 1}, {"id": "github_workflows_deploy_pages_deploy_environment", "label": "environment", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "environment", "community": 21, "community_name": "deploy", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 3}, {"id": "github_workflows_deploy_pages_deploy_runs_on", "label": "runs-on", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "runs-on", "community": 21, "community_name": "deploy", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_environment_name", "label": "name", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "name", "community": 21, "community_name": "deploy", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_environment_url", "label": "url", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "url", "community": 21, "community_name": "deploy", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 1}, {"id": "github_workflows_deploy_pages_jobs", "label": "jobs", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "jobs", "community": 21, "community_name": "deploy", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 2}, {"id": "github_workflows_deploy_pages_jobs_deploy", "label": "deploy", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 19.2, "font": {"size": 12, "color": "#ffffff"}, "title": "deploy", "community": 21, "community_name": "deploy", "source_file": ".github/workflows/deploy-pages.yml", "file_type": "code", "degree": 4}, {"id": "supabase_config_example", "label": "supabase-config.example.js", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "supabase-config.example.js", "community": 22, "community_name": "supabase-config.example.js", "source_file": "supabase-config.example.js", "file_type": "code", "degree": 0}, {"id": "auth_users", "label": "auth.users", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "auth.users", "community": 8, "community_name": "public.user_progress", "source_file": "", "file_type": "code", "degree": 1}, {"id": "supabase_schema", "label": "supabase-schema.sql", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "supabase-schema.sql", "community": 8, "community_name": "public.user_progress", "source_file": "supabase-schema.sql", "file_type": "code", "degree": 1}, {"id": "supabase_schema_public_user_progress", "label": "public.user_progress", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "public.user_progress", "community": 8, "community_name": "public.user_progress", "source_file": "supabase-schema.sql", "file_type": "code", "degree": 2}, {"id": "claude_agents_graphify_architect_graphify_architect", "label": "graphify-architect", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "graphify-architect", "community": 10, "community_name": "graphify-architect", "source_file": ".claude/agents/graphify-architect.md", "file_type": "document", "degree": 1}, {"id": "claude_agents_spanish_app_builder_spanish_app_builder", "label": "spanish-app-builder", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "spanish-app-builder", "community": 10, "community_name": "graphify-architect", "source_file": ".claude/agents/spanish-app-builder.md", "file_type": "document", "degree": 1}, {"id": "index_espanol_b2_app", "label": "Espa\u00f1ol B2 App", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 28.5, "font": {"size": 12, "color": "#ffffff"}, "title": "Espa\u00f1ol B2 App", "community": 6, "community_name": "Espa\u00f1ol B2 App", "source_file": "index.html", "file_type": "code", "degree": 8}, {"id": "index_state", "label": "App State (state)", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "App State (state)", "community": 6, "community_name": "Espa\u00f1ol B2 App", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_compute_streak", "label": "computeStreak()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "computeStreak()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_get_card_state", "label": "getCardState()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "getCardState()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 2}, {"id": "index_get_current_day_number", "label": "getCurrentDayNumber()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "getCurrentDayNumber()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_get_filtered_cards", "label": "getFilteredCards()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "getFilteredCards()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 2}, {"id": "index_get_today_count", "label": "getTodayCount()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "getTodayCount()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_is_card_due", "label": "isCardDue()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "isCardDue()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_pick_best_spanish_voice", "label": "pickBestSpanishVoice()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "pickBestSpanishVoice()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_rate_current_card", "label": "rateCurrentCard()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 26.2, "font": {"size": 12, "color": "#ffffff"}, "title": "rateCurrentCard()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 7}, {"id": "index_refresh_voices", "label": "refreshVoices()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "refreshVoices()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_render_cards", "label": "renderCards()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 23.8, "font": {"size": 12, "color": "#ffffff"}, "title": "renderCards()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 6}, {"id": "index_render_coach_and_header", "label": "renderCoachAndHeader()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 26.2, "font": {"size": 12, "color": "#ffffff"}, "title": "renderCoachAndHeader()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 7}, {"id": "index_speak_spanish", "label": "speakSpanish()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 23.8, "font": {"size": 12, "color": "#ffffff"}, "title": "speakSpanish()", "community": 1, "community_name": "rateCurrentCard", "source_file": "index.html", "file_type": "code", "degree": 6}, {"id": "index_get_all_cards", "label": "getAllCards()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "getAllCards()", "community": 13, "community_name": "getAllCards", "source_file": "index.html", "file_type": "code", "degree": 0}, {"id": "index_get_review_cards", "label": "getReviewCards()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "getReviewCards()", "community": 14, "community_name": "getReviewCards", "source_file": "index.html", "file_type": "code", "degree": 0}, {"id": "index_get_unlocked_levels", "label": "getUnlockedLevels()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "getUnlockedLevels()", "community": 15, "community_name": "getUnlockedLevels", "source_file": "index.html", "file_type": "code", "degree": 0}, {"id": "index_reset_learning_progress", "label": "resetLearningProgress()", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "resetLearningProgress()", "community": 16, "community_name": "resetLearningProgress", "source_file": "index.html", "file_type": "code", "degree": 0}, {"id": "index_switch_tab", "label": "switchTab()", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "switchTab()", "community": 17, "community_name": "switchTab", "source_file": "index.html", "file_type": "code", "degree": 0}, {"id": "index_check_level_unlock", "label": "checkLevelUnlock()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 19.2, "font": {"size": 12, "color": "#ffffff"}, "title": "checkLevelUnlock()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 4}, {"id": "index_render_all", "label": "renderAll()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 40.0, "font": {"size": 12, "color": "#ffffff"}, "title": "renderAll()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 13}, {"id": "index_render_exam", "label": "renderExam()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "renderExam()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 2}, {"id": "index_render_level_chips", "label": "renderLevelChips()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "renderLevelChips()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_render_logic", "label": "renderLogic()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "renderLogic()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 2}, {"id": "index_render_logic_guides", "label": "renderLogicGuides()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "renderLogicGuides()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_render_podcasts", "label": "renderPodcasts()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "renderPodcasts()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_render_roadmap_modal", "label": "renderRoadmapModal()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "renderRoadmapModal()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_render_roleplay", "label": "renderRoleplay()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "renderRoleplay()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 2}, {"id": "index_render_scene", "label": "renderScene()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "renderScene()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_render_shadow", "label": "renderShadow()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "renderShadow()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_render_speak", "label": "renderSpeak()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 19.2, "font": {"size": 12, "color": "#ffffff"}, "title": "renderSpeak()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 4}, {"id": "index_render_topic_select", "label": "renderTopicSelect()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "renderTopicSelect()", "community": 3, "community_name": "renderAll", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_check_review_sentence", "label": "checkReviewSentence()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 26.2, "font": {"size": 12, "color": "#ffffff"}, "title": "checkReviewSentence()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 7}, {"id": "index_check_review_translation", "label": "checkReviewTranslation()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 19.2, "font": {"size": 12, "color": "#ffffff"}, "title": "checkReviewTranslation()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 4}, {"id": "index_check_roleplay_reply", "label": "checkRoleplayReply()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 23.8, "font": {"size": 12, "color": "#ffffff"}, "title": "checkRoleplayReply()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 6}, {"id": "index_evaluate_speech", "label": "evaluateSpeech()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "evaluateSpeech()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 3}, {"id": "index_get_progress_data", "label": "getProgressData()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "getProgressData()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 2}, {"id": "index_log_daily_action", "label": "logDailyAction()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "logDailyAction()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 3}, {"id": "index_normalize_text", "label": "normalizeText()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "normalizeText()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 3}, {"id": "index_render_review", "label": "renderReview()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "renderReview()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 3}, {"id": "index_save_state", "label": "saveState()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 28.5, "font": {"size": 12, "color": "#ffffff"}, "title": "saveState()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 8}, {"id": "index_schedule_cloud_save", "label": "scheduleCloudSave()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 19.2, "font": {"size": 12, "color": "#ffffff"}, "title": "scheduleCloudSave()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 4}, {"id": "index_show_review_feedback", "label": "showReviewFeedback()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "showReviewFeedback()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 2}, {"id": "index_show_toast", "label": "showToast()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 23.8, "font": {"size": 12, "color": "#ffffff"}, "title": "showToast()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 6}, {"id": "index_start_voice_recognition", "label": "startVoiceRecognition()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "startVoiceRecognition()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 2}, {"id": "index_stop_active_recognition", "label": "stopActiveRecognition()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "stopActiveRecognition()", "community": 4, "community_name": "saveState", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_add_days_iso", "label": "addDaysISO()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "addDaysISO()", "community": 5, "community_name": "loadProgressForUser", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_apply_language_ui", "label": "applyLanguageUI()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 14.6, "font": {"size": 12, "color": "#ffffff"}, "title": "applyLanguageUI()", "community": 5, "community_name": "loadProgressForUser", "source_file": "index.html", "file_type": "code", "degree": 2}, {"id": "index_apply_progress_data", "label": "applyProgressData()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "applyProgressData()", "community": 5, "community_name": "loadProgressForUser", "source_file": "index.html", "file_type": "code", "degree": 3}, {"id": "index_initialize_cloud_auth", "label": "initializeCloudAuth()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "initializeCloudAuth()", "community": 5, "community_name": "loadProgressForUser", "source_file": "index.html", "file_type": "code", "degree": 3}, {"id": "index_load_progress_for_user", "label": "loadProgressForUser()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 21.5, "font": {"size": 12, "color": "#ffffff"}, "title": "loadProgressForUser()", "community": 5, "community_name": "loadProgressForUser", "source_file": "index.html", "file_type": "code", "degree": 5}, {"id": "index_load_state", "label": "loadState()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "loadState()", "community": 5, "community_name": "loadProgressForUser", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_open_account_onboarding", "label": "openAccountOnboarding()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "openAccountOnboarding()", "community": 5, "community_name": "loadProgressForUser", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_select_language_pair", "label": "selectLanguagePair()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "selectLanguagePair()", "community": 5, "community_name": "loadProgressForUser", "source_file": "index.html", "file_type": "code", "degree": 3}, {"id": "index_update_account_ui", "label": "updateAccountUI()", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "updateAccountUI()", "community": 5, "community_name": "loadProgressForUser", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_curriculum", "label": "Spanish Curriculum (C / window.SPANISH_CURRICULUM)", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "Spanish Curriculum (C / window.SPANISH_CURRICULUM)", "community": 6, "community_name": "Espa\u00f1ol B2 App", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_curriculum_js", "label": "./curriculum.js", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "./curriculum.js", "community": 6, "community_name": "Espa\u00f1ol B2 App", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_manifest_webmanifest", "label": "./manifest.webmanifest", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "./manifest.webmanifest", "community": 6, "community_name": "Espa\u00f1ol B2 App", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_supabase_config_js", "label": "./supabase-config.js", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "./supabase-config.js", "community": 6, "community_name": "Espa\u00f1ol B2 App", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_supabase_js", "label": "@supabase/supabase-js@2.120.0", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "@supabase/supabase-js@2.120.0", "community": 6, "community_name": "Espa\u00f1ol B2 App", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_sw_js", "label": "./sw.js", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "./sw.js", "community": 6, "community_name": "Espa\u00f1ol B2 App", "source_file": "index.html", "file_type": "code", "degree": 1}, {"id": "index_pwa_icon", "label": "pwa-icon.svg", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "pwa-icon.svg", "community": 6, "community_name": "Espa\u00f1ol B2 App", "source_file": "pwa-icon.svg", "file_type": "image", "degree": 1}, {"id": "README_github_pages", "label": "GitHub Pages", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "GitHub Pages", "community": 7, "community_name": "Espa\u00f1ol B2 App", "source_file": "README.md", "file_type": "concept", "degree": 1}, {"id": "README_espanol_b2_app", "label": "Espa\u00f1ol B2 App", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 16.9, "font": {"size": 12, "color": "#ffffff"}, "title": "Espa\u00f1ol B2 App", "community": 7, "community_name": "Espa\u00f1ol B2 App", "source_file": "README.md", "file_type": "document", "degree": 3}, {"id": "README_supabase_config_js", "label": "supabase-config.js", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "supabase-config.js", "community": 7, "community_name": "Espa\u00f1ol B2 App", "source_file": "README.md", "file_type": "document", "degree": 1}, {"id": "README_supabase_schema_sql", "label": "./supabase-schema.sql", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "./supabase-schema.sql", "community": 7, "community_name": "Espa\u00f1ol B2 App", "source_file": "README.md", "file_type": "document", "degree": 1}, {"id": "GEMINI_graph_json", "label": "graphify-out/graph.json", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "graphify-out/graph.json", "community": 9, "community_name": "graphify-out/graph.json", "source_file": "GEMINI.md", "file_type": "document", "degree": 1}, {"id": "GEMINI_graphify", "label": "graphify tool", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 12.3, "font": {"size": 0, "color": "#ffffff"}, "title": "graphify tool", "community": 9, "community_name": "graphify-out/graph.json", "source_file": "GEMINI.md", "file_type": "document", "degree": 1}];
+const RAW_EDGES = [{"from": "github_workflows_deploy_pages", "to": "github_workflows_deploy_pages_name", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages", "to": "github_workflows_deploy_pages_concurrency", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages", "to": "github_workflows_deploy_pages_jobs", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages", "to": "github_workflows_deploy_pages_on", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages", "to": "github_workflows_deploy_pages_permissions", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_concurrency", "to": "github_workflows_deploy_pages_concurrency_group", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_concurrency", "to": "github_workflows_deploy_pages_concurrency_cancel_in_progress", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_on", "to": "github_workflows_deploy_pages_on_push", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_on", "to": "github_workflows_deploy_pages_on_workflow_dispatch", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_on_push", "to": "github_workflows_deploy_pages_push_branches", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_permissions", "to": "github_workflows_deploy_pages_permissions_contents", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_permissions", "to": "github_workflows_deploy_pages_permissions_pages", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_permissions", "to": "github_workflows_deploy_pages_permissions_id_token", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "sw", "to": "sw_app_shell", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_skills_qa_verifier_skill", "to": "claude_skills_qa_verifier_skill_ne_zaman_\u00e7a\u011fr\u0131l\u0131r", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_skills_qa_verifier_skill", "to": "claude_skills_qa_verifier_skill_do\u011frulama_ad\u0131mlar\u0131", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_skills_qa_verifier_skill", "to": "claude_skills_qa_verifier_skill_ge\u00e7i\u015f_kriterleri", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_skills_qa_verifier_skill", "to": "claude_skills_qa_verifier_skill_\u00e7\u0131kt\u0131", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_deploy_steps", "to": "github_workflows_deploy_pages_steps_uses", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_deploy_steps", "to": "github_workflows_deploy_pages_steps_name", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_deploy_steps", "to": "github_workflows_deploy_pages_steps_run", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_deploy_steps", "to": "github_workflows_deploy_pages_steps_with", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_deploy_steps", "to": "github_workflows_deploy_pages_steps_env", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_deploy_steps", "to": "github_workflows_deploy_pages_steps_id", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_jobs_deploy", "to": "github_workflows_deploy_pages_deploy_steps", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_steps_env", "to": "github_workflows_deploy_pages_env_supabase_anon_key", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_steps_env", "to": "github_workflows_deploy_pages_env_supabase_url", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_steps_with", "to": "github_workflows_deploy_pages_with_enablement", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_steps_with", "to": "github_workflows_deploy_pages_with_path", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_skills_spanish_app_dev_skill", "to": "claude_skills_spanish_app_dev_skill_ne_zaman_\u00e7a\u011fr\u0131l\u0131r", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_skills_spanish_app_dev_skill", "to": "claude_skills_spanish_app_dev_skill_\u00e7al\u0131\u015fma_kural\u0131", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_skills_spanish_app_dev_skill", "to": "claude_skills_spanish_app_dev_skill_gerekli_eklentiler_ortam", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_skills_spanish_app_dev_skill", "to": "claude_skills_spanish_app_dev_skill_checklist", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_deploy_environment", "to": "github_workflows_deploy_pages_environment_name", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_deploy_environment", "to": "github_workflows_deploy_pages_environment_url", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_jobs_deploy", "to": "github_workflows_deploy_pages_deploy_environment", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_jobs_deploy", "to": "github_workflows_deploy_pages_deploy_runs_on", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "github_workflows_deploy_pages_jobs", "to": "github_workflows_deploy_pages_jobs_deploy", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "supabase_schema_public_user_progress", "to": "auth_users", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "supabase_schema", "to": "supabase_schema_public_user_progress", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "claude_agents_spanish_app_builder_spanish_app_builder", "to": "claude_agents_graphify_architect_graphify_architect", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_espanol_b2_app", "to": "index_state", "label": "conceptually_related_to", "title": "conceptually_related_to [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_espanol_b2_app", "to": "index_curriculum", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_espanol_b2_app", "to": "index_curriculum_js", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_espanol_b2_app", "to": "index_manifest_webmanifest", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_espanol_b2_app", "to": "index_pwa_icon", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_espanol_b2_app", "to": "index_supabase_config_js", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_espanol_b2_app", "to": "index_supabase_js", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_espanol_b2_app", "to": "index_sw_js", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_coach_and_header", "to": "index_compute_streak", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_rate_current_card", "to": "index_get_card_state", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_cards", "to": "index_get_card_state", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_coach_and_header", "to": "index_get_current_day_number", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_rate_current_card", "to": "index_get_filtered_cards", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_cards", "to": "index_get_filtered_cards", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_coach_and_header", "to": "index_get_today_count", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_cards", "to": "index_is_card_due", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_speak_spanish", "to": "index_pick_best_spanish_voice", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_rate_current_card", "to": "index_speak_spanish", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_rate_current_card", "to": "index_log_daily_action", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_rate_current_card", "to": "index_render_cards", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_rate_current_card", "to": "index_render_coach_and_header", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_rate_current_card", "to": "index_save_state", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_speak_spanish", "to": "index_refresh_voices", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_cards", "to": "index_speak_spanish", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_cards", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_sentence", "to": "index_render_coach_and_header", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_roleplay_reply", "to": "index_render_coach_and_header", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_coach_and_header", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_roleplay_reply", "to": "index_speak_spanish", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_speak_spanish", "to": "index_show_toast", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_level_unlock", "to": "index_render_all", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_level_unlock", "to": "index_render_exam", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_level_unlock", "to": "index_save_state", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_level_unlock", "to": "index_show_toast", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_load_progress_for_user", "to": "index_render_all", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_exam", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_level_chips", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_logic", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_podcasts", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_review", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_roadmap_modal", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_speak", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_all", "to": "index_render_topic_select", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_select_language_pair", "to": "index_render_all", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_logic", "to": "index_render_logic_guides", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_roleplay_reply", "to": "index_render_roleplay", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_speak", "to": "index_render_roleplay", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_speak", "to": "index_render_scene", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_render_speak", "to": "index_render_shadow", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_sentence", "to": "index_log_daily_action", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_sentence", "to": "index_normalize_text", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_sentence", "to": "index_render_review", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_sentence", "to": "index_save_state", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_sentence", "to": "index_show_review_feedback", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_sentence", "to": "index_show_toast", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_translation", "to": "index_normalize_text", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_translation", "to": "index_render_review", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_translation", "to": "index_save_state", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_review_translation", "to": "index_show_review_feedback", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_roleplay_reply", "to": "index_evaluate_speech", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_roleplay_reply", "to": "index_log_daily_action", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_check_roleplay_reply", "to": "index_save_state", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_evaluate_speech", "to": "index_normalize_text", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_evaluate_speech", "to": "index_show_toast", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_save_state", "to": "index_get_progress_data", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_schedule_cloud_save", "to": "index_get_progress_data", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_save_state", "to": "index_schedule_cloud_save", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_select_language_pair", "to": "index_save_state", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_load_progress_for_user", "to": "index_schedule_cloud_save", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_schedule_cloud_save", "to": "index_show_toast", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_start_voice_recognition", "to": "index_show_toast", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_start_voice_recognition", "to": "index_stop_active_recognition", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_apply_progress_data", "to": "index_add_days_iso", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_load_progress_for_user", "to": "index_apply_language_ui", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_select_language_pair", "to": "index_apply_language_ui", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_load_progress_for_user", "to": "index_apply_progress_data", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_load_state", "to": "index_apply_progress_data", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_initialize_cloud_auth", "to": "index_load_progress_for_user", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_initialize_cloud_auth", "to": "index_open_account_onboarding", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "index_initialize_cloud_auth", "to": "index_update_account_ui", "label": "calls", "title": "calls [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "README_espanol_b2_app", "to": "README_github_pages", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "README_espanol_b2_app", "to": "README_supabase_config_js", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "README_espanol_b2_app", "to": "README_supabase_schema_sql", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "GEMINI_graphify", "to": "GEMINI_graph_json", "label": "references", "title": "references [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}];
+const LEGEND = [{"cid": 0, "color": "#4E79A7", "label": "deploy-pages.yml", "count": 13}, {"cid": 1, "color": "#F28E2B", "label": "rateCurrentCard", "count": 12}, {"cid": 2, "color": "#E15759", "label": "steps", "count": 11}, {"cid": 3, "color": "#76B7B2", "label": "renderAll", "count": 13}, {"cid": 4, "color": "#59A14F", "label": "saveState", "count": 14}, {"cid": 5, "color": "#EDC948", "label": "loadProgressForUser", "count": 9}, {"cid": 6, "color": "#B07AA1", "label": "Espa\u00f1ol B2 App", "count": 9}, {"cid": 7, "color": "#FF9DA7", "label": "Espa\u00f1ol B2 App", "count": 4}, {"cid": 8, "color": "#9C755F", "label": "public.user_progress", "count": 3}, {"cid": 9, "color": "#BAB0AC", "label": "graphify-out/graph.json", "count": 2}, {"cid": 10, "color": "#4E79A7", "label": "graphify-architect", "count": 2}, {"cid": 11, "color": "#F28E2B", "label": "sw.js", "count": 2}, {"cid": 12, "color": "#E15759", "label": "curriculum.js", "count": 1}, {"cid": 13, "color": "#76B7B2", "label": "getAllCards", "count": 1}, {"cid": 14, "color": "#59A14F", "label": "getReviewCards", "count": 1}, {"cid": 15, "color": "#EDC948", "label": "getUnlockedLevels", "count": 1}, {"cid": 16, "color": "#B07AA1", "label": "resetLearningProgress", "count": 1}, {"cid": 17, "color": "#FF9DA7", "label": "switchTab", "count": 1}, {"cid": 18, "color": "#9C755F", "label": "supabase-config.js", "count": 1}, {"cid": 19, "color": "#BAB0AC", "label": "qa-verifier/SKILL.md", "count": 5}, {"cid": 20, "color": "#4E79A7", "label": "spanish-app-dev/SKILL.md", "count": 5}, {"cid": 21, "color": "#F28E2B", "label": "deploy", "count": 6}, {"cid": 22, "color": "#E15759", "label": "supabase-config.example.js", "count": 1}];
+
+// HTML-escape helper — prevents XSS when injecting graph data into innerHTML
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// Build vis datasets
+const nodesDS = new vis.DataSet(RAW_NODES.map((n, i) => ({
+  id: n.id, label: n.label, color: n.color, size: n.size,
+  font: n.font, title: n.title,
+  // Fermat/golden-angle spiral seed positions (#3699): spreading nodes out
+  // before physics runs keeps avoidOverlap from computing near-zero-distance
+  // repulsion that blows the BarnesHut recursion into a stack overflow on large
+  // graphs. `i` is the map index — physics still settles small graphs identically.
+  x: 30 * Math.sqrt(i) * Math.cos(i * 2.4),
+  y: 30 * Math.sqrt(i) * Math.sin(i * 2.4),
+  community: n.community, community_name: n.community_name,
+  source_file: n.source_file, file_type: n.file_type, degree: n.degree,
+  member_count: n.member_count,
+})));
+
+const edgesDS = new vis.DataSet(RAW_EDGES.map((e, i) => ({
+  id: i, from: e.from, to: e.to,
+  label: '',
+  title: e.title,
+  dashes: e.dashes,
+  width: e.width,
+  color: e.color,
+  arrows: { to: { enabled: true, scaleFactor: 0.5 } },
+})));
+
+const container = document.getElementById('graph');
+const network = new vis.Network(container, { nodes: nodesDS, edges: edgesDS }, {
+  physics: {
+    enabled: true,
+    solver: 'forceAtlas2Based',
+    forceAtlas2Based: {
+      gravitationalConstant: -60,
+      centralGravity: 0.005,
+      springLength: 120,
+      springConstant: 0.08,
+      damping: 0.4,
+      avoidOverlap: 0.8,
+    },
+    stabilization: { iterations: 200, fit: true },
+  },
+  interaction: {
+    hover: true,
+    tooltipDelay: 100,
+    hideEdgesOnDrag: true,
+    navigationButtons: false,
+    keyboard: false,
+  },
+  nodes: { shape: 'dot', borderWidth: 1.5 },
+  edges: { smooth: { type: 'continuous', roundness: 0.2 }, selectionWidth: 3 },
+});
+
+// Theme toggle (#3894): Light / Dark / System, persisted in localStorage.
+const THEME_KEY = 'graphify-theme';
+const themeMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+let themeLabelColor = '#ffffff';  // matches the per-node font color set in Python
+function themePref() {
+  let p = null;
+  try { p = localStorage.getItem(THEME_KEY); } catch (e) {}
+  return (p === 'light' || p === 'dark' || p === 'system') ? p : null;
+}
+function applyTheme(pref) {
+  const t = pref === 'light' ? 'light' : (pref === 'system' && themeMQ && themeMQ.matches) ? 'light' : 'dark';
+  const root = document.documentElement;
+  if (!root) return;
+  root.setAttribute('data-theme', t);
+  document.querySelectorAll('[data-theme-choice]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.themeChoice === (pref || 'dark')));
+  });
+  const labelColor = getComputedStyle(root).getPropertyValue('--node-label').trim();
+  if (labelColor && labelColor !== themeLabelColor) {
+    themeLabelColor = labelColor;
+    nodesDS.update(nodesDS.get().map(n => ({ id: n.id, font: Object.assign({}, n.font, { color: labelColor }) })));
+  }
+}
+document.querySelectorAll('[data-theme-choice]').forEach(b => {
+  b.addEventListener('click', () => {
+    const pref = b.dataset.themeChoice;
+    try { localStorage.setItem(THEME_KEY, pref); } catch (e) {}
+    applyTheme(pref);
+  });
+});
+if (themeMQ) {
+  const onSchemeChange = () => { if (themePref() === 'system') applyTheme('system'); };
+  if (themeMQ.addEventListener) themeMQ.addEventListener('change', onSchemeChange);
+  else if (themeMQ.addListener) themeMQ.addListener(onSchemeChange);
+}
+applyTheme(themePref());
+
+network.once('stabilizationIterationsDone', () => {
+  network.setOptions({ physics: { enabled: false } });
+});
+
+function showInfo(nodeId) {
+  const n = nodesDS.get(nodeId);
+  if (!n) return;
+  const neighborIds = network.getConnectedNodes(nodeId);
+  const neighborItems = neighborIds.map(nid => {
+    const nb = nodesDS.get(nid);
+    const color = nb ? nb.color.background : '#555';
+    return `<span class="neighbor-link" style="border-left-color:${esc(color)}" data-nid="${esc(nid)}">${esc(nb ? nb.label : nid)}</span>`;
+  }).join('');
+  const isMetaNode = !n.file_type && !n.source_file;
+  let html = `<div class="field"><b>${esc(n.label)}</b></div>`;
+  if (!isMetaNode) {
+    html += `<div class="field">Type: ${esc(n.file_type || 'unknown')}</div>`;
+  }
+  html += `<div class="field">Community: ${esc(n.community_name || '')}</div>`;
+  if (!isMetaNode) {
+    html += `<div class="field">Source: ${esc(n.source_file || '-')}</div>`;
+  } else if (n.member_count !== undefined && n.member_count !== null) {
+    html += `<div class="field">Members: ${esc(n.member_count)}</div>`;
+  }
+  html += `<div class="field">Degree: ${n.degree}</div>`;
+  if (neighborIds.length) {
+    html += `<div class="field" style="margin-top:8px;color:var(--text-2);font-size:11px">Neighbors (${neighborIds.length})</div><div id="neighbors-list">${neighborItems}</div>`;
+  }
+  document.getElementById('info-content').innerHTML = html;
+}
+
+function focusNode(nodeId) {
+  network.focus(nodeId, { scale: 1.4, animation: true });
+  network.selectNodes([nodeId]);
+  showInfo(nodeId);
+}
+
+// Neighbor links use a data attribute + one delegated listener rather than an
+// inline onclick. A node id/label sourced from a document or a scraped URL
+// (graphify add) can contain a double-quote; dropping the stringified id
+// unescaped into a quoted onclick both broke every link and allowed a hostile
+// source to inject an event handler into the local report (stored XSS, #1838).
+// esc() on data-nid keeps the value inside the attribute; the listener reads it
+// back verbatim. Bound to document so it survives the innerHTML rebuild that
+// recreates #neighbors-list on each showInfo().
+document.addEventListener('click', e => {
+  const el = e.target.closest('.neighbor-link');
+  if (el && el.dataset.nid !== undefined) focusNode(el.dataset.nid);
+});
+
+// Sidebar tooltips reuse vis-network's .vis-tooltip style and 100ms tooltipDelay.
+// Names get one only when CSS ellipsis truncates them (the full text is still in
+// the DOM); counts always get one, to say what the number is. Text is set with
+// textContent only (labels are untrusted). Delegated on document so rows rebuilt
+// later (search results, showInfo()) are covered.
+const sidebarTip = document.createElement('div');
+sidebarTip.className = 'vis-tooltip';
+sidebarTip.style.cssText = 'white-space: normal; max-width: 360px; overflow-wrap: break-word;';
+document.body.appendChild(sidebarTip);
+let sidebarTipTimer = null;
+let sidebarTipEl = null;    // element whose text the tooltip shows
+let sidebarTipZone = null;  // element the pointer must leave to hide it
+function hideSidebarTip() {
+  clearTimeout(sidebarTipTimer);
+  sidebarTip.style.visibility = 'hidden';
+  sidebarTip.textContent = '';
+  sidebarTipEl = sidebarTipZone = null;
+}
+document.addEventListener('mouseover', e => {
+  const zone = e.target.closest && e.target.closest('.legend-count, .legend-item, .search-item, .neighbor-link');
+  // Anywhere on a legend row except its count (dot, checkbox, gaps, padding)
+  // stands for the row's name, so moving within the row never re-triggers it.
+  const el = zone && zone.classList.contains('legend-item') ? zone.querySelector('.legend-label') : zone;
+  if (!el || el === sidebarTipEl) return;
+  hideSidebarTip();
+  const isCount = el.classList.contains('legend-count');
+  if (!isCount && el.scrollWidth <= el.clientWidth) return;
+  const text = isCount ? `${el.textContent} ${el.textContent === '1' ? 'node' : 'nodes'}` : el.textContent;
+  sidebarTipEl = el;
+  sidebarTipZone = zone;
+  const x = e.clientX, y = e.clientY;
+  sidebarTipTimer = setTimeout(() => {
+    sidebarTip.textContent = text;
+    sidebarTip.style.left = sidebarTip.style.top = '0px';  // measure at full max-width
+    sidebarTip.style.visibility = 'visible';
+    const w = sidebarTip.offsetWidth, h = sidebarTip.offsetHeight;
+    sidebarTip.style.left = Math.max(4, Math.min(x + 12, window.innerWidth - w - 4)) + 'px';
+    sidebarTip.style.top = (y + 16 + h > window.innerHeight ? Math.max(4, y - h - 8) : y + 16) + 'px';
+  }, 100);
+});
+document.addEventListener('mouseout', e => {
+  if (sidebarTipZone && !sidebarTipZone.contains(e.relatedTarget)) hideSidebarTip();
+});
+// A click rebuilds or hides the row (showInfo(), search pick) without a mouseout.
+document.addEventListener('mousedown', hideSidebarTip);
+
+// Track hovered node — hover detection is more reliable than click params
+let hoveredNodeId = null;
+network.on('hoverNode', params => {
+  hoveredNodeId = params.node;
+  container.style.cursor = 'pointer';
+});
+network.on('blurNode', () => {
+  hoveredNodeId = null;
+  container.style.cursor = 'default';
+});
+container.addEventListener('click', () => {
+  if (hoveredNodeId !== null) {
+    showInfo(hoveredNodeId);
+    network.selectNodes([hoveredNodeId]);
+  }
+});
+network.on('click', params => {
+  if (params.nodes.length > 0) {
+    showInfo(params.nodes[0]);
+  } else if (hoveredNodeId === null) {
+    document.getElementById('info-content').innerHTML = '<span class="empty">Click a node to inspect it</span>';
+  }
+});
+
+const searchInput = document.getElementById('search');
+const searchResults = document.getElementById('search-results');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  searchResults.innerHTML = '';
+  if (!q) { searchResults.style.display = 'none'; return; }
+  const matches = RAW_NODES.filter(n => n.label.toLowerCase().includes(q)).slice(0, 20);
+  if (!matches.length) { searchResults.style.display = 'none'; return; }
+  searchResults.style.display = 'block';
+  matches.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'search-item';
+    el.textContent = n.label;
+    el.style.borderLeft = `3px solid ${n.color.background}`;
+    el.style.paddingLeft = '8px';
+    el.onclick = () => {
+      network.focus(n.id, { scale: 1.5, animation: true });
+      network.selectNodes([n.id]);
+      showInfo(n.id);
+      searchResults.style.display = 'none';
+      searchInput.value = '';
+    };
+    searchResults.appendChild(el);
+  });
+});
+document.addEventListener('click', e => {
+  if (!searchResults.contains(e.target) && e.target !== searchInput)
+    searchResults.style.display = 'none';
+});
+
+const hiddenCommunities = new Set();
+
+const selectAllCb = document.getElementById('select-all-cb');
+
+function updateSelectAllState() {
+  const total = LEGEND.length;
+  const hidden = hiddenCommunities.size;
+  selectAllCb.checked = hidden === 0;
+  selectAllCb.indeterminate = hidden > 0 && hidden < total;
+}
+
+function toggleAllCommunities(hide) {
+  document.querySelectorAll('.legend-item').forEach(item => {
+    hide ? item.classList.add('dimmed') : item.classList.remove('dimmed');
+  });
+  document.querySelectorAll('.legend-cb').forEach(cb => {
+    cb.checked = !hide;
+  });
+  LEGEND.forEach(c => {
+    if (hide) hiddenCommunities.add(c.cid); else hiddenCommunities.delete(c.cid);
+  });
+  const updates = RAW_NODES.map(n => ({ id: n.id, hidden: hide }));
+  nodesDS.update(updates);
+  updateSelectAllState();
+}
+
+const legendEl = document.getElementById('legend');
+LEGEND.forEach(c => {
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  item.dataset.community = String(c.cid);
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.className = 'legend-cb';
+  cb.checked = true;
+  cb.addEventListener('change', (e) => {
+    e.stopPropagation();
+    if (cb.checked) {
+      hiddenCommunities.delete(c.cid);
+      item.classList.remove('dimmed');
+    } else {
+      hiddenCommunities.add(c.cid);
+      item.classList.add('dimmed');
+    }
+    const updates = RAW_NODES
+      .filter(n => n.community === c.cid)
+      .map(n => ({ id: n.id, hidden: !cb.checked }));
+    nodesDS.update(updates);
+    updateSelectAllState();
+  });
+  item.innerHTML = `<div class="legend-dot" style="background:${c.color}"></div>
+    <span class="legend-label">${c.label}</span>
+    <span class="legend-count">${c.count}</span>`;
+  item.prepend(cb);
+  item.onclick = (e) => {
+    if (e.target === cb) return;
+    cb.checked = !cb.checked;
+    cb.dispatchEvent(new Event('change'));
+  };
+  legendEl.appendChild(item);
+});
+enableLegendReordering(legendEl);
+</script>
+<script>
+// Render hyperedges as shaded regions
+const hyperedges = [{"id": "index_cloud_sync", "label": "Cloud Sync System", "nodes": ["index_initialize_cloud_auth", "index_load_progress_for_user", "index_save_state", "index_schedule_cloud_save", "index_apply_progress_data"], "relation": "form", "confidence": "EXTRACTED", "confidence_score": 0.9, "source_file": "index.html"}, {"id": "index_rendering_system", "label": "Rendering System", "nodes": ["index_render_all", "index_render_cards", "index_render_review", "index_render_speak", "index_render_exam", "index_render_logic", "index_render_podcasts", "index_render_roadmap_modal", "index_render_coach_and_header", "index_render_level_chips", "index_render_topic_select"], "relation": "form", "confidence": "EXTRACTED", "confidence_score": 0.9, "source_file": "index.html"}, {"id": "index_srs_engine", "label": "SRS Engine", "nodes": ["index_rate_current_card", "index_is_card_due", "index_get_card_state", "index_get_filtered_cards", "index_compute_streak", "index_get_current_day_number", "index_log_daily_action"], "relation": "form", "confidence": "EXTRACTED", "confidence_score": 0.9, "source_file": "index.html"}, {"id": "claude_agents_architect_builder_workflow", "label": "Architect-Builder workflow", "nodes": ["claude_agents_graphify_architect_graphify_architect", "claude_agents_spanish_app_builder_spanish_app_builder"], "relation": "participate_in", "confidence": "INFERRED", "confidence_score": 0.75, "source_file": ".claude/agents/spanish-app-builder.md"}];
+let showHulls = true;
+function toggleHulls(visible) {
+    showHulls = Boolean(visible);
+    if (typeof network !== 'undefined' && network && typeof network.redraw === 'function') {
+        network.redraw();
+    }
+}
+// afterDrawing passes ctx already transformed to network coordinate space.
+// Draw node positions raw — no manual pan/zoom/DPR math needed.
+
+// Andrew's monotone chain. Returns the hull in counter-clockwise order, which
+// is what the perimeter must be traced in. Collinear and duplicate points
+// collapse to the extremes, so degenerate member sets render as a segment
+// rather than a zero-area crossed path.
+function convexHull(pts) {
+    const p = pts.slice().sort((a, b) => (a.x - b.x) || (a.y - b.y));
+    if (p.length < 3) return p;
+    const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+    const build = seq => {
+        const out = [];
+        for (const q of seq) {
+            while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop();
+            out.push(q);
+        }
+        out.pop();
+        return out;
+    };
+    const hull = build(p).concat(build(p.slice().reverse()));
+    return hull.length >= 3 ? hull : p;
+}
+network.on('afterDrawing', function(ctx) {
+    if (!showHulls || !hyperedges.length) return;
+    const hullAlpha = Math.max(0.01, Math.min(0.12, 6 / hyperedges.length));
+    hyperedges.forEach(h => {
+        // Legend toggles only set `hidden` on nodes; getPositions() still
+        // returns them, so skip hidden members or their hull lingers.
+        const positions = h.nodes
+            .filter(nid => { const n = nodesDS.get(nid); return n && n.hidden !== true; })
+            .map(nid => network.getPositions([nid])[nid])
+            .filter(p => p !== undefined);
+        if (positions.length < 2) return;
+        ctx.save();
+        ctx.globalAlpha = hullAlpha;
+        ctx.fillStyle = '#6366f1';
+        ctx.strokeStyle = '#6366f1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        // Centroid and expanded hull in network coordinates.
+        // The perimeter must follow hull order, not h.nodes order: tracing the
+        // raw member order self-intersects whenever the layout does not happen
+        // to place members in angular order, filling as crossed wedges.
+        const cx = positions.reduce((s, p) => s + p.x, 0) / positions.length;
+        const cy = positions.reduce((s, p) => s + p.y, 0) / positions.length;
+        const hull = convexHull(positions);
+        const expanded = hull.map(p => ({
+            x: cx + (p.x - cx) * 1.15,
+            y: cy + (p.y - cy) * 1.15
+        }));
+        ctx.moveTo(expanded[0].x, expanded[0].y);
+        expanded.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 0.4;
+        ctx.stroke();
+        // Label
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = '#4f46e5';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(h.label, cx, cy - 5);
+        ctx.restore();
+    });
+});
+</script>
+</body>
+</html>

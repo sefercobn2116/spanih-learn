@@ -1,0 +1,237 @@
+{
+  "communities": {
+    "0": [
+      "github_workflows_pages_deploy_environment",
+      "github_workflows_pages_deploy_runs_on",
+      "github_workflows_pages_deploy_steps",
+      "github_workflows_pages_environment_name",
+      "github_workflows_pages_environment_url",
+      "github_workflows_pages_jobs",
+      "github_workflows_pages_jobs_deploy",
+      "github_workflows_pages_steps_id",
+      "github_workflows_pages_steps_name",
+      "github_workflows_pages_steps_run",
+      "github_workflows_pages_steps_uses",
+      "github_workflows_pages_steps_with",
+      "github_workflows_pages_with_enablement",
+      "github_workflows_pages_with_path",
+      "github_workflows_pages_with_script"
+    ],
+    "1": [
+      "index_check_roleplay_reply",
+      "index_compute_streak",
+      "index_get_card_state",
+      "index_get_current_day_number",
+      "index_get_filtered_cards",
+      "index_get_today_count",
+      "index_is_card_due",
+      "index_log_daily_action",
+      "index_pick_best_spanish_voice",
+      "index_rate_current_card",
+      "index_refresh_voices",
+      "index_render_cards",
+      "index_render_coach_and_header",
+      "index_speak_spanish"
+    ],
+    "2": [
+      "github_workflows_pages",
+      "github_workflows_pages_concurrency",
+      "github_workflows_pages_concurrency_cancel_in_progress",
+      "github_workflows_pages_concurrency_group",
+      "github_workflows_pages_name",
+      "github_workflows_pages_on",
+      "github_workflows_pages_on_push",
+      "github_workflows_pages_on_workflow_dispatch",
+      "github_workflows_pages_permissions",
+      "github_workflows_pages_permissions_contents",
+      "github_workflows_pages_permissions_id_token",
+      "github_workflows_pages_permissions_pages",
+      "github_workflows_pages_push_branches"
+    ],
+    "3": [
+      "index_check_level_unlock",
+      "index_render_all",
+      "index_render_exam",
+      "index_render_level_chips",
+      "index_render_logic",
+      "index_render_logic_guides",
+      "index_render_podcasts",
+      "index_render_roadmap_modal",
+      "index_render_roleplay",
+      "index_render_scene",
+      "index_render_shadow",
+      "index_render_speak",
+      "index_render_topic_select"
+    ],
+    "4": [
+      "index_check_review_sentence",
+      "index_check_review_translation",
+      "index_evaluate_speech",
+      "index_get_progress_data",
+      "index_normalize_text",
+      "index_render_review",
+      "index_save_state",
+      "index_schedule_cloud_save",
+      "index_show_review_feedback",
+      "index_show_toast",
+      "index_start_voice_recognition",
+      "index_stop_active_recognition"
+    ],
+    "5": [
+      "index_add_days_iso",
+      "index_apply_language_ui",
+      "index_apply_progress_data",
+      "index_initialize_cloud_auth",
+      "index_load_progress_for_user",
+      "index_load_state",
+      "index_open_account_onboarding",
+      "index_select_language_pair",
+      "index_update_account_ui"
+    ],
+    "6": [
+      "index_curriculum",
+      "index_curriculum_js",
+      "index_espanol_b2_app",
+      "index_manifest_webmanifest",
+      "index_pwa_icon",
+      "index_state",
+      "index_supabase_config_js",
+      "index_supabase_js",
+      "index_sw_js"
+    ],
+    "7": [
+      "README_espanol_b2_app",
+      "README_github_pages",
+      "README_supabase_config_js",
+      "README_supabase_schema_sql"
+    ],
+    "8": [
+      "auth_users",
+      "supabase_schema",
+      "supabase_schema_public_user_progress"
+    ],
+    "9": [
+      "GEMINI_graph_json",
+      "GEMINI_graphify"
+    ],
+    "10": [
+      "claude_agents_graphify_architect_graphify_architect",
+      "claude_agents_spanish_app_builder_spanish_app_builder"
+    ],
+    "11": [
+      "sw",
+      "sw_app_shell"
+    ],
+    "12": [
+      "curriculum"
+    ],
+    "13": [
+      "index_get_all_cards"
+    ],
+    "14": [
+      "index_get_review_cards"
+    ],
+    "15": [
+      "index_get_unlocked_levels"
+    ],
+    "16": [
+      "index_reset_learning_progress"
+    ],
+    "17": [
+      "index_switch_tab"
+    ],
+    "18": [
+      "supabase_config"
+    ]
+  },
+  "cohesion": {
+    "0": 0.13333333333333333,
+    "1": 0.1978021978021978,
+    "2": 0.15384615384615385,
+    "3": 0.16666666666666666,
+    "4": 0.25757575757575757,
+    "5": 0.2222222222222222,
+    "6": 0.2222222222222222,
+    "7": 0.5,
+    "8": 0.6666666666666666,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0,
+    "18": 1.0
+  },
+  "gods": [
+    {
+      "id": "index_render_all",
+      "label": "renderAll()",
+      "degree": 13
+    },
+    {
+      "id": "index_espanol_b2_app",
+      "label": "Espa\u00f1ol B2 App",
+      "degree": 8
+    },
+    {
+      "id": "index_save_state",
+      "label": "saveState()",
+      "degree": 8
+    },
+    {
+      "id": "index_check_review_sentence",
+      "label": "checkReviewSentence()",
+      "degree": 7
+    },
+    {
+      "id": "index_render_coach_and_header",
+      "label": "renderCoachAndHeader()",
+      "degree": 7
+    },
+    {
+      "id": "index_rate_current_card",
+      "label": "rateCurrentCard()",
+      "degree": 7
+    },
+    {
+      "id": "github_workflows_pages_deploy_steps",
+      "label": "steps",
+      "degree": 6
+    },
+    {
+      "id": "index_check_roleplay_reply",
+      "label": "checkRoleplayReply()",
+      "degree": 6
+    },
+    {
+      "id": "index_show_toast",
+      "label": "showToast()",
+      "degree": 6
+    },
+    {
+      "id": "index_render_cards",
+      "label": "renderCards()",
+      "degree": 6
+    }
+  ],
+  "surprises": [
+    {
+      "source": "spanish-app-builder",
+      "target": "graphify-architect",
+      "source_files": [
+        ".claude/agents/spanish-app-builder.md",
+        ".claude/agents/graphify-architect.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "tokens": {
+    "input": 1486,
+    "output": 5319
+  }
+}

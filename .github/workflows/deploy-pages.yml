@@ -1,0 +1,62 @@
+name: Deploy app to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Supabase config from secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          mkdir -p public
+          node <<'NODE'
+          const fs = require('fs');
+          const { SUPABASE_URL, SUPABASE_ANON_KEY } = process.env;
+          if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+            throw new Error('SUPABASE_URL and SUPABASE_ANON_KEY Actions secrets are required.');
+          }
+          const config = { url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY };
+          fs.writeFileSync(
+            'public/supabase-config.js',
+            `window.SUPABASE_CONFIG = ${JSON.stringify(config)};\n`,
+            'utf8'
+          );
+          NODE
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Prepare static site
+        run: |
+          mkdir -p public
+          cp index.html curriculum.js manifest.webmanifest pwa-icon.svg sw.js tailwind.input.css public/
+          npx --yes tailwindcss@3.4.17 -i ./public/tailwind.input.css -o ./public/app.css --content ./public/index.html --minify
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public/
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1273,10 +1273,14 @@ window.SPANISH_CURRICULUM = (function () {
     { level: 'B2', titleTr: 'B2: İroni Kapanışı', titleEn: 'B2: Ironic Finale', directiveTr: '"Aslında senin hatandı; buna rağmen sana güveniyorum ama beni kandırma." de.', directiveEn: 'Say: "Actually, it was your fault; nevertheless, I trust you, but do not deceive me."', target: 'En realidad, fue culpa tuya; sin embargo, confío en ti, pero no me engañes.', keywords: ['realidad', 'sin embargo', 'confío', 'engañes'] },
     { level: 'B2', titleTr: 'B2: Bütçe & Masraf Müzakeresi', titleEn: 'B2: Budget & Cost Negotiation', directiveTr: '"Tüm masrafları hesaba katmak lazım; dolayısıyla daha uygulanabilir bir öneri sunuyorum." de.', directiveEn: 'Say: "We must take all expenses into account; therefore, I propose a more viable option."', target: 'Hay que tener en cuenta todos los gastos; por lo tanto, planteo una propuesta más viable.', keywords: ['cuenta', 'gastos', 'tanto', 'planteo', 'propuesta'] },
     { level: 'B2', titleTr: 'B2: Doğrudan Konuya Girme', titleEn: 'B2: Getting to the Point', directiveTr: '"Mesele şu ki zamanımız az, sadede gelelim ve bugün kesin bir karar verelim." de.', directiveEn: 'Say: "The thing is we have little time, let us get to the point and make a final decision today."', target: 'Lo que pasa es que tenemos poco tiempo, vamos al grano y tomemos una decisión hoy.', keywords: ['pasa', 'tiempo', 'grano', 'decisión'] },
-    { level: 'B2', titleTr: 'B2: Koşul & Varsayım', titleEn: 'B2: Hypothetical Condition', directiveTr: '"Zamanım olsaydı deniz kenarında yaşardım; her halükârda şu an pratik yapmaya değer." de.', directiveEn: 'Say: "If I had time I would live by the sea; anyway, practicing right now is worth it."', target: 'Si tuviera tiempo viviría cerca del mar; de todas formas, practicar ahora vale la pena.', keywords: ['tuviera', 'viviría', 'mar', 'vale', 'pena'] }
+    { level: 'B2', titleTr: 'B2: Koşul & Varsayım', titleEn: 'B2: Hypothetical Condition', directiveTr: '"Zamanım olsaydı deniz kenarında yaşardım; her halükârda şu an pratik yapmaya değer." de.', directiveEn: 'Say: "If I had time I would live by the sea; anyway, practicing right now is worth it."', target: 'Si tuviera tiempo viviría cerca del mar; de todas formas, practicar ahora vale la pena.', keywords: ['tuviera', 'viviría', 'mar', 'vale', 'pena'] },
+    { level: 'B1', titleTr: 'B1: Daire Gösterimi', titleEn: 'B1: Apartment Viewing', directiveTr: '"Bu daireyi kiralamak istiyorum. Depozit ve aidat ne kadar?" de.', directiveEn: 'Say: "I want to rent this apartment. How much are the deposit and maintenance fee?"', target: 'Quiero alquilar este piso. ¿Cuánto son la fianza y la comunidad?', keywords: ['alquilar', 'piso', 'fianza', 'comunidad'] },
+    { level: 'B1', titleTr: 'B1: İş Görüşmesi', titleEn: 'B1: Job Interview', directiveTr: '"Deneyimin neler ve neden bu pozisyonu istiyorsun?" de.', directiveEn: 'Say: "What is your experience and why do you want this position?"', target: 'Tengo dos años de experiencia y quiero crecer profesionalmente en esta empresa.', keywords: ['experiencia', 'crecer', 'empresa', 'profesionalmente'] },
+    { level: 'B2', titleTr: 'B2: Doktor Randevusu', titleEn: 'B2: Doctor Appointment', directiveTr: '"Son birkaç gündür ağrım var ve çok yorgunum. Ne yapmalıyım?" de.', directiveEn: 'Say: "I have had pain for a few days and I am very tired. What should I do?"', target: 'Hace varios días que tengo dolor y estoy muy cansado. ¿Qué debo hacer?', keywords: ['dolor', 'cansado', 'varios', 'días', 'debo'] },
+    { level: 'B2', titleTr: 'B2: Otel Şikayeti', titleEn: 'B2: Hotel Complaint', directiveTr: '"Odam temizlenmemiş ve duştan su sızıyor. Yöneticiyle konuşmak istiyorum." de.', directiveEn: 'Say: "My room has not been cleaned and the shower is leaking. I want to speak to the manager."', target: 'Mi habitación no se ha limpiado y la ducha gotea. Quiero hablar con el gerente.', keywords: ['habitación', 'limpiado', 'ducha', 'gerente'] }
   ];
 
-  // Multi-Turn Interactive Roleplay Dialogues (12 Scenarios across A0-B2)
+  // Multi-Turn Interactive Roleplay Dialogues (16 scenarios across A0-B2)
   const ROLEPLAYS = [
     {
       id: 'rp_a0_cafe', level: 'A0',
@@ -1520,6 +1524,123 @@ window.SPANISH_CURRICULUM = (function () {
           keywords: ['dudas', 'planteo', 'propuesta', 'pena']
         }
       ]
+    },
+    {
+      id: 'rp_b1_apartment', level: 'B1',
+      titleTr: 'B1: Daire Kiralama Görüşmesi', titleEn: 'B1: Apartment Viewing',
+      contextTr: 'Emlakçıyla bir daireyi görüntülüyorsun ve koşulları soruyorsun.',
+      contextEn: 'You are viewing an apartment with the agent and asking about the terms.',
+      partnerName: 'Inmobiliaria',
+      turns: [
+        {
+          partnerEs: 'Buenos días. Este piso tiene dos habitaciones y un balcón. ¿Le interesa?',
+          partnerTr: 'Günaydın. Bu daire iki odalı ve bir balkonlu. İlginiz var mı?',
+          partnerEn: 'Good morning. This flat has two bedrooms and a balcony. Are you interested?',
+          promptTr: '"Evet, ilgileniyorum. Aylık kira ne kadar?" de.',
+          promptEn: 'Say "Yes, I am interested. How much is the monthly rent?"',
+          targetEs: 'Sí, me interesa. ¿Cuánto es el alquiler mensual?',
+          keywords: ['interesa', 'alquiler', 'mensual']
+        },
+        {
+          partnerEs: 'Setecientos cincuenta euros al mes, más los gastos de comunidad.',
+          partnerTr: 'Aylık yedi yüz elli avro, aidat hariç.',
+          partnerEn: 'Seven hundred fifty euros a month, plus community fees.',
+          promptTr: '"Depozit olarak kaç aylık kira istersiniz?" sor.',
+          promptEn: 'Ask "How many months of rent do you want as a deposit?"',
+          targetEs: '¿Cuántas mensualidades de fianza pide?',
+          keywords: ['mensualidades', 'fianza', 'pide']
+        },
+        {
+          partnerEs: 'Dos meses de fianza. ¿Le gustaría verlo mañana a las seis?',
+          partnerTr: 'İki aylık depozit. Yarın altıya görmek ister misin?',
+          partnerEn: 'Two months deposit. Would you like to see it tomorrow at six?',
+          promptTr: '"Mümkün değil, çarşamba akşamı olabilir mi?" de.',
+          promptEn: 'Say "Not possible; could it be Wednesday evening?"',
+          targetEs: 'No me viene bien. ¿Podría ser el miércoles por la tarde?',
+          keywords: ['viene', 'podría', 'miércoles', 'tarde']
+        }
+      ]
+    },
+    {
+      id: 'rp_b1_interview', level: 'B1',
+      titleTr: 'B1: İş Görüşmesi', titleEn: 'B1: Job Interview',
+      contextTr: 'İş mülakatında personel sorumlusu seninle geçmişin hakkında konuşuyor.',
+      contextEn: 'In a job interview, the HR officer talks with you about your background.',
+      partnerName: 'Responsable de RRHH',
+      turns: [
+        {
+          partnerEs: 'Hábleme de su experiencia previa en atención al cliente.',
+          partnerTr: 'Müşteri hizmetlerindeki geçmiş deneyiminizden bahsedin.',
+          partnerEn: 'Tell me about your previous experience in customer service.',
+          promptTr: '"İki yıl bir kafede çalıştım ve müşterilere yardımcı oldum." de.',
+          promptEn: 'Say "I worked in a café for two years and helped customers."',
+          targetEs: 'Trabajé dos años en una cafetería y ayudaba a los clientes.',
+          keywords: ['trabajé', 'dos años', 'cafetería', 'clientes']
+        },
+        {
+          partnerEs: '¿Por qué quiere trabajar en nuestra empresa?',
+          partnerTr: 'Neden şirketimizde çalışmak istiyorsun?',
+          partnerEn: 'Why do you want to work at our company?',
+          promptTr: '"Çünkü buralarda iyi bir ekiple gelişmek istiyorum." de.',
+          promptEn: 'Say "Because I want to grow with a good team here."',
+          targetEs: 'Porque quiero crecer con un buen equipo aquí.',
+          keywords: ['quiero', 'crecer', 'equipo', 'aquí']
+        }
+      ]
+    },
+    {
+      id: 'rp_b2_doctor', level: 'B2',
+      titleTr: 'B2: Doktor Randevusu', titleEn: 'B2: Doctor Appointment',
+      contextTr: 'Aile hekiminle belirtilerini anlatıyorsun.',
+      contextEn: 'You are describing your symptoms to the general practitioner.',
+      partnerName: 'Médico',
+      turns: [
+        {
+          partnerEs: 'Buenos días. ¿Qué le trae por aquí hoy?',
+          partnerTr: 'Günaydın. Neden bugün geldiniz?',
+          partnerEn: 'Good morning. What brings you here today?',
+          promptTr: '"Son bir haftadır göğsümde ağrım var ve nefes almak zor." de.',
+          promptEn: 'Say "For a week I have had chest pain and breathing is difficult."',
+          targetEs: 'Desde hace una semana tengo dolor en el pecho y me cuesta respirar.',
+          keywords: ['semana', 'dolor', 'pecho', 'cuesta', 'respirar']
+        },
+        {
+          partnerEs: '¿Toma algún medicamento o tiene alguna alergia conocida?',
+          partnerTr: 'Bir ilaç mı kullanıyorsun veya bilinen bir alerjin var mı?',
+          partnerEn: 'Do you take any medication or have any known allergies?',
+          promptTr: '"Hayır, alerjim yok ama antibiyotik kullanıyordum." de.',
+          promptEn: 'Say "No allergies, but I was taking antibiotics."',
+          targetEs: 'No tengo alergias, pero estaba tomando antibióticos.',
+          keywords: ['alergias', 'tomando', 'antibióticos']
+        }
+      ]
+    },
+    {
+      id: 'rp_b2_hotel', level: 'B2',
+      titleTr: 'B2: Otel Şikayeti', titleEn: 'B2: Hotel Complaint',
+      contextTr: 'Resepsiyonda odanın temizliğini ve ısınma sorununu bildiriyorsun.',
+      contextEn: 'At reception you report a room cleaning and heating problem.',
+      partnerName: 'Recepcionista',
+      turns: [
+        {
+          partnerEs: 'Buenas tardes. ¿En qué le puedo ayudar?',
+          partnerTr: 'İyi günler. Size nasıl yardımcı olabilirim?',
+          partnerEn: 'Good afternoon. How can I help you?',
+          promptTr: '"Affedersin, oda temiz değil ve ısıtma çalışmıyor." de.',
+          promptEn: 'Say "Excuse me, the room is not clean and the heating is not working."',
+          targetEs: 'Disculpe, la habitación no está limpia y la calefacción no funciona.',
+          keywords: ['disculpe', 'habitación', 'calefacción', 'funciona']
+        },
+        {
+          partnerEs: 'Lo siento mucho. Le cambiamos de habitación ahora mismo.',
+          partnerTr: 'Çok özür dileriz. Hemen odanızı değiştiriyoruz.',
+          partnerEn: 'I am very sorry. We will change your room right away.',
+          promptTr: '"Teşekkür ederim. Anahtarları da güncellemeyi unutmayın." de.',
+          promptEn: 'Say "Thank you. Do not forget to update the keys."',
+          targetEs: 'Gracias. No se olvide de actualizar las llaves.',
+          keywords: ['gracias', 'olvide', 'actualizar', 'llaves']
+        }
+      ]
     }
   ];
 
@@ -1540,7 +1661,13 @@ window.SPANISH_CURRICULUM = (function () {
     { level: 'B1', es: 'Creo que deberíamos llegar a un acuerdo antes del viernes.', tr: 'Bence cumadan önce bir anlaşmaya varmalıyız.', en: 'I think we should reach an agreement before Friday.' },
     { level: 'B1', es: 'Aunque estoy cansado, sigo aprendiendo frases nuevas.', tr: 'Yorgun olmama rağmen yeni cümleler öğrenmeye devam ediyorum.', en: 'Although I am tired, I keep learning new phrases.' },
     { level: 'B2', es: 'En realidad, vale la pena cometer errores para ganar soltura.', tr: 'Aslında akıcılık kazanmak için hata yapmaya değer.', en: 'Actually, it is worth making mistakes to gain fluency.' },
-    { level: 'B2', es: 'A medida que escuchas más, entiendes sin traducir.', tr: 'Daha çok dinledikçe çeviri yapmadan anlarsın.', en: 'As you listen more, you understand without translating.' }
+    { level: 'B2', es: 'A medida que escuchas más, entiendes sin traducir.', tr: 'Daha çok dinledikçe çeviri yapmadan anlarsın.', en: 'As you listen more, you understand without translating.' },
+    { level: 'A2', es: '¿A qué hora abre el museo mañana?', tr: 'Müze yarın saat kaçta açılıyor?', en: 'What time does the museum open tomorrow?' },
+    { level: 'B1', es: '¿Puede repetirlo, por favor? No le he oído bien.', tr: 'Tekrar eder misiniz lütfen, iyi duymadım.', en: 'Can you repeat that please, I did not hear well.' },
+    { level: 'B1', es: 'Necesito hablar con el gerente, es importante.', tr: 'Yöneticiyle konuşmam gerekiyor, önemli.', en: 'I need to speak to the manager, it is important.' },
+    { level: 'B2', es: 'Me gustaría reservar una mesa para dos personas.', tr: 'İki kişilik bir masa ayarlamak isterim.', en: 'I would like to reserve a table for two people.' },
+    { level: 'B2', es: 'Llevo una hora esperando y aún no me han atendido.', tr: 'Bir saattir bekliyorum ve henüz ilgilenilmedi.', en: 'I have been waiting for an hour and they still have not attended to me.' },
+    { level: 'B2', es: '¿Podría decirme dónde está la estación de tren más cercana?', tr: 'En yakın tren istasyonu nerede bana söyler misiniz?', en: 'Could you tell me where the nearest train station is?' }
   ];
 
   // Level Exams (6 Written + 4 Voice per level, with alternative accepted answers)

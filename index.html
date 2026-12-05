@@ -425,6 +425,13 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* --- Mobile improvements (iOS zoom, safe area, touch targets) --- */
+    @media (max-width: 640px) {
+      body { padding-top: env(safe-area-inset-top, 0); }
+      input, select, textarea { font-size: 16px !important; } /* iOS odaklanma zoomunu engelle */
+      .seg-btn { padding: 0.62rem 0.8rem; min-height: 46px; font-size: 0.8rem; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center">
@@ -464,6 +471,7 @@
         </label>
         <p id="accountError" class="hidden text-xs txt-rose font-semibold"></p>
         <button id="accountSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl btn-teal text-sm font-bold">Giriş yap</button>
+        <button id="accountSyncBtn" type="button" class="hidden w-full py-2.5 rounded-xl btn-soft-emerald text-xs font-semibold">Şimdi Eşitle / Sync Now</button>
       </form>
       <p id="accountStatus" role="status" class="hidden text-xs text-center txt-muted"></p>
       <div class="grid grid-cols-2 gap-2">
@@ -2068,6 +2076,7 @@
       document.getElementById('accountForm').classList.toggle('hidden', signedIn);
       document.getElementById('accountModeBtn').classList.toggle('hidden', signedIn);
       document.getElementById('accountSignOutBtn').classList.toggle('hidden', !signedIn);
+      document.getElementById('accountSyncBtn').classList.toggle('hidden', !signedIn);
       document.getElementById('accountSubmitBtn').disabled = !cloudClient;
       if (!cloudClient && !signedIn) {
         const config = window.SUPABASE_CONFIG;
@@ -2084,32 +2093,35 @@
       }
     }
 
+    async function syncCloudNow() {
+      if (!cloudClient || !cloudUser || !cloudReady) return;
+      const userId = cloudUser && cloudUser.id;
+      if (!userId) return;
+      try {
+        const { error } = await cloudClient.from('user_progress').upsert({
+          user_id: userId,
+          data: getProgressData(),
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id' });
+        if (error) throw error;
+        cloudDirty = false;
+        cloudSyncWarningShown = false;
+        if (!document.getElementById('accountOverlay').classList.contains('hidden')) {
+          setAccountStatus(isEn() ? 'Progress synced to your account.' : 'İlerlemen hesabınla eşitlendi.');
+        }
+      } catch (error) {
+        console.error('Cloud progress sync failed:', error);
+        if (!cloudSyncWarningShown) {
+          showToast(isEn() ? 'Cloud sync failed. Changes remain saved on this device.' : 'Bulut eşitlemesi başarısız. Değişiklikler bu cihazda kayıtlı.', true);
+          cloudSyncWarningShown = true;
+        }
+      }
+    }
+
     function scheduleCloudSave() {
       if (!cloudClient || !cloudUser || !cloudReady) return;
       clearTimeout(cloudSaveTimer);
-      cloudSaveTimer = setTimeout(async () => {
-        const userId = cloudUser && cloudUser.id;
-        if (!userId) return;
-        try {
-          const { error } = await cloudClient.from('user_progress').upsert({
-            user_id: userId,
-            data: getProgressData(),
-            updated_at: new Date().toISOString()
-          }, { onConflict: 'user_id' });
-          if (error) throw error;
-          cloudDirty = false;
-          cloudSyncWarningShown = false;
-          if (!document.getElementById('accountOverlay').classList.contains('hidden')) {
-            setAccountStatus(isEn() ? 'Progress synced to your account.' : 'İlerlemen hesabınla eşitlendi.');
-          }
-        } catch (error) {
-          console.error('Cloud progress sync failed:', error);
-          if (!cloudSyncWarningShown) {
-            showToast(isEn() ? 'Cloud sync failed. Changes remain saved on this device.' : 'Bulut eşitlemesi başarısız. Değişiklikler bu cihazda kayıtlı.', true);
-            cloudSyncWarningShown = true;
-          }
-        }
-      }, 500);
+      cloudSaveTimer = setTimeout(syncCloudNow, 500);
     }
 
     function applyGuestProgress() {
@@ -3204,6 +3216,10 @@
       document.getElementById('accountStatus').classList.add('hidden');
       updateAccountUI();
     });
+    document.getElementById('accountSyncBtn').addEventListener('click', () => {
+      document.getElementById('accountStatus').classList.remove('hidden');
+      syncCloudNow();
+    });
     document.getElementById('accountForm').addEventListener('submit', async (event) => {
       event.preventDefault();
       const errorEl = document.getElementById('accountError');
@@ -3483,7 +3499,11 @@
           document.getElementById('shadowInput').value = finalTxt;
           if (evaluateSpeech(finalTxt, item.es, null, document.getElementById('shadowResult'))) {
             if (!state.shadowingDone.includes(state.shadowIdx)) state.shadowingDone.push(state.shadowIdx);
-            logDailyAction('speaks'); saveState(); renderCoachAndHeader(); renderShadow();
+            logDailyAction('speaks'); saveState(); renderCoachAndHeader();
+            state.shadowIdx = (state.shadowIdx + 1) % getUnlockedShadows().length;
+            renderShadow();
+            const nextItem = getUnlockedShadows()[state.shadowIdx];
+            if (nextItem) speakSpanish(nextItem.es);
           }
         },
         document.getElementById('shadowMicBtn'), document.getElementById('shadowMicStatus')
@@ -3494,6 +3514,10 @@
       if (evaluateSpeech(document.getElementById('shadowInput').value, item.es, null, document.getElementById('shadowResult'))) {
         if (!state.shadowingDone.includes(state.shadowIdx)) state.shadowingDone.push(state.shadowIdx);
         logDailyAction('speaks'); saveState(); renderCoachAndHeader();
+        state.shadowIdx = (state.shadowIdx + 1) % getUnlockedShadows().length;
+        renderShadow();
+        const nextItem = getUnlockedShadows()[state.shadowIdx];
+        if (nextItem) speakSpanish(nextItem.es);
       }
     });
 
