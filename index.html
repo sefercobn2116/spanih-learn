@@ -1699,10 +1699,14 @@
       '15': 'quince', '20': 'veinte', '30': 'treinta', '50': 'cincuenta', '100': 'cien'
     };
 
+    function stripDiacritics(s) {
+      return (s || '').normalize('NFD').replace(/[\̀-\ͯ]/g, '');
+    }
+
+    // Case-insensitive but Spanish-letter-sensitive: folds A-Z case, keeps ñ/á/é/í/ó/ú/ü.
     function normalizeText(s) {
       const cleaned = (s || '')
         .toLowerCase()
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[¿¡!?.,;:"'()—–\-]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
@@ -1711,8 +1715,8 @@
     }
 
     function evaluateSpeech(spokenRaw, target, keywords, resultEl, threshold) {
-      const spokenNorm = normalizeText(spokenRaw);
-      const targetNorm = normalizeText(target);
+      const spokenNorm = stripDiacritics(normalizeText(spokenRaw));
+      const targetNorm = stripDiacritics(normalizeText(target));
       if (!spokenNorm) {
         showToast(isEn() ? 'Speak or type a sentence first.' : 'Önce konuş veya bir cümle yaz.', true);
         return false;
@@ -1720,7 +1724,7 @@
       const spokenWords = new Set(spokenNorm.split(' ').filter(Boolean));
       const targetTokens = targetNorm.split(' ').filter(Boolean);
       const validKeywords = Array.isArray(keywords) && keywords.length
-        ? keywords.map(normalizeText).filter(Boolean)
+        ? keywords.map(k => stripDiacritics(normalizeText(k))).filter(Boolean)
         : targetTokens;
 
       const matched = validKeywords.filter(k => spokenNorm.includes(k));
