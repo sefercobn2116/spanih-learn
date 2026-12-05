@@ -10,9 +10,11 @@ A Turkish-language, mobile-first Spanish study app. The static app includes leve
 4. Wait for the deployment to finish and open the HTTPS URL shown by the workflow.
 5. On iPhone, open that URL in Safari, tap **Share → Add to Home Screen**.
 
+The project URL is <https://sefercobn2116.github.io/spanih-learn/>.
+
 The deployment workflow builds the Tailwind stylesheet locally and publishes it with the app, avoiding a runtime dependency on a third-party JavaScript CDN. The service worker caches the app shell and resources as they are successfully loaded. Open the app online at least once before relying on offline access. Podcast playback requires an internet connection.
 
-GitHub Pages is currently not published for this private repository. Pages availability for private repositories depends on the GitHub plan; if GitHub does not allow enabling Pages, keep the repository private and deploy the static files to a hosting service you control instead of making the repository public.
+This project and its Pages site are public. Do not commit credentials or personal study data; learning progress stays in this browser on your device.
 
 ## Use on iPhone
 
