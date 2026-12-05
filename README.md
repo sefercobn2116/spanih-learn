@@ -1,6 +1,6 @@
 # Español B2
 
-A bilingual, mobile-first Spanish study app. On first visit, choose Spanish–Turkish or Spanish–English; change the pair at any time with the language button in the header. The app includes level-based flashcards (A0-B2), written and speaking practice, level exams, grammar patterns, Apple Podcasts recommendations, word review and optional account-based progress sync.
+A bilingual, mobile-first 6-month Spanish speaking coach (A0–B2). On first visit, choose Spanish–Turkish or Spanish–English; change the pair at any time with the language button in the header. The app includes 200 level- and topic-organized flashcards with Spaced Repetition (SRS) and custom card creation, multi-turn roleplay dialogues, single-turn speaking scenes, shadowing pronunciation drills with word-by-word diff feedback, written and speaking level exams, a 12-verb / 4-tense grammar studio with `Ser vs. Estar` and Day-1 pronunciation guides, Apple Podcasts recommendations, a 180-day streak & roadmap tracker, JSON backup export/import, and optional account-based progress sync.
 
 ## Publish on GitHub Pages
 
