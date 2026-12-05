@@ -44,6 +44,21 @@ assert(speakTopics.length >= 4, 'at least 4 speaking topics exist (' + speakTopi
 // LEVELS includes C1
 assert(c.LEVELS.includes('C1'), 'LEVELS includes C1');
 
+// Exam mixed-pool simulation: pool draws from current + lower levels, bigger than current alone
+const LEVELS = c.LEVELS;
+function poolFor(lvl) {
+  const upto = LEVELS.indexOf(lvl);
+  const levels = upto >= 0 ? LEVELS.slice(0, upto + 1).filter(l => c.EXAMS[l]) : [];
+  let w = 0, v = 0;
+  levels.forEach(l => { w += (c.EXAMS[l].written || []).length; v += (c.EXAMS[l].voice || []).length; });
+  return { w, v };
+}
+const b1 = poolFor('B1');
+const b2 = poolFor('B2');
+assert(b2.w > c.EXAMS.B2.written.length, 'B2 written pool bigger than current level alone');
+assert(b2.v > c.EXAMS.B2.voice.length, 'B2 voice pool bigger than current level alone');
+assert(b2.w > b1.w && b2.v > b1.v, 'pool grows as level advances');
+
 if (failures > 0) {
   console.log('\n' + failures + ' assertion(s) FAILED');
   process.exit(1);
