@@ -22,15 +22,27 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/configure-pages@v5
+      - name: Download static sources through GitHub API
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const files = ['index.html', 'manifest.webmanifest', 'pwa-icon.svg', 'sw.js', 'tailwind.input.css'];
+            await fs.promises.mkdir('public', { recursive: true });
+            for (const file of files) {
+              const { data } = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path: file,
+                ref: 'main'
+              });
+              if (Array.isArray(data) || !data.content) throw new Error(`Could not read ${file} from the main branch.`);
+              await fs.promises.writeFile(`public/${file}`, Buffer.from(data.content, 'base64'));
+            }
       - name: Prepare static site
         run: |
-          mkdir public
-          cp index.html manifest.webmanifest pwa-icon.svg sw.js public/
-          npx --yes tailwindcss@3.4.17 -i ./tailwind.input.css -o ./public/app.css --content ./index.html --minify
+          npx --yes tailwindcss@3.4.17 -i ./public/tailwind.input.css -o ./public/app.css --content ./public/index.html --minify
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public/
