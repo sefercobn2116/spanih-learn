@@ -1,0 +1,19 @@
+{
+  "name": "Español B2 — İspanyolca Öğrenme",
+  "short_name": "Español B2",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Seviyeli İspanyolca kartlar, konuşma pratiği, sınavlar ve podcast önerileri.",
+  "icons": [
+    {
+      "src": "./pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

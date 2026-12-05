@@ -2,12 +2,16 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Español B2" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./pwa-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./pwa-icon.svg" />
   <title>Español B2 — Kişisel PWA & GitHub Koçu</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="./app.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -54,6 +58,9 @@
     }
     .recording-pulse { animation: pulseRing 1.3s infinite; }
     .tab-bar { padding-bottom: max(0.6rem, env(safe-area-inset-bottom)); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center">
@@ -72,7 +79,7 @@
         <p id="authError" class="hidden text-xs text-rose-400 font-semibold text-center"></p>
         <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold">Giriş Yap</button>
       </form>
-      <p class="text-[11px] text-slate-500 text-center">Bilgiler yalnızca bu cihazda şifreli (SHA-256) saklanır.</p>
+      <p class="text-[11px] text-slate-500 text-center">Bu kilit yalnızca bu cihazdaki arayüzü gizler; hesabı veya verileri sunucu düzeyinde korumaz.</p>
     </div>
   </div>
 
@@ -286,6 +293,17 @@
         </div>
       </section>
 
+      <!-- TAB 5: PODCASTS -->
+      <section id="tab-podcasts" class="hidden space-y-4">
+        <div class="glass rounded-2xl p-4 space-y-2 border border-rose-500/20">
+          <h2 class="text-base font-extrabold text-white">🎧 Seviyene Uygun Podcastler</h2>
+          <p id="podcastIntro" class="text-xs text-slate-300 leading-relaxed"></p>
+          <p class="text-[11px] text-slate-500">Apple Podcasts’te açılır. iPhone’da uygulama yüklüyse bağlantı uygulamaya geçer; oynatmayı başlatmak için Apple Podcasts’te dokunman gerekebilir.</p>
+          <p id="podcastProgress" class="text-[11px] font-semibold text-amber-300"></p>
+        </div>
+        <div id="podcastList" class="space-y-3"></div>
+      </section>
+
       <!-- TAB 5: GITHUB SYNC & JSON COMMANDS -->
       <section id="tab-manage" class="hidden space-y-4">
         <!-- JSON Command Loader + Auto GitHub Writer -->
@@ -294,7 +312,7 @@
             <h2 class="text-base font-extrabold text-white">⚡ JSON Komut & GitHub Yazıcı</h2>
             <span id="ghConnBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Bağlı Değil</span>
           </div>
-          <p class="text-xs text-slate-400">Asistandan aldığın JSON komutunu yapıştır; hem uygulamayı günceller hem de GitHub reponda otomatik yeni dosya oluşturur/yazar.</p>
+          <p class="text-xs text-slate-400">Asistandan aldığın JSON komutunu yapıştır. Önce yerelde doğrula; GitHub’a yazma işlemi ancak başarılı olursa yerel uygulamaya da uygulanır.</p>
           <input id="ghTargetFile" type="text" value="data/paket_01.json" placeholder="GitHub dosya yolu (ör. data/paket_01.json)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200" />
           <textarea id="jsonBox" rows="4" placeholder='{"cards":[{"level":"A0","es":"Vale","tr":"Tamam","exEs":"Vale, vamos.","exTr":"Tamam, gidelim."}]}' class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200"></textarea>
           <div class="grid grid-cols-2 gap-2">
@@ -315,7 +333,8 @@
             <input id="ghOwner" type="text" placeholder="GitHub kullanıcı adın" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
             <input id="ghRepo" type="text" placeholder="Repo adı" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
           </div>
-          <input id="ghToken" type="password" placeholder="Fine-Grained GitHub Token (sadece bu cihazda kalır)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <input id="ghToken" type="password" autocomplete="off" placeholder="Fine-Grained GitHub Token (bu oturumda kullanılır)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <p class="text-[11px] text-amber-300/90">Token yerel depolamaya yazılmaz ve sayfa yenilenince silinir. Yalnızca bu özel uygulamada, minimum repo izni olan bir token kullan.</p>
           <button type="submit" class="w-full py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">GitHub Ayarlarını Kaydet</button>
         </form>
 
@@ -345,8 +364,8 @@
 
     </main>
 
-    <!-- Bottom 5-Tab Bar -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 glass border-t border-slate-800 tab-bar px-1 pt-2 grid grid-cols-5 gap-0.5">
+    <!-- Bottom 6-Tab Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 glass border-t border-slate-800 tab-bar px-1 pt-2 grid grid-cols-6 gap-0.5">
       <button type="button" data-tab="cards" class="nav-btn flex flex-col items-center py-1 rounded-xl text-indigo-400 font-bold">
         <span class="text-base">🃏</span><span class="text-[10px]">Kartlar</span>
       </button>
@@ -359,6 +378,9 @@
       <button type="button" data-tab="logic" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-medium">
         <span class="text-base">🧠</span><span class="text-[10px]">Mantık</span>
       </button>
+      <button type="button" data-tab="podcasts" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-medium">
+        <span class="text-base">🎧</span><span class="text-[10px]">Podcast</span>
+      </button>
       <button type="button" data-tab="manage" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-medium">
         <span class="text-base">⚙️</span><span class="text-[10px]">Ayar</span>
       </button>
@@ -370,6 +392,15 @@
     const AUTH_KEY = 'espanol_b2_auth_v1';
     const GH_KEY = 'espanol_b2_gh_v1';
     const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
+    const PODCASTS = [
+      { id: '201598403', level: 'A0', title: 'Coffee Break Spanish', publisher: 'Coffee Break Languages', description: 'Sıfırdan başlayanlar için yapılandırılmış dersler; başlangıçta kelime ve temel cümlelere odaklan.' },
+      { id: '201598403', level: 'A1', title: 'Coffee Break Spanish', publisher: 'Coffee Break Languages', description: 'Kısa derslerle temel konuşma kalıplarını pekiştir; duyduğun ifadeleri yüksek sesle tekrar et.' },
+      { id: '1743450850', level: 'A2', title: 'Hoy Hablamos Básico', publisher: 'Hoy Hablamos', description: 'Temel-orta düzey için anlaşılır İspanyolca; önce ana fikri, ikinci dinleyişte yeni ifadeleri yakala.' },
+      { id: '1479285354', level: 'B1', title: 'Intermediate Spanish Podcast', publisher: 'Spanish Language Coach', description: 'Orta seviye için doğal anlatım; dinlerken bilmediğin üç ifadeyi not al.' },
+      { id: '976549237', level: 'B1', title: 'Español con Juan', publisher: '1001 Reasons To Learn Spanish', description: 'İspanyolca anlatımla kelime ve hikâye çalışması; ana fikri İspanyolca özetlemeyi dene.' },
+      { id: '1201483158', level: 'B2', title: 'Hoy Hablamos', publisher: 'Hoy Hablamos', description: 'Doğal tempolu günlük konularla ileri dinleme pratiği; bağlaçları ve görüş bildiren ifadeleri takip et.' },
+      { id: '1657847710', level: 'B2', title: 'La penúltima voluntad', publisher: 'Coffee Break Spanish', description: 'İleri seviyeye yönelik sesli drama; bağlamdan anlam çıkar ve dinledikten sonra olayı kendi cümlelerinle anlat.' }
+    ];
 
     const DEFAULT_CARDS = [
       { id: 'a0_1', level: 'A0', es: 'Hola / Buenos días', tr: 'Merhaba / Günaydın', exEs: 'Hola, buenos días.', exTr: 'Merhaba, günaydın.', mastered: false },
@@ -504,15 +535,14 @@
       examWPassed: 0,
       examVIdx: 0,
       examVPassed: 0,
+      listenedPodcasts: [],
       gh: { owner: '', repo: '', token: '' }
     };
 
     async function hashStr(str) {
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      return btoa(unescape(encodeURIComponent(str)));
+      if (!window.crypto || !window.crypto.subtle) throw new Error('Güvenli şifre doğrulaması için HTTPS bağlantısı gerekir.');
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
     function initAuth() {
@@ -520,7 +550,9 @@
       try {
         const raw = localStorage.getItem(AUTH_KEY);
         if (raw) savedAuth = JSON.parse(raw);
-      } catch (e) {}
+      } catch (e) {
+        showToast('Kilit ayarları okunamadı. Tarayıcı depolama alanını kontrol et.', true);
+      }
 
       const overlay = document.getElementById('authOverlay');
       const title = document.getElementById('authTitle');
@@ -544,16 +576,21 @@
         const u = document.getElementById('authUser').value.trim();
         const p = document.getElementById('authPass').value;
         if (!u || !p) return;
-        const h = await hashStr(u + ':' + p);
-        if (!savedAuth) {
-          try { localStorage.setItem(AUTH_KEY, JSON.stringify({ user: u, hash: h })); } catch (err) {}
-          overlay.classList.add('hidden');
-          showToast('Giriş şifren kaydedildi!');
-        } else if (savedAuth.hash === h) {
-          overlay.classList.add('hidden');
-          errEl.classList.add('hidden');
-        } else {
-          errEl.textContent = 'Kullanıcı adı veya şifre hatalı.';
+        try {
+          const h = await hashStr(u + ':' + p);
+          if (!savedAuth) {
+            localStorage.setItem(AUTH_KEY, JSON.stringify({ user: u, hash: h }));
+            overlay.classList.add('hidden');
+            showToast('Giriş kilidi bu cihazda ayarlandı.');
+          } else if (savedAuth.user === u && savedAuth.hash === h) {
+            overlay.classList.add('hidden');
+            errEl.classList.add('hidden');
+          } else {
+            errEl.textContent = 'Kullanıcı adı veya şifre hatalı.';
+            errEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          errEl.textContent = err.message || 'Giriş doğrulanamadı.';
           errEl.classList.remove('hidden');
         }
       };
@@ -566,13 +603,29 @@
           const p = JSON.parse(raw);
           if (Array.isArray(p.cards) && p.cards.length) state.cards = p.cards;
           if (Array.isArray(p.scenes) && p.scenes.length) state.scenes = p.scenes;
-          if (typeof p.unlockedIdx === 'number') state.unlockedIdx = p.unlockedIdx;
+          if (Number.isInteger(p.unlockedIdx)) state.unlockedIdx = Math.max(0, Math.min(LEVELS.length - 1, p.unlockedIdx));
+          if (Number.isInteger(p.examWIdx)) state.examWIdx = Math.max(0, p.examWIdx);
+          if (Number.isInteger(p.examWPassed)) state.examWPassed = Math.max(0, p.examWPassed);
+          if (Number.isInteger(p.examVIdx)) state.examVIdx = Math.max(0, p.examVIdx);
+          if (Number.isInteger(p.examVPassed)) state.examVPassed = Math.max(0, p.examVPassed);
+          if (Array.isArray(p.listenedPodcasts)) state.listenedPodcasts = p.listenedPodcasts.filter(id => typeof id === 'string');
         }
         const ghRaw = localStorage.getItem(GH_KEY);
-        if (ghRaw) state.gh = JSON.parse(ghRaw);
-      } catch (e) {}
+        if (ghRaw) {
+          const savedGh = JSON.parse(ghRaw);
+          state.gh.owner = typeof savedGh.owner === 'string' ? savedGh.owner : '';
+          state.gh.repo = typeof savedGh.repo === 'string' ? savedGh.repo : '';
+        }
+      } catch (e) {
+        showToast('Kayıtlı veriler okunamadı. Varsayılan içerik yüklendi; verini dışa aktarıp yedekle.', true);
+      }
       if (!state.cards.length) state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
       if (!state.scenes.length) state.scenes = JSON.parse(JSON.stringify(DEFAULT_SCENES));
+      const exam = EXAMS[LEVELS[state.unlockedIdx]];
+      state.examWPassed = Math.min(state.examWPassed, exam.written.length);
+      state.examVPassed = Math.min(state.examVPassed, exam.voice.length);
+      state.examWIdx = Math.min(state.examWIdx, Math.max(0, exam.written.length - 1));
+      state.examVIdx = Math.min(state.examVIdx, Math.max(0, exam.voice.length - 1));
       updateGhUI();
     }
 
@@ -581,9 +634,16 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           cards: state.cards,
           scenes: state.scenes,
-          unlockedIdx: state.unlockedIdx
+          unlockedIdx: state.unlockedIdx,
+          examWIdx: state.examWIdx,
+          examWPassed: state.examWPassed,
+          examVIdx: state.examVIdx,
+          examVPassed: state.examVPassed,
+          listenedPodcasts: state.listenedPodcasts
         }));
-      } catch (e) {}
+      } catch (e) {
+        showToast('Bu cihazda kayıt yapılamadı. Tarayıcı depolama alanını kontrol et ve verini dışa aktar.', true);
+      }
     }
 
     function updateGhUI() {
@@ -594,6 +654,9 @@
       if (state.gh.owner && state.gh.repo && state.gh.token) {
         badge.textContent = `Bağlı: ${state.gh.owner}/${state.gh.repo}`;
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      } else if (state.gh.owner && state.gh.repo) {
+        badge.textContent = `Depo: ${state.gh.owner}/${state.gh.repo}`;
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
       } else {
         badge.textContent = 'Bağlı Değil';
         badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400';
@@ -761,6 +824,68 @@
       document.getElementById('speakManualInput').value = '';
     }
 
+    function renderPodcasts() {
+      const currentLevel = LEVELS[state.unlockedIdx];
+      const unlockedLevels = getUnlockedLevels();
+      const available = PODCASTS.filter(podcast => unlockedLevels.includes(podcast.level));
+      const completedCount = new Set(available.filter(podcast => state.listenedPodcasts.includes(podcast.id)).map(podcast => podcast.id)).size;
+      document.getElementById('podcastIntro').textContent = `Şu anki seviyen ${currentLevel}. Aşağıda açılmış seviyelerin için seçilmiş içerikler var; yeni seviyeleri sınavı geçtikçe göreceksin.`;
+      document.getElementById('podcastProgress').textContent = `${completedCount} / ${new Set(available.map(podcast => podcast.id)).size} podcast dinlendi olarak işaretlendi.`;
+
+      const container = document.getElementById('podcastList');
+      container.replaceChildren();
+      available.forEach(podcast => {
+        const listened = state.listenedPodcasts.includes(podcast.id);
+        const card = document.createElement('article');
+        card.className = 'glass rounded-2xl p-4 space-y-3';
+
+        const heading = document.createElement('div');
+        heading.className = 'flex items-start justify-between gap-2';
+        const titleGroup = document.createElement('div');
+        const level = document.createElement('p');
+        level.className = 'text-[10px] font-extrabold uppercase tracking-wider text-rose-300';
+        level.textContent = `${podcast.level} · ${podcast.publisher}`;
+        const title = document.createElement('h3');
+        title.className = 'mt-1 text-sm font-bold text-white';
+        title.textContent = podcast.title;
+        titleGroup.append(level, title);
+        heading.append(titleGroup);
+
+        const description = document.createElement('p');
+        description.className = 'text-xs text-slate-300 leading-relaxed';
+        description.textContent = podcast.description;
+
+        const actions = document.createElement('div');
+        actions.className = 'grid grid-cols-2 gap-2';
+        const openLink = document.createElement('a');
+        openLink.href = `https://podcasts.apple.com/podcast/id${podcast.id}`;
+        openLink.target = '_blank';
+        openLink.rel = 'noopener noreferrer';
+        openLink.className = 'flex items-center justify-center rounded-xl bg-rose-600 px-2 py-2.5 text-center text-xs font-bold text-white hover:bg-rose-500';
+        openLink.textContent = 'Apple Podcasts’te Aç ↗';
+        openLink.setAttribute('aria-label', `${podcast.title} podcastini Apple Podcasts'te aç`);
+
+        const listenedButton = document.createElement('button');
+        listenedButton.type = 'button';
+        listenedButton.className = `rounded-xl border px-2 py-2.5 text-xs font-bold ${listened ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-slate-700 bg-slate-800 text-slate-300'}`;
+        listenedButton.textContent = listened ? '✓ Dinledim' : 'Dinledim olarak işaretle';
+        listenedButton.setAttribute('aria-pressed', String(listened));
+        listenedButton.addEventListener('click', () => {
+          if (state.listenedPodcasts.includes(podcast.id)) {
+            state.listenedPodcasts = state.listenedPodcasts.filter(id => id !== podcast.id);
+          } else {
+            state.listenedPodcasts.push(podcast.id);
+          }
+          saveState();
+          renderPodcasts();
+        });
+
+        actions.append(openLink, listenedButton);
+        card.append(heading, description, actions);
+        container.appendChild(card);
+      });
+    }
+
     function renderExam() {
       const curLvl = LEVELS[state.unlockedIdx];
       const nextLvl = LEVELS[state.unlockedIdx + 1];
@@ -800,7 +925,10 @@
           saveState();
           showToast(`🔓 Tebrikler! ${LEVELS[state.unlockedIdx]} açıldı!`);
           renderAll();
-        } else renderExam();
+        } else {
+          saveState();
+          renderExam();
+        }
       }
     }
 
@@ -837,17 +965,27 @@
     function evaluateSpeech(spokenRaw, target, keywords, resultEl) {
       const spokenNorm = normalizeText(spokenRaw), targetNorm = normalizeText(target);
       if (!spokenNorm) { showToast('Önce konuş veya bir cümle yaz.', true); return false; }
-      const matched = keywords.filter(k => spokenNorm.includes(normalizeText(k)));
-      const score = Math.round((matched.length / keywords.length) * 100);
+      const validKeywords = Array.isArray(keywords) ? keywords.filter(Boolean) : [];
+      const matched = validKeywords.filter(k => spokenNorm.includes(normalizeText(k)));
+      const score = validKeywords.length
+        ? Math.round((matched.length / validKeywords.length) * 100)
+        : (spokenNorm === targetNorm ? 100 : 0);
       const passed = spokenNorm === targetNorm || score >= 80;
       if (resultEl) {
         resultEl.classList.remove('hidden');
-        if (passed) {
-          resultEl.className = 'text-left rounded-xl p-3 space-y-1 text-sm bg-emerald-500/15 border border-emerald-500/30 text-emerald-200';
-          resultEl.innerHTML = `<p class="font-bold">✅ Başarılı! (%${score})</p><p class="text-xs">Söylediğin: <em>${spokenRaw}</em></p>`;
-        } else {
-          resultEl.className = 'text-left rounded-xl p-3 space-y-1 text-sm bg-rose-500/15 border border-rose-500/30 text-rose-200';
-          resultEl.innerHTML = `<p class="font-bold">🔁 Eksik (%${score}) — Tekrar Dene</p><p class="text-xs">Algılanan: <em>${spokenRaw}</em></p><p class="text-xs text-white">Hedef: <strong>${target}</strong></p>`;
+        resultEl.className = `text-left rounded-xl p-3 space-y-1 text-sm ${passed ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-200' : 'bg-rose-500/15 border border-rose-500/30 text-rose-200'}`;
+        const heading = document.createElement('p');
+        heading.className = 'font-bold';
+        heading.textContent = passed ? `✅ Başarılı! (%${score})` : `🔁 Eksik (%${score}) — Tekrar Dene`;
+        const spoken = document.createElement('p');
+        spoken.className = 'text-xs';
+        spoken.textContent = `${passed ? 'Söylediğin' : 'Algılanan'}: ${spokenRaw}`;
+        resultEl.replaceChildren(heading, spoken);
+        if (!passed) {
+          const expected = document.createElement('p');
+          expected.className = 'text-xs text-white';
+          expected.textContent = `Hedef: ${target}`;
+          resultEl.appendChild(expected);
         }
       }
       return passed;
@@ -895,30 +1033,44 @@
       } catch (e) { stopActiveRecognition(); showToast('Mikrofon açılamadı.', true); }
     }
 
-    function applyJsonCommand(rawText) {
+    function parseJsonCommand(rawText) {
       const parsed = JSON.parse(rawText);
-      let cardsAdded = 0, scenesAdded = 0;
+      if (!parsed || (typeof parsed !== 'object')) throw new Error('JSON bir kart dizisi veya cards/scenes nesnesi olmalı.');
       const cardsArr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : []);
       const scenesArr = !Array.isArray(parsed) && Array.isArray(parsed.scenes) ? parsed.scenes : [];
+      if (!Array.isArray(parsed) && (('cards' in parsed && !Array.isArray(parsed.cards)) || ('scenes' in parsed && !Array.isArray(parsed.scenes)))) {
+        throw new Error('cards ve scenes alanları dizi olmalı.');
+      }
+      const validCards = cardsArr.filter(item => item && typeof item.es === 'string' && item.es.trim() && typeof item.tr === 'string' && item.tr.trim());
+      const validScenes = scenesArr.filter(scene => scene && typeof scene.title === 'string' && scene.title.trim()
+        && typeof scene.directive === 'string' && scene.directive.trim()
+        && typeof scene.target === 'string' && scene.target.trim()
+        && (scene.keywords === undefined || (Array.isArray(scene.keywords) && scene.keywords.every(keyword => typeof keyword === 'string'))));
+      if (validCards.length !== cardsArr.length || validScenes.length !== scenesArr.length) {
+        throw new Error('Her kartın es/tr, her sahnenin title/directive/target alanları geçerli metin olmalı.');
+      }
+      if (!validCards.length && !validScenes.length) throw new Error('JSON içinde eklenecek kart veya sahne bulunamadı.');
+      return { parsed, cardsArr, scenesArr };
+    }
+
+    function applyJsonCommand(rawText) {
+      const { parsed, cardsArr, scenesArr } = parseJsonCommand(rawText);
+      let cardsAdded = 0, scenesAdded = 0;
       cardsArr.forEach(item => {
-        if (item.es && item.tr) {
-          state.cards.unshift({
-            id: 'cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            level: LEVELS.includes(item.level) ? item.level : 'A0',
-            es: item.es, tr: item.tr, exEs: item.exEs || '', exTr: item.exTr || '', mastered: false
-          });
-          cardsAdded++;
-        }
+        state.cards.unshift({
+          id: 'cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          level: LEVELS.includes(item.level) ? item.level : 'A0',
+          es: item.es.trim(), tr: item.tr.trim(), exEs: typeof item.exEs === 'string' ? item.exEs : '', exTr: typeof item.exTr === 'string' ? item.exTr : '', mastered: false
+        });
+        cardsAdded++;
       });
       scenesArr.forEach(sc => {
-        if (sc.title && sc.directive && sc.target) {
-          state.scenes.unshift({
-            level: LEVELS.includes(sc.level) ? sc.level : 'A0',
-            title: sc.title, directive: sc.directive, target: sc.target,
-            keywords: Array.isArray(sc.keywords) ? sc.keywords : normalizeText(sc.target).split(' ').slice(0, 5)
-          });
-          scenesAdded++;
-        }
+        state.scenes.unshift({
+          level: LEVELS.includes(sc.level) ? sc.level : 'A0',
+          title: sc.title.trim(), directive: sc.directive.trim(), target: sc.target.trim(),
+          keywords: Array.isArray(sc.keywords) ? sc.keywords : normalizeText(sc.target).split(' ').slice(0, 5)
+        });
+        scenesAdded++;
       });
       saveState();
       renderAll();
@@ -929,7 +1081,11 @@
       const { owner, repo, token } = state.gh;
       if (!owner || !repo || !token) throw new Error('Önce aşağıdan GitHub Kullanıcı Adı, Repo ve Token bilgilerini kaydet.');
       const cleanPath = filePath.replace(/^\/+/, '');
-      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath}`;
+      if (!/^[A-Za-z0-9._/-]+$/.test(cleanPath) || cleanPath.split('/').some(part => !part || part === '.' || part === '..')) {
+        throw new Error('GitHub dosya yolu geçersiz.');
+      }
+      const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
       const headers = {
         'Authorization': `Bearer ${token}`,
         'Accept': 'application/vnd.github+json',
@@ -940,8 +1096,13 @@
       if (checkRes.ok) {
         const existing = await checkRes.json();
         sha = existing.sha;
+      } else if (checkRes.status !== 404) {
+        throw new Error(`GitHub dosyası kontrol edilemedi (${checkRes.status}).`);
       }
-      const b64 = btoa(unescape(encodeURIComponent(contentStr)));
+      const bytes = new TextEncoder().encode(contentStr);
+      let binary = '';
+      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+      const b64 = btoa(binary);
       const body = { message: `Español B2 JSON güncellemesi: ${cleanPath}`, content: b64 };
       if (sha) body.sha = sha;
       const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
@@ -956,13 +1117,19 @@
       const { owner, repo, token } = state.gh;
       if (!owner || !repo) throw new Error('Önce GitHub Kullanıcı Adı ve Repo adını kaydet.');
       const cleanPath = filePath.replace(/^\/+/, '');
-      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath}`;
+      if (!/^[A-Za-z0-9._/-]+$/.test(cleanPath) || cleanPath.split('/').some(part => !part || part === '.' || part === '..')) {
+        throw new Error('GitHub dosya yolu geçersiz.');
+      }
+      const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
       const headers = { 'Accept': 'application/vnd.github+json' };
       if (token) headers['Authorization'] = `Bearer ${token}`;
       const res = await fetch(url, { headers });
-      if (!res.ok) throw new Error(`Dosya bulunamadı (${res.status})`);
+      if (!res.ok) throw new Error(`GitHub dosyası okunamadı (${res.status}).`);
       const data = await res.json();
-      return decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+      const binary = atob(data.content.replace(/\n/g, ''));
+      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
     }
 
     function setGhStatus(msg, isErr = false) {
@@ -974,14 +1141,14 @@
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ['cards', 'speak', 'exam', 'logic', 'manage'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName));
+      ['cards', 'speak', 'exam', 'logic', 'podcasts', 'manage'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName));
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.className = `nav-btn flex flex-col items-center py-1 rounded-xl ${active ? 'text-indigo-400 font-bold' : 'text-slate-400 font-medium'}`;
       });
     }
 
-    function renderAll() { renderLevelChips(); renderCards(); renderScene(); renderExam(); renderLogic(); }
+    function renderAll() { renderLevelChips(); renderCards(); renderScene(); renderExam(); renderLogic(); renderPodcasts(); }
 
     // Event Listeners
     document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -994,6 +1161,12 @@
 
     document.getElementById('flipContainer').addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
+      state.flipped = !state.flipped;
+      document.getElementById('cardInner').classList.toggle('flipped', state.flipped);
+    });
+    document.getElementById('flipContainer').addEventListener('keydown', (e) => {
+      if (e.target.closest('button') || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
       state.flipped = !state.flipped;
       document.getElementById('cardInner').classList.toggle('flipped', state.flipped);
     });
@@ -1051,6 +1224,7 @@
       state.examWIdx = 0; state.examWPassed = 0; state.examVIdx = 0; state.examVPassed = 0;
       document.getElementById('examWFeedback').classList.add('hidden');
       document.getElementById('examVFeedback').classList.add('hidden');
+      saveState();
       renderExam();
     });
     document.getElementById('examWSubmitBtn').addEventListener('click', () => {
@@ -1059,10 +1233,11 @@
       if (normalizeText(document.getElementById('examWInput').value) === normalizeText(q.es)) {
         fb.className = 'rounded-xl p-3 text-xs bg-emerald-500/15 border border-emerald-500/30 text-emerald-200'; fb.textContent = '✅ Doğru!';
         state.examWPassed += 1; if (state.examWIdx < exam.written.length - 1) state.examWIdx += 1;
+        saveState();
         renderExam(); checkLevelUnlock();
       } else {
         fb.className = 'rounded-xl p-3 text-xs bg-rose-500/15 border border-rose-500/30 text-rose-200';
-        fb.innerHTML = `❌ Tam eşleşmedi. Doğrusu: <strong>${q.es}</strong>`;
+        fb.textContent = `❌ Tam eşleşmedi. Doğrusu: ${q.es}`;
       }
     });
     document.getElementById('examVMicBtn').addEventListener('click', () => {
@@ -1072,6 +1247,7 @@
       const exam = EXAMS[LEVELS[state.unlockedIdx]], vq = exam.voice[state.examVIdx];
       if (evaluateSpeech(document.getElementById('examVInput').value, vq.es, vq.kw, document.getElementById('examVFeedback'))) {
         state.examVPassed += 1; if (state.examVIdx < exam.voice.length - 1) state.examVIdx += 1;
+        saveState();
         renderExam(); checkLevelUnlock();
       }
     });
@@ -1088,25 +1264,34 @@
         repo: document.getElementById('ghRepo').value.trim(),
         token: document.getElementById('ghToken').value.trim()
       };
-      try { localStorage.setItem(GH_KEY, JSON.stringify(state.gh)); } catch (err) {}
-      updateGhUI();
-      showToast('GitHub ayarları kaydedildi!');
+      if (!state.gh.owner || !state.gh.repo) {
+        showToast('GitHub kullanıcı adı ve depo adını gir.', true);
+        return;
+      }
+      try {
+        localStorage.setItem(GH_KEY, JSON.stringify({ owner: state.gh.owner, repo: state.gh.repo }));
+        updateGhUI();
+        showToast('Depo ayarları kaydedildi. Token yalnızca bu oturumda tutuluyor.');
+      } catch (err) {
+        showToast('Depo ayarları bu cihazda saklanamadı.', true);
+      }
     });
 
     document.getElementById('importJsonBtn').addEventListener('click', () => {
       try {
         const res = applyJsonCommand(document.getElementById('jsonBox').value);
         setGhStatus(`✅ Yerel olarak uygulandı: ${res.cardsAdded} kart, ${res.scenesAdded} sahne eklendi.`);
-      } catch (e) { setGhStatus('❌ Geçersiz JSON formatı.', true); }
+      } catch (e) { setGhStatus('❌ ' + e.message, true); }
     });
 
     document.getElementById('pushGithubBtn').addEventListener('click', async () => {
       const raw = document.getElementById('jsonBox').value.trim();
       const targetFile = document.getElementById('ghTargetFile').value.trim() || 'data/paket_01.json';
       try {
-        const res = applyJsonCommand(raw);
+        parseJsonCommand(raw);
         setGhStatus(`⏳ GitHub'a yazılıyor (${targetFile})...`);
         await pushFileToGitHub(targetFile, raw);
+        const res = applyJsonCommand(raw);
         setGhStatus(`✅ Başarılı! ${res.cardsAdded} kart + ${res.scenesAdded} sahne eklendi ve GitHub'da "${targetFile}" dosyası oluşturuldu/güncellendi.`);
       } catch (e) { setGhStatus('❌ ' + e.message, true); }
     });
@@ -1143,6 +1328,13 @@
     loadState();
     renderAll();
     initAuth();
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .catch(() => showToast('Çevrimdışı kullanım hazırlanamadı; uygulama çevrimiçi çalışmaya devam ediyor.', true));
+      });
+    }
   </script>
 </body>
 </html>
