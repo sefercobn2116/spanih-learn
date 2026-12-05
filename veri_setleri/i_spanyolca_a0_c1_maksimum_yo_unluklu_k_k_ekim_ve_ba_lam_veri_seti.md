@@ -1,0 +1,557 @@
+# ISPANYOLCA A0-C1 VERI SETI (KOK | TR | CEKIM/DONUSUM | BAGLAM)
+
+## 1. ZAMIRLER, EDATLAR, BAGLACLAR (A0-A1)
+- yo | ben | me, mí, conmigo | Yo soy de aquí y me gusta vivir conmigo mismo.
+- tú | sen | te, ti, contigo | Tú vienes conmigo y te doy mi libro.
+- él | o (eril) | lo, le, se, consigo | Él lo sabe y se lo dice a su amigo.
+- ella | o (dişil) | la, le, se, consigo | Ella la ve y le habla cada día.
+- usted | siz (resmi) | lo, la, le, se | Usted tiene razón, le escucho.
+- nosotros | biz | nosotras, nos | Nosotros nos vamos ahora.
+- vosotros | siz (çoğul) | vosotras, os | Vosotros os quedáis aquí hoy.
+- ellos | onlar | ellas, los, las, les, se | Ellos les dan las llaves a ellas.
+- mi | benim | mis, mío, mía, míos, mías | Mi casa y mis perros son míos.
+- tu | senin | tus, tuyo, tuya, tuyos, tuyas | Tu coche y tus cosas son tuyas.
+- su | onun/sizin/onların | sus, suyo, suya, suyos, suyas | Su idea y sus planes son suyos.
+- nuestro | bizim | nuestra, nuestros, nuestras | Nuestro país y nuestra gente.
+- este | bu | esta, esto, estos, estas | Este día y esta noche son buenos.
+- ese | şu | esa, eso, esos, esas | Ese chico y esa chica hablan.
+- aquel | o (uzak) | aquella, aquello, aquellos, aquellas | Aquel año y aquella época pasaron.
+- algo | bir şey | nada (hiçbir şey) | Quiero algo de comer, no tengo nada.
+- alguien | birisi | nadie (hiç kimse) | Hay alguien allí, pero nadie responde.
+- todo | her şey / bütün | toda, todos, todas | Todos saben toda la verdad.
+- mucho | çok | mucha, muchos, muchas | Hay mucha gente y muchos coches.
+- poco | az | poca, pocos, pocas | Tengo poco tiempo y pocas dudas.
+- otro | diğer, başka | otra, otros, otras | Dame otro vaso y otra taza.
+- mismo | aynı | misma, mismos, mismas | Es el mismo problema de la misma forma.
+- qué | ne | cuál, cuáles (hangi) | ¿Qué quieres y cuál prefieres?
+- quién | kim | quiénes (kimler) | ¿Quién es él y quiénes son ellos?
+- dónde | nerede | adónde (nereye), de dónde (nereden) | ¿Dónde vives y adónde vas?
+- cuándo | ne zaman | desde cuándo, hasta cuándo | ¿Cuándo llegas y hasta cuándo te quedas?
+- cómo | nasıl | como (gibi) | ¿Cómo estás? Hazlo como yo.
+- por qué | neden | porque (çünkü) | ¿Por qué lloras? Porque estoy triste.
+- cuánto | ne kadar | cuánta, cuántos, cuántas | ¿Cuánto cuesta y cuántas horas son?
+
+## 2. TEMEL FIILLER VE CEKIMLERI (A1-B1)
+- ser | olmak (kalıcı) | soy, eres, es, somos, sois, son / fui, fue / sido | Soy médico y ella es profesora; ayer fue un buen día.
+- estar | olmak (durum/yer) | estoy, estás, está, estamos, están / estuve, estuvo / estado | Estoy en casa, pero ayer estuve enfermo.
+- tener | sahip olmak | tengo, tienes, tiene, tenemos, tienen / tuve, tuvo / tenido | Tengo hambre y tienes sed; tuvimos suerte.
+- haber | var olmak (yardımcı) | he, has, ha, hemos, han / hay (var) / hubo / habido | Hay mucha gente; he terminado el trabajo.
+- hacer | yapmak | hago, haces, hace, hacemos, hacen / hice, hizo / hecho | Hago la cena; él hizo todo el proyecto.
+- ir | gitmek | voy, vas, va, vamos, van / fui, fue / ido | Voy al trabajo; ayer fuimos a la playa.
+- venir | gelmek | vengo, vienes, viene, venimos, vienen / vine, vino / venido | Vengo de Madrid; ella vino con su novio.
+- decir | söylemek | digo, dices, dice, decimos, dicen / dije, dijo / dicho | Digo la verdad; me dijo que no venía.
+- poder | -ebilmek | puedo, puedes, puede, podemos, pueden / pude, pudo / podido | No puedo dormir; ayer no pude salir.
+- querer | istemek, sevmek | quiero, quieres, quiere, queremos, quieren / quise, quiso / querido | Quiero agua; te quiero mucho.
+- saber | bilmek | sé, sabes, sabe, sabemos, saben / supe, supo / sabido | No sé nada; lo supe ayer por la tarde.
+- conocer | tanımak | conozco, conoces, conoce, conocemos, conocen / conocí / conocido | Conozco a Juan; nos conocimos en verano.
+- ver | görmek | veo, ves, ve, vemos, ven / vi, vio / visto | Veo el mar; ¿has visto esa película?
+- dar | vermek | doy, das, da, damos, dan / di, dio / dado | Te doy mi mano; me dio un regalo.
+- poner | koymak | pongo, pones, pone, ponemos, ponen / puse, puso / puesto | Pongo la mesa; se puso el abrigo.
+- salir | çıkmak | salgo, sales, sale, salimos, salen / salí, salió / salido | Salgo ahora; salimos de fiesta anoche.
+- llegar | varmak | llego, llegas, llega, llegamos, llegan / llegué, llegó / llegado | Llego pronto; el avión llegó tarde.
+- pasar | geçmek, olmak | paso, pasas, pasa, pasamos, pasan / pasé, pasó / pasado | ¿Qué pasa? Pasamos por tu calle.
+- quedar | kalmak, buluşmak | quedo, quedas, queda, quedamos, quedan / quedé / quedado | Quedamos a las ocho; no queda pan.
+- llevar | götürmek, giymek | llevo, llevas, lleva, llevamos, llevan / llevé / llevado | Llevo gafas; me llevó al aeropuerto.
+- traer | getirmek | traigo, traes, trae, traemos, traen / traje, trajo / traído | Traigo vino; nos trajo buenas noticias.
+- tomar | almak, içmek | tomo, tomas, toma, tomamos, toman / tomé / tomado | Tomo café; tomamos el tren.
+- coger | tutmak, yakalamak | cojo, coges, coge, cogemos, cogen / cogí / cogido | Cojo el autobús; cogió el teléfono.
+- dejar | bırakmak, izin vermek | dejo, dejas, deja, dejamos, dejan / dejé / dejado | Dejo las llaves aquí; déjame en paz.
+- seguir | devam etmek | sigo, sigues, sigue, seguimos, siguen / seguí, siguió / seguido | Sigo aquí; sigue todo recto.
+- encontrar | bulmak | encuentro, encuentras, encuentra, encontramos, encuentran / encontré / encontrado | Encuentro la solución; lo encontré en el suelo.
+- llamar | aramak, çağırmak | llamo, llamas, llama, llamamos, llaman / llamé / llamado | Me llamo Ali; te llamo luego.
+- pensar | düşünmek | pienso, piensas, piensa, pensamos, piensan / pensé / pensado | Pienso en ti; pensé que estabas allí.
+- creer | inanmak, sanmak | creo, crees, cree, creemos, creen / creí / creído | Creo que sí; no me creyó.
+- sentir | hissetmek | siento, sientes, siente, sentimos, sienten / sentí, sintió / sentido | Lo siento; me siento muy bien.
+- vivir | yaşamak | vivo, vives, vive, vivimos, viven / viví / vivido | Vivo en España; vivió cien años.
+- morir | ölmek | muero, mueres, muere, morimos, mueren / morí, murió / muerto | Muero de sueño; murió en paz.
+- hablar | konuşmak | hablo, hablas, habla, hablamos, hablan / hablé / hablado | Hablo español; hablamos durante horas.
+- escuchar | dinlemek | escucho, escuchas, escucha, escuchamos, escuchan / escuché / escuchado | Escucho música; escúchame bien.
+- oír | duymak | oigo, oyes, oye, oímos, oyen / oí, oyó / oído | Oigo un ruido; ¿oyes eso?
+- mirar | bakmak | miro, miras, mira, miramos, miran / miré / mirado | Mira esto; me miró a los ojos.
+- buscar | aramak | busco, buscas, busca, buscamos, buscan / busqué / buscado | Busco trabajo; busqué por todas partes.
+- esperar | beklemek, ummak | espero, esperas, espera, esperamos, esperan / esperé / esperado | Te espero fuera; espero que vengas.
+- entrar | girmek | entro, entras, entra, entramos, entran / entré / entrado | Entro en la tienda; entró sin llamar.
+- volver | geri dönmek | vuelvo, vuelves, vuelve, volvemos, vuelven / volví / vuelto | Vuelvo enseguida; ha vuelto a casa.
+- empezar | başlamak | empiezo, empiezas, empieza, empezamos, empiezan / empecé / empezado | Empiezo hoy; la clase empezó tarde.
+- comenzar | başlamak | comienzo, comienzas, comienza, comenzamos, comienzan / comencé / comenzado | Comienza el juego; comenzamos ya.
+- terminar | bitirmek | termino, terminas, termina, terminamos, terminan / terminé / terminado | Termino pronto; ya hemos terminado.
+- acabar | bitirmek, tükenmek | acabo, acabas, acaba, acabamos, acaban / acabé / acabado | Acabo de llegar; se acabó el tiempo.
+- leer | okumak | leo, lees, lee, leemos, leen / leí, leyó / leído | Leo un libro; leyó toda la carta.
+- escribir | yazmak | escribo, escribes, escribe, escribimos, escriben / escribí / escrito | Escribo un mensaje; está escrito aquí.
+- aprender | öğrenmek | aprendo, aprendes, aprende, aprendemos, aprenden / aprendí / aprendido | Aprendo rápido; hemos aprendido mucho.
+- enseñar | öğretmek | enseño, enseñas, enseña, enseñamos, enseñan / enseñé / enseñado | Enseño idiomas; me enseñó la ciudad.
+- estudiar | ders çalışmak | estudio, estudias, estudia, estudiamos, estudian / estudié / estudiado | Estudio medicina; estudió en Madrid.
+- entender | anlamak | entiendo, entiendes, entiende, entendemos, entienden / entendí / entendido | No entiendo nada; ¿me entiendes?
+- comprender | kavramak | comprendo, comprendes, comprende, comprendemos, comprenden / comprendí / comprendido | Comprendo tu situación; todo comprendido.
+- recordar | hatırlamak | recuerdo, recuerdas, recuerda, recordamos, recuerdan / recordé / recordado | Recuerdo tu cara; no lo recordé.
+- olvidar | unutmak | olvido, olvidas, olvida, olvidamos, olvidan / olvidé / olvidado | Siempre olvido las llaves; no me olvides.
+- trabajar | çalışmak | trabajo, trabajas, trabaja, trabajamos, trabajan / trabajé / trabajado | Trabajo mucho; trabajó toda la noche.
+- descansar | dinlenmek | descanso, descansas, descansa, descansamos, descansan / descansé / descansado | Descanso el domingo; descansa un poco.
+- comer | yemek yemek | como, comes, come, comemos, comen / comí / comido | Comemos juntos; comí demasiado.
+- beber | içmek | bebo, bebes, bebe, bebemos, beben / bebí / bebido | Bebo agua; bebieron mucho vino.
+- cocinar | pişirmek | cocino, cocinas, cocina, cocinamos, cocinan / cociné / cocinado | Cocino pasta; cocinó muy rico.
+- comprar | satın almak | compro, compras, compra, compramos, compran / compré / comprado | Compro pan; compramos una casa.
+- vender | satmak | vendo, vendes, vende, vendemos, venden / vendí / vendido | Vendo mi coche; lo vendió barato.
+- pagar | ödemek | pago, pagas, paga, pagamos, pagan / pagué / pagado | Pago yo; pagué con tarjeta.
+- costar | mal olmak | cuesta, cuestan / costó / costado | Cuesta diez euros; me costó mucho esfuerzo.
+- abrir | açmak | abro, abres, abre, abrimos, abren / abrí / abierto | Abro la puerta; la tienda está abierta.
+- cerrar | kapatmak | cierro, cierras, cierra, cerramos, cierran / cerré / cerrado | Cierro la ventana; está cerrado hoy.
+- jugar | oynamak | juego, juegas, juega, jugamos, juegan / jugué / jugado | Juego al fútbol; jugamos bien.
+- correr | koşmak | corro, corres, corre, corremos, corren / corrí / corrido | Corro cada mañana; corrió rápido.
+- caminar | yürümek | camino, caminas, camina, caminamos, caminan / caminé / caminado | Camino por el parque; caminamos mucho.
+- andar | yürümek, dolaşmak | ando, andas, anda, andamos, andan / anduve, anduvo / andado | ¿Cómo andas? Anduvimos por el centro.
+- subir | çıkmak, binmek | subo, subes, sube, subimos, suben / subí / subido | Subo las escaleras; subió al coche.
+- bajar | inmek, indirmek | bajo, bajas, baja, bajamos, bajan / bajé / bajado | Bajo ahora; bajaron los precios.
+- dormir | uyumak | duermo, duermes, duerme, dormimos, duermen / dormí, durmió / dormido | Duermo ocho horas; durmió bien.
+- despertar | uyanmak | despierto, despiertas, despierta, despertamos, despiertan / desperté / despertado | Me despierto temprano; despertó tarde.
+- levantarse | kalkmak | me levanto, te levantas, se levanta / me levanté / levantado | Me levanto a las siete.
+- sentarse | oturmak | me siento, te sientas, se sienta / me senté / sentado | Siéntate aquí, por favor.
+- vestirse | giyinmek | me visto, te vistes, se viste / me vestí / vestido | Me visto rápido; está bien vestido.
+- ducharse | duş almak | me ducho, te duchas, se ducha / me duché / duchado | Me ducho con agua fría.
+- lavar | yıkamak | lavo, lavas, lava, lavamos, lavan / lavé / lavado | Lavo la ropa; me lavo las manos.
+- limpiar | temizlemek | limpio, limpias, limpia, limpiamos, limpian / limpié / limpiado | Limpio la cocina; está todo limpio.
+- reír | gülmek | río, ríes, ríe, reímos, ríen / reí, rió / reído | Me río mucho contigo; se rieron todos.
+- llorar | ağlamak | lloro, lloras, llora, lloramos, lloran / lloré / llorado | No llores más; lloró de alegría.
+- ayudar | yardım etmek | ayudo, ayudas, ayuda, ayudamos, ayudan / ayudé / ayudado | Te ayudo; me ayudaron mucho.
+- necesitar | ihtiyaç duymak | necesito, necesitas, necesita, necesitamos, necesitan / necesité / necesitado | Necesito ayuda; necesitamos tiempo.
+- gustar | hoşlanmak | me gusta, te gusta, le gusta, nos gusta, les gusta / gustó | Me gusta el café; me gustan tus ojos.
+- encantar | bayılmak | me encanta, te encanta, le encanta / encantó | Me encanta esta ciudad.
+- doler | ağrımak | duele, duelen / dolió / dolido | Me duele la cabeza; me duelen los pies.
+- faltar | eksik olmak, kalmak | falta, faltan / faltó / faltado | Falta sal; faltan cinco minutos.
+- sobrar | artmak, fazla gelmek | sobra, sobran / sobró / sobrado | Sobra comida; me sobra tiempo.
+- importar | önemli olmak | importa, importan / importó / importado | No me importa; importa mucho.
+- parecer | görünmek, benzemek | parezco, pareces, parece, parecemos, parecen / parecía | Me parece bien; se parece a ti.
+- conducir | araba sürmek | conduzco, conduces, conduce, conducimos, conducen / conduje / conducido | Conduzco despacio; condujo toda la noche.
+- viajar | seyahat etmek | viajo, viajas, viaja, viajamos, viajan / viajé / viajado | Viajo mucho; viajamos por Europa.
+- enviar | göndermek | envío, envías, envía, enviamos, envían / envié / enviado | Te envío la foto; ya lo envié.
+- recibir | almak, teslim almak | recibo, recibes, recibe, recibimos, reciben / recibí / recibido | Recibo tu mensaje; recibió un premio.
+- pedir | istemek, sipariş vermek | pido, pides, pide, pedimos, piden / pedí, pidió / pedido | Pido una cerveza; pidió perdón.
+- preguntar | sormak | pregunto, preguntas, pregunta, preguntamos, preguntan / pregunté / preguntado | Te pregunto algo; preguntó por ti.
+- responder | cevap vermek | respondo, respondes, responde, respondemos, responden / respondí / respondido | No responde; respondió rápido.
+- contestar | yanıtlamak | contesto, contestas, contesta, contestamos, contestan / contesté / contestado | Contesta el teléfono; no contestó.
+- explicar | açıklamak | explico, explicas, explica, explicamos, explican / expliqué / explicado | Te explico ahora; lo explicó bien.
+- repetir | tekrar etmek | repito, repites, repite, repetimos, repiten / repetí, repitió / repetido | Repite por favor; lo repitió dos veces.
+- cambiar | değiştirmek | cambio, cambias, cambia, cambiamos, cambian / cambié / cambiado | Cambio de ropa; has cambiado mucho.
+- ganar | kazanmak | gano, ganas, gana, ganamos, ganan / gané / ganado | Gano dinero; ganamos el partido.
+- perder | kaybetmek | pierdo, pierdes, pierde, perdemos, pierden / perdí / perdido | Pierdo el tren; perdió las llaves.
+- pagar | ödemek | pago, pagas, paga, pagamos, pagan / pagué / pagado | Pago la cuenta; ya está pagado.
+- gastar | harcamak | gasto, gastas, gasta, gastamos, gastan / gasté / gastado | Gasto poco; gastó todo su dinero.
+- ahorrar | biriktirmek | ahorro, ahorras, ahorra, ahorramos, ahorran / ahorré / ahorrado | Ahorro para viajar.
+- romper | kırmak | rompo, rompes, rompe, rompemos, rompen / rompí / roto | Rompo el vaso; está roto.
+- arreglar | tamir etmek, düzeltmek | arreglo, arreglas, arregla, arreglamos, arreglan / arreglé / arreglado | Arreglo el coche; todo arreglado.
+- cortar | kesmek | corto, cortas, corta, cortamos, cortan / corté / cortado | Corto el pan; se cortó el dedo.
+- caer | düşmek | caigo, caes, cae, caemos, caen / caí, cayó / caído | Me caigo; cayó al suelo.
+- tirar | atmak, çekmek | tiro, tiras, tira, tiramos, tiran / tiré / tirado | Tira la basura; tira de la puerta.
+- empujar | itmek | empujo, empujas, empuja, empujamos, empujan / empujé / empujado | Empuja fuerte para abrir.
+- tocar | dokunmak, çalmak (enstrüman) | toco, tocas, toca, tocamos, tocan / toqué / tocado | Toco la guitarra; te toca a ti.
+- bailar | dans etmek | bailo, bailas, baila, bailamos, bailan / bailé / bailado | Bailamos salsa; baila muy bien.
+- cantar | şarkı söylemek | canto, cantas, canta, cantamos, cantan / canté / cantado | Canto en la ducha; cantó una canción.
+- nadar | yüzmek | nado, nadas, nada, nadamos, nadan / nadé / nadado | Nado en el mar; nadamos juntos.
+- volar | uçmak | vuelo, vuelas, vuela, volamos, vuelan / volé / volado | El pájaro vuela; volamos mañana.
+
+## 3. INSAN, AILE, VUCUT, SAGLIK (A1-A2)
+- persona | kişi | personas, personal, personaje | Es una buena persona; hay diez personas.
+- gente | insanlar | gentes | Mucha gente vive en la ciudad.
+- hombre | erkek, adam | hombres, hombría | Ese hombre es alto; los hombres hablan.
+- mujer | kadın | mujeres, mujeriego | Esa mujer es inteligente; las mujeres trabajan.
+- niño | çocuk | niña, niños, niñas, niñez | El niño juega; las niñas estudian.
+- joven | genç | jóvenes, juventud | Es muy joven; los jóvenes salen hoy.
+- adulto | yetişkin | adulta, adultos, adultez | Ya eres un adulto responsable.
+- anciano | yaşlı | anciana, ancianos, ancianas | Ayudo a los ancianos del barrio.
+- padre | baba | madre (anne), padres (ebeveynler) | Mi padre y mi madre viven juntos.
+- hijo | evlat | hija, hijos, hijas | Tengo un hijo y dos hijas.
+- hermano | kardeş | hermana, hermanos, hermanas | Mi hermano mayor y mi hermana menor.
+- abuelo | dede | abuela (büyükanne), abuelos, abuelas | Mis abuelos tienen ochenta años.
+- nieto | torun | nieta, nietos, nietas | El nieto visita a su abuela.
+- tío | amca, dayı | tía (hala, teyze), tíos, tías | Mi tío vive en Barcelona.
+- primo | kuzen | prima, primos, primas | Mis primos vienen este verano.
+- sobrino | yeğen | sobrina, sobrinos, sobrinas | Mi sobrina es muy simpática.
+- esposo | eş, koca | esposa (karı), esposos | Su esposo trabaja en el banco.
+- novio | sevgili, nişanlı | novia, novios, novias | Ella es mi novia; somos novios.
+- vecino | komşu | vecina, vecinos, vecinas | El vecino de arriba hace ruido.
+- cuerpo | vücut | cuerpos, corporal | Tiene buen cuerpo; cuida tu cuerpo.
+- cabeza | baş, kafa | cabezas, cabezazo | Me duele la cabeza hoy.
+- cara | yüz | caras, caradura | Tienes una cara muy bonita.
+- pelo | saç | pelos, peludo | Tiene el pelo largo y negro.
+- ojo | göz | ojos, ojera, mirada | Tus ojos son verdes; cierra los ojos.
+- oreja | kulak | orejas, oído (iç kulak/duyma) | Tengo frío en las orejas.
+- nariz | burun | narices | Tiene la nariz pequeña.
+- boca | ağız | bocas, bocado | Abre la boca; cierra la boca.
+- diente | diş | dientes, muela (azı dişi) | Me lavo los dientes cada día.
+- lengua | dil | lenguas, lenguaje | Habla tres lenguas; se mordió la lengua.
+- cuello | boyun | cuellos, garganta (boğaz) | Me duele el cuello y la garganta.
+- hombro | omuz | hombros | Me duele el hombro derecho.
+- brazo | kol | brazos, abrazo (sarılma) | Dame un abrazo; tiene brazos fuertes.
+- mano | el | manos, manotazo | Dame la mano; lávate las manos.
+- dedo | parmak | dedos, uña (tırnak) | Tengo cinco dedos en cada mano.
+- pecho | göğüs | pechos, corazón (kalp) | Le late fuerte el corazón en el pecho.
+- espalda | sırt | espaldas | Me duele la espalda de trabajar.
+- estómago | mide | estómagos, barriga (karın) | Tengo el estómago lleno.
+- pierna | bacak | piernas, rodilla (diz) | Tiene las piernas largas.
+- pie | ayak | pies, tobillo (ayak bileği) | Voy a pie; me duelen los pies.
+- piel | cilt, deri | pieles | Tiene la piel muy suave.
+- sangre | kan | sangres, sangrar (kanamak) | Tiene sangre fría; le sale sangre.
+- hueso | kemik | huesos | Se rompió un hueso de la pierna.
+- salud | sağlık | saludable (sağlıklı) | La salud es lo más importante.
+- enfermedad | hastalık | enfermo, enferma, enfermos | Es una enfermedad grave; está enfermo.
+- dolor | ağrı, acı | dolores, doloroso | Siento un dolor fuerte aquí.
+- fiebre | ateş | fiebres | El niño tiene mucha fiebre.
+- medicina | ilaç, tıp | medicinas, médico (doktor) | Toma esta medicina cada ocho horas.
+- hospital | hastane | hospitales, clínica | Está en el hospital desde ayer.
+
+## 4. EV, ESYA, GIYIM, RENKLER (A1-A2)
+- casa | ev | casas, casero, hogar (yuva) | Mi casa es tu casa; volvemos al hogar.
+- piso | daire, kat | pisos, apartamento | Vivo en el tercer piso.
+- edificio | bina | edificios | Es un edificio muy moderno.
+- habitación | oda | habitaciones, cuarto | La habitación tiene dos camas.
+- salón | salon | salones, sala | Estamos viendo la tele en el salón.
+- cocina | mutfak | cocinas, cocinero | La cocina es grande y limpia.
+- baño | banyo | baños, aseo (tuvalet) | ¿Dónde está el baño, por favor?
+- dormitorio | yatak odası | dormitorios | Voy al dormitorio a descansar.
+- jardín | bahçe | jardines, jardinero | Hay flores en el jardín.
+- puerta | kapı | puertas, portero | Abre la puerta; cierra la puerta.
+- ventana | pencere | ventanas | Mira por la ventana.
+- pared | duvar | paredes, muro | La pared es de color blanco.
+- techo | tavan, çatı | techos, tejado | El techo es muy alto.
+- suelo | zemin, yer | suelos | El libro cayó al suelo.
+- escalera | merdiven | escaleras | Sube por la escalera.
+- llave | anahtar | llaves, llavero | Perdí las llaves de casa.
+- luz | ışık, elektrik | luces, apagar/encender | Enciende la luz; no hay luz.
+- mesa | masa | mesas, mesita | Pon los platos en la mesa.
+- silla | sandalye | sillas, sillón (koltuk) | Siéntate en esa silla.
+- sofá | kanepe | sofás | Duermo en el sofá.
+- cama | yatak | camas, sábana (çarşaf) | Voy a la cama; haz la cama.
+- almohada | yastık | almohadas | Necesito una almohada suave.
+- armario | dolap | armarios | La ropa está en el armario.
+- estante | raf | estantes, estantería | Pon los libros en el estante.
+- espejo | ayna | espejos | Se mira en el espejo.
+- reloj | saat | relojes | Miro el reloj; es tarde.
+- lámpara | lamba | lámparas | Enciende la lámpara de noche.
+- cuadro | tablo | cuadros, pintura | Ese cuadro es muy bonito.
+- nevera | buzdolabı | neveras, frigorífico | La leche está en la nevera.
+- horno | fırın | hornos, microondas | El pollo está en el horno.
+- lavadora | çamaşır makinesi | lavadoras | Pon la ropa en la lavadora.
+- televisor | televizyon | televisores, tele | Apaga el televisor.
+- plato | tabak | platos | Lava los platos sucios.
+- vaso | bardak | vasos, copa (kadeh) | Dame un vaso de agua.
+- taza | fincan | tazas | Una taza de café, por favor.
+- botella | şişe | botellas | Una botella de vino tinto.
+- cuchara | kaşık | cucharas, cucharita | Necesito una cuchara para la sopa.
+- tenedor | çatal | tenedores | Come con tenedor y cuchillo.
+- cuchillo | bıçak | cuchillos | Este cuchillo no corta.
+- servilleta | peçete | servilletas | Tráeme una servilleta.
+- ropa | giysi | ropas, vestimenta | Compro ropa nueva hoy.
+- camisa | gömlek | camisas, camiseta (tişört) | Lleva una camisa blanca.
+- pantalón | pantolon | pantalones, vaqueros (kot) | Me gustan tus pantalones.
+- falda | etek | faldas | Lleva una falda corta.
+- vestido | elbise | vestidos | Qué vestido tan bonito llevas.
+- chaqueta | ceket | chaquetas | Ponte la chaqueta, hace frío.
+- abrigo | palto, mont | abrigos | Lleva un abrigo largo.
+- suéter | kazak | suéteres, jersey | Este suéter es muy caliente.
+- zapato | ayakkabı | zapatos, zapatilla (spor ayakkabı) | Me gustan tus zapatos negros.
+- bota | bot, çizme | botas | Lleva botas de cuero.
+- calcetín | çorap | calcetines | Ponte los calcetines.
+- sombrero | şapka | sombreros, gorra (kep) | Lleva un sombrero de sol.
+- gafas | gözlük | gafas de sol | Necesito gafas para leer.
+- bolso | çanta | bolsos, mochila (sırt çantası) | Guarda el móvil en el bolso.
+- blanco | beyaz | blanca, blancos, blancas | La nieve es blanca; camisa blanca.
+- negro | siyah | negra, negros, negras | Un café negro; zapatos negros.
+- gris | gri | grises | El cielo está gris hoy.
+- rojo | kırmızı | roja, rojos, rojas | Un coche rojo; labios rojos.
+- azul | mavi | azules, marino, celeste | El mar azul; ojos azules.
+- verde | yeşil | verdes | El bosque verde; manzanas verdes.
+- amarillo | sarı | amarilla, amarillos, amarillas | El sol amarillo; flores amarillas.
+- naranja | turuncu | naranjas | Una camiseta naranja.
+- rosa | pembe | rosas, rosado | Una flor rosa; bolso rosa.
+- morado | mor | morada, morados, violeta | Un vestido morado.
+- marrón | kahverengi | marrones | Ojos marrones; zapatos marrones.
+
+## 5. YIYECEK, ICECEK, RESTORAN (A1-A2)
+- comida | yemek | comidas | La comida española es deliciosa.
+- bebida | içecek | bebidas | ¿Qué bebida quieres tomar?
+- desayuno | kahvaltı | desayunar (kahvaltı yapmak) | El desayuno es a las ocho.
+- almuerzo | öğle yemeği | almorzar | Vamos a almorzar juntos.
+- cena | akşam yemeği | cenar (akşam yemeği yemek) | ¿Qué hay para la cena?
+- pan | ekmek | panes, panadería (fırın) | Compra pan fresco en la panadería.
+- arroz | pirinç, pilav | arroces, paella | Me gusta el arroz con pollo.
+- carne | et | carnes, carnicería | No como carne; carne de ternera.
+- pollo | tavuk | pollos | Pollo asado con patatas.
+- pescado | balık | pescados, mariscos (deniz ürünleri) | Comemos pescado fresco hoy.
+- huevo | yumurta | huevos, tortilla | Dos huevos fritos, por favor.
+- queso | peynir | quesos | Pan con queso y jamón.
+- leche | süt | leches, lácteos | Café con leche caliente.
+- mantequilla | tereyağı | mantequillas | Tostada con mantequilla y mermelada.
+- aceite | yağ | aceites, oliva (zeytin) | Aceite de oliva virgen.
+- vinagre | sirke | vinagres | Ensalada con aceite y vinagre.
+- sal | tuz | sales, salado (tuzlu) | Pásame la sal, está soso.
+- pimienta | karabiber | pimientas | Un poco de pimienta negra.
+- azúcar | şeker | azúcares, dulce (tatlı) | Café sin azúcar, gracias.
+- miel | bal | mieles | Té con limón y miel.
+- sopa | çorba | sopas, caldo | Sopa caliente para el invierno.
+- ensalada | salata | ensaladas | Una ensalada mixta, por favor.
+- fruta | meyve | frutas, frutería | Como fruta todos los días.
+- verdura | sebze | verduras | Hay que comer muchas verduras.
+- manzana | elma | manzanas | Una manzana roja y dulce.
+- plátano | muz | plátanos, banana | Como un plátano antes de correr.
+- naranja | portakal | naranjas | Zumo de naranja natural.
+- limón | limon | limones | Agua con limón y hielo.
+- fresa | çilek | fresas | Fresas con nata.
+- uva | üzüm | uvas | Uvas blancas y negras.
+- tomate | domates | tomates | Ensalada de tomate y queso.
+- patata | patates | patatas, papa | Patatas fritas con salsa.
+- cebolla | soğan | cebollas | Corta la cebolla fina.
+- ajo | sarımsak | ajos | Pan con ajo y aceite.
+- zanahoria | havuç | zanahorias | Crema de zanahoria.
+- lechuga | marul | lechugas | Lechuga fresca para la ensalada.
+- agua | su | aguas, mineral | Una botella de agua sin gas.
+- café | kahve | cafés, cafetería | Tomamos un café rápido.
+- té | çay | tés, infusión | Un té verde caliente.
+- zumo | meyve suyu | zumos, jugo | Zumo de manzana frío.
+- vino | şarap | vinos, tinto, blanco | Una copa de vino tinto.
+- cerveza | bira | cervezas, caña | Dos cervezas bien frías.
+- postre | tatlı | postres | ¿Qué hay de postre hoy?
+- helado | dondurma | helados, heladería | Un helado de chocolate.
+- pastel | pasta, kek | pasteles, tarta | Pastel de cumpleaños.
+- camarero | garson | camarera, camareros | ¡Camarero, la cuenta por favor!
+- cuenta | hesap | cuentas | Nos trae la cuenta, por favor.
+- menú | menü | menús, carta | ¿Nos deja ver el menú?
+- propina | bahşiş | propinas | Dejamos una buena propina.
+- rico | lezzetli, zengin | rica, ricos, ricas | ¡Qué rica está esta comida!
+- picante | acılı | picantes | Esta salsa es muy picante.
+- caliente | sıcak | calientes | Ten cuidado, el plato está caliente.
+- frío | soğuk | fría, fríos, frías | Hace frío; cerveza fría.
+
+## 6. SEHIR, ULASIM, SEYAHAT, DOGA (A2-B1)
+- ciudad | şehir | ciudades | Madrid es una ciudad increíble.
+- pueblo | kasaba, köy | pueblos | Vivo en un pueblo pequeño.
+- país | ülke | países | ¿De qué país eres?
+- mundo | dünya | mundos, mundial | Viajar por todo el mundo.
+- calle | sokak, cadde | calles, callejón | Cruza la calle con cuidado.
+- avenida | bulvar | avenidas | Vive en la avenida principal.
+- plaza | meydan | plazas | Quedamos en la plaza mayor.
+- parque | park | parques | Paseamos por el parque.
+- puente | köprü | puentes | Cruza el puente sobre el río.
+- esquina | köşe | esquinas | El bar está en la esquina.
+- derecha | sağ | derecho, recto (düz) | Gira a la derecha; sigue recto.
+- izquierda | sol | izquierdo, izquierda | Está a mano izquierda.
+- cerca | yakın | cercano, cercana | El metro está muy cerca de aquí.
+- lejos | uzak | lejano, lejana | Mi casa está lejos del centro.
+- norte | kuzey | sur (güney), este (doğu), oeste (batı) | Viajamos al norte de España.
+- tienda | mağaza | tiendas | Entramos en esa tienda de ropa.
+- supermercado | süpermarket | supermercados | Voy a comprar al supermercado.
+- mercado | pazar | mercados | Fruta fresca en el mercado.
+- farmacia | eczane | farmacias | Compro medicinas en la farmacia.
+- banco | banka | bancos, cajero | Voy al banco a sacar dinero.
+- biblioteca | kütüphane | bibliotecas | Estudio en la biblioteca.
+- museo | müze | museos | Visitamos el museo de arte.
+- iglesia | kilise | iglesias, catedral | La iglesia antigua del pueblo.
+- cine | sinema | cines, película | Vamos al cine esta noche.
+- teatro | tiyatro | teatros, obra | Una obra de teatro muy buena.
+- coche | araba | coches, carro, auto | Conduzco mi coche nuevo.
+- autobús | otobüs | autobuses, bus | Cojo el autobús número diez.
+- tren | tren | trenes, estación | El tren sale a las cinco.
+- metro | metro | metros | Viajo en metro cada día.
+- avión | uçak | aviones, vuelo | El avión aterriza pronto.
+- barco | gemi | barcos | Viajamos en barco a la isla.
+- bicicleta | bisiklet | bicicletas, bici | Voy en bicicleta al parque.
+- estación | istasyon | estaciones | La estación de tren está cerca.
+- parada | durak | paradas | Espero en la parada del bus.
+- aeropuerto | havalimanı | aeropuertos | Llegamos al aeropuerto a tiempo.
+- billete | bilet | billetes, entrada | Compro un billete de ida y vuelta.
+- pasaporte | pasaport | pasaportes | Muestra tu pasaporte aquí.
+- maleta | valiz | maletas, equipaje | Hago la maleta para el viaje.
+- hotel | otel | hoteles, reserva | Tengo una reserva en el hotel.
+- viaje | seyahat | viajes, viajero | ¡Buen viaje, amigo!
+- mapa | harita | mapas | Miramos el mapa de la ciudad.
+- naturaleza | doğa | natural, naturales | Me encanta la naturaleza.
+- sol | güneş | soles, soleado | Hace mucho sol hoy.
+- luna | ay | lunas | La luna llena brilla en el cielo.
+- estrella | yıldız | estrellas | Mira las estrellas esta noche.
+- cielo | gökyüzü | cielos | El cielo está azul y despejado.
+- nube | bulut | nubes, nublado | Hay muchas nubes grises.
+- lluvia | yağmur | lluvias, llover (yağmak) | Me gusta el sonido de la lluvia.
+- nieve | kar | nieves, nevar (kar yağmak) | Hay nieve en las montañas.
+- viento | rüzgar | vientos | Hace mucho viento en la playa.
+- mar | deniz | mares | Nadamos en el mar tranquilo.
+- playa | plaj, sahil | playas | Vamos a la playa este finde.
+- isla | ada | islas | Vivir en una isla tropical.
+- río | nehir | ríos | El río pasa por la ciudad.
+- lago | göl | lagos | Pescamos en el lago.
+- montaña | dağ | montañas | Subimos a la montaña alta.
+- bosque | orman | bosques | Caminamos por el bosque.
+- árbol | ağaç | árboles | Un árbol grande y verde.
+- flor | çiçek | flores | Te regalo estas flores.
+- animal | hayvan | animales | Me gustan mucho los animales.
+- perro | köpek | perra, perros, perras | Paseo a mi perro por la tarde.
+- gato | kedi | gata, gatos, gatas | El gato duerme en el sofá.
+- pájaro | kuş | pájaros, ave | Los pájaros cantan por la mañana.
+- caballo | at | caballos, yegua | Montar a caballo en el campo.
+
+## 7. EGITIM, IS, EKONOMI, TEKNOLOJI (B1-B2)
+- escuela | okul | escuelas, escolar | Los niños van a la escuela.
+- universidad | üniversite | universidades | Estudio derecho en la universidad.
+- profesor | öğretmen | profesora, profesores | El profesor explica la lección.
+- alumno | öğrenci | alumna, alumnos, estudiante | Los alumnos escuchan atentos.
+- clase | ders, sınıf | clases, aula | Tenemos clase de español hoy.
+- examen | sınav | exámenes, aprobar/suspender | Tengo un examen difícil mañana.
+- nota | not | notas | Saqué buena nota en el examen.
+- tarea | ödev, görev | tareas, deberes | Hago la tarea antes de cenar.
+- libro | kitap | libros, librería | Leo un libro interesante.
+- cuaderno | defter | cuadernos | Escribe en tu cuaderno.
+- bolígrafo | tükenmez kalem | bolígrafos, boli | ¿Me prestas un bolígrafo?
+- lápiz | kurşun kalem | lápices | Dibujo con un lápiz.
+- papel | kağıt | papeles | Escribe tu nombre en el papel.
+- palabra | kelime | palabras | No entiendo esa palabra.
+- frase | cümle | frases, oración | Forma una frase correcta.
+- idioma | dil | idiomas, lengua | Hablo tres idiomas extranjeros.
+- diccionario | sözlük | diccionarios | Busca la palabra en el diccionario.
+- trabajo | iş | trabajos, trabajar | Busco un trabajo mejor.
+- empleo | istihdam, iş | empleos, empleado, desempleo | Hay poco empleo este año.
+- empresa | şirket | empresas, empresario | Trabajo en una empresa grande.
+- oficina | ofis | oficinas | Voy a la oficina a las nueve.
+- jefe | patron, şef | jefa, jefes | Mi jefe es muy exigente.
+- compañero | arkadaş (iş/okul) | compañera, compañeros | Mis compañeros son muy majos.
+- cliente | müşteri | clientes, clientela | El cliente siempre tiene razón.
+- reunión | toplantı | reuniones | Tengo una reunión importante ahora.
+- proyecto | proje | proyectos | Trabajamos en un nuevo proyecto.
+- contrato | sözleşme | contratos, contratar | Firmo el contrato mañana.
+- sueldo | maaş | sueldos, salario | Me subieron el sueldo este mes.
+- médico | doktor | médica, médicos | Voy al médico porque estoy mal.
+- enfermero | hemşire | enfermera, enfermeros | La enfermera me cuidó bien.
+- ingeniero | mühendis | ingeniera, ingenieros | Es ingeniero informático.
+- abogado | avukat | abogada, abogados | Habla con tu abogado primero.
+- periodista | gazeteci | periodistas | El periodista escribe la noticia.
+- escritor | yazar | escritora, escritores | Es un escritor muy famoso.
+- artista | sanatçı | artistas | Un artista con mucho talento.
+- policía | polis | policías | Llama a la policía rápido.
+- dinero | para | dineros | No tengo suficiente dinero.
+- moneda | para birimi / bozukluk | monedas | El euro es nuestra moneda.
+- precio | fiyat | precios | ¿Cuál es el precio de esto?
+- tarjeta | kart | tarjetas, crédito, débito | Pago con tarjeta de crédito.
+- efectivo | nakit | efectivos | Solo aceptan pago en efectivo.
+- factura | fatura | facturas | Necesito la factura de la compra.
+- recibo | makbuz, fiş | recibos, ticket | Guarda el recibo por si acaso.
+- impuesto | vergi | impuestos | Pagamos muchos impuestos.
+- deuda | borç | deudas | Pagó todas sus deudas.
+- inversión | yatırım | inversiones, invertir | Es una buena inversión a futuro.
+- negocio | ticaret, iş | negocios | Hacemos negocios juntos.
+- ordenador | bilgisayar | ordenadores, computadora | Trabajo con el ordenador.
+- pantalla | ekran | pantallas | La pantalla del móvil está rota.
+- teclado | klavye | teclados, ratón (fare) | Escribo rápido en el teclado.
+- teléfono | telefon | teléfonos, móvil, celular | Contesta el teléfono, por favor.
+- red | ağ | redes, social | Las redes sociales son útiles.
+- correo | posta, e-posta | correos, electrónico | Te mando un correo hoy.
+- mensaje | mesaj | mensajes | Recibí tu mensaje anoche.
+- archivo | dosya | archivos, carpeta (klasör) | Guarda el archivo en el ordenador.
+- datos | veriler | dato | Analizamos los datos del mes.
+- aplicación | uygulama | aplicaciones, app | Descarga esta aplicación gratis.
+- contraseña | şifre | contraseñas | Olvidé mi contraseña.
+
+## 8. SOYUT KAVRAMLAR, TOPLUM, AKADEMIK VE ILERI FIIL/SIFAT (B2-C1)
+- vida | hayat | vidas, vital | La vida es corta, disfrútala.
+- muerte | ölüm | muertes, mortal | La vida y la muerte.
+- amor | aşk | amores, amoroso | El amor verdadero existe.
+- odio | nefret | odios, odiar | El odio no lleva a nada.
+- paz | barış | paces, pacífico | Queremos vivir en paz.
+- guerra | savaş | guerras, guerrero | La guerra destruye el país.
+- libertad | özgürlük | libertades, libre | Luchamos por nuestra libertad.
+- justicia | adalet | justicias, justo | Pedimos justicia para todos.
+- verdad | gerçek, doğru | verdades, verdadero | Dime toda la verdad.
+- mentira | yalan | mentiras, mentiroso | No soporto las mentiras.
+- realidad | gerçeklik | realidades, real | Acepta la realidad tal como es.
+- sueño | rüya, uyku | sueños, soñar | Cumplí mi gran sueño.
+- idea | fikir | ideas, ideal | Tengo una idea brillante.
+- opinión | görüş | opiniones, opinar | Respeto tu opinión personal.
+- razón | sebep, akıl | razones, razonable | Tienes toda la razón.
+- causa | neden | causas, causar | Buscamos la causa del error.
+- consecuencia | sonuç | consecuencias | Asume las consecuencias.
+- problema | sorun | problemas, problemático | Resolvemos el problema juntos.
+- solución | çözüm | soluciones, solucionar | Encontramos una buena solución.
+- duda | şüphe | dudas, dudar | No tengo ninguna duda.
+- éxito | başarı | éxitos, exitoso | Te deseo mucho éxito.
+- fracaso | başarısızlık | fracasos, fracasar | Aprende de cada fracaso.
+- esfuerzo | çaba | esfuerzos, esforzarse | Vale la pena el esfuerzo.
+- oportunidad | fırsat | oportunidades | Aprovecha esta oportunidad.
+- riesgo | risk | riesgos, arriesgado | Es un riesgo necesario.
+- cambio | değişim | cambios, cambiar | El cambio empieza por ti.
+- desarrollo | gelişim | desarrollos, desarrollar | El desarrollo del país avanza.
+- historia | tarih, hikaye | historias, histórico | Me gusta la historia antigua.
+- cultura | kültür | culturas, cultural | Conocer otra cultura enriquece.
+- sociedad | toplum | sociedades, social | Vivimos en una sociedad moderna.
+- gobierno | hükümet | gobiernos, gobernar | El gobierno aprobó la ley.
+- política | siyaset | políticas, político | No me interesa la política.
+- ley | yasa, kanun | leyes, legal | Todos somos iguales ante la ley.
+- derecho | hak, hukuk | derechos | Tenemos derecho a opinar.
+- deber | görev | deberes | Cumple con tu deber.
+- seguridad | güvenlik | seguridades, seguro | La seguridad es lo primero.
+- peligro | tehlike | peligros, peligroso | Hay peligro de accidente.
+- prueba | kanıt, sınav | pruebas, probar | No hay pruebas contra él.
+- ambiente | çevre, ortam | ambientes, ambiental | Cuidamos el medio ambiente.
+- población | nüfus | poblaciones | La población crece rápido.
+- igualdad | eşitlik | igualdades, igual | Luchamos por la igualdad.
+- acuerdo | anlaşma | acuerdos, acordar | Llegamos a un buen acuerdo.
+- confianza | güven | confianzas, confiar | Tengo plena confianza en ti.
+- respeto | saygı | respetos, respetar | El respeto es fundamental.
+- miedo | korku | miedos, miedoso | No tengas miedo de fallar.
+- esperanza | umut | esperanzas, esperar | Nunca pierdas la esperanza.
+- orgullo | gurur | orgullos, orgulloso | Siento orgullo de ti.
+- culpa | suç, kabahat | culpas, culpable | No es culpa tuya.
+- experiencia | deneyim | experiencias | Tengo mucha experiencia laboral.
+- habilidad | beceri | habilidades, hábil | Tiene gran habilidad social.
+- actitud | tutum | actitudes | Me gusta tu actitud positiva.
+- ventaja | avantaj | ventajas, desventaja | Es una gran ventaja.
+- objetivo | amaç, hedef | objetivos | Logramos nuestro objetivo.
+- lograr | başarmak | logro, logra, logre, logrado | Logramos terminar a tiempo.
+- aceptar | kabul etmek | acepto, acepta, acepte, aceptado | Acepto tu invitación.
+- rechazar | reddetmek | rechazo, rechaza, rechace, rechazado | Rechazó la oferta de trabajo.
+- permitir | izin vermek | permito, permite, permita, permitido | No está permitido fumar aquí.
+- prohibir | yasaklamak | prohíbo, prohíbe, prohíba, prohibido | Prohibido el paso.
+- exigir | talep etmek | exijo, exige, exija, exigido | Exijo una explicación clara.
+- evitar | kaçınmak | evito, evita, evite, evitado | Evita cometer el mismo error.
+- mejorar | iyileştirmek | mejoro, mejora, mejore, mejorado | Tu español mejora cada día.
+- aumentar | artmak, artırmak | aumento, aumenta, aumente, aumentado | Aumentan los precios este año.
+- disminuir | azalmak | disminuyo, disminuye, disminuya | Disminuye el riesgo de error.
+- crear | yaratmak | creo, crea, cree, creado | Creamos algo nuevo juntos.
+- destruir | yok etmek | destruyo, destruye, destruya, destruido | El fuego destruyó el bosque.
+- producir | üretmek | produzco, produce, produzca, producido | España produce buen aceite.
+- mantener | sürdürmek | mantengo, mantiene, mantenga, mantenido | Mantenemos el contacto.
+- ocurrir | meydana gelmek | ocurre, ocurra, ocurrido | ¿Qué ocurrió anoche?
+- depender | bağlı olmak | dependo, depende, dependa, dependido | Todo depende de ti.
+- incluir | dahil etmek | incluyo, incluye, incluya, incluido | El precio incluye desayuno.
+- compartir | paylaşmak | comparto, comparte, comparta, compartido | Compartimos el mismo piso.
+- comparar | karşılaştırmak | comparo, compara, compare, comparado | No compares tu vida con otras.
+- demostrar | kanıtlamak | demuestro, demuestra, demuestre, demostrado | Demuestra lo que vales.
+- confiar | güvenmek | confío, confía, confíe, confiado | Confío plenamente en ti.
+- prometer | söz vermek | prometo, promete, prometa, prometido | Te prometo que iré.
+- apoyar | desteklemek | apoyo, apoya, apoye, apoyado | Te apoyo en tu decisión.
+- defender | savunmak | defiendo, defiende, defienda, defendido | Defiende tus derechos.
+- cuidar | bakmak, korumak | cuido, cuida, cuide, cuidado | Cuídate mucho, amigo.
+- disfrutar | keyif almak | disfruto, disfruta, disfrute, disfrutado | Disfruta del momento.
+- aprovechar | değerlendirmek | aprovecho, aprovecha, aproveche, aprovechado | Aprovecha el buen tiempo.
+- hipótesis | varsayım | hipótesis (tekil/çoğul), hipotético | Planteamos una nueva hipótesis.
+- evidencia | kanıt, bulgu | evidencias, evidente | Las evidencias son claras.
+- enfoque | yaklaşım | enfoques, enfocar | Cambiamos el enfoque del tema.
+- criterio | ölçüt | criterios | Sigue un criterio lógico.
+- fenómeno | olgu | fenómenos | Es un fenómeno social nuevo.
+- perspectiva | bakış açısı | perspectivas | Desde otra perspectiva es fácil.
+- matiz | nüans, ince fark | matices, matizar | Hay un pequeño matiz ahí.
+- coherencia | tutarlılık | coherencias, coherente | Habla con total coherencia.
+- sesgo | yanlılık | sesgos, sesgado | Evita cualquier sesgo personal.
+- consenso | uzlaşı | consensos, consensuar | Llegamos a un consenso general.
+- coyuntura | konjonktür, durum | coyunturas, coyuntural | En la coyuntura actual es difícil.
+- auge | yükseliş, zirve | auges | El turismo está en pleno auge.
+- incertidumbre | belirsizlik | incertidumbres, incierto | Vivimos tiempos de incertidumbre.
+- abordar | ele almak | abordo, aborda, aborde, abordado | Abordamos el problema hoy.
+- fomentar | teşvik etmek | fomento, fomenta, fomente, fomentado | Fomentamos el deporte.
+- impulsar | ivme kazandırmak | impulso, impulsa, impulse, impulsado | Impulsamos nuevas ideas.
+- eludir | kaçınmak, sıyrılmak | eludo, elude, eluda, eludido | No eludas tu responsabilidad.
+- afrontar | yüzleşmek, göğüs germek | afronto, afronta, afronte, afrontado | Afrontamos el reto con valor.
+- discernir | ayırt etmek | discierno, discierne, discierna | Hay que discernir lo importante.
+- imprescindible | vazgeçilmez | imprescindibles, prescindir | El agua es imprescindible.
+- inherente | doğasında olan | inherentes | Es un riesgo inherente.
+- exhaustivo | kapsamlı | exhaustiva, exhaustivos, exhaustivamente | Hicimos un estudio exhaustivo.
+- efímero | geçici | efímera, efímeros | La fama es efímera.
+- sin embargo | bununla birlikte | no obstante, pero | Es difícil; sin embargo, lo haré.
+- por lo tanto | bu nedenle | por ende, así que | Llueve; por lo tanto, me quedo.
+- a pesar de | -e rağmen | aunque | Salimos a pesar de la lluvia.
+- hoy por hoy | bugün itibarıyla | actualmente | Hoy por hoy es la mejor opción.

@@ -7,9 +7,9 @@
     "ast_empty": true
   },
   "curriculum.js": {
-    "mtime": 1796507989.4623897,
-    "seen": 1796508000.3749464,
-    "ast_hash": "bfa4a0c0344054b242495e41bda06d44",
+    "mtime": 1796511003.1543958,
+    "seen": 1796511037.6151724,
+    "ast_hash": "734d5c7ac761328294d20f576f838e60",
     "semantic_hash": ""
   },
   "supabase-schema.sql": {
@@ -89,6 +89,24 @@
     "mtime": 1796507385.014822,
     "seen": 1796508000.3749464,
     "ast_hash": "b2e5103b951ab8878069caf0c7650b95",
+    "semantic_hash": ""
+  },
+  "integrate-veriseti.js": {
+    "mtime": 1796510999.7700136,
+    "seen": 1796511037.6151724,
+    "ast_hash": "2638734c396289ac2c092a6e81ddabda",
+    "semantic_hash": ""
+  },
+  "veri_setleri/i_spanyolca_a0_c1_maksimum_yo_unluklu_k_k_ekim_ve_ba_lam_veri_seti.md": {
+    "mtime": 1796510192.5296712,
+    "seen": 1796511037.6151724,
+    "ast_hash": "4eb731c8f076c74737878c0cb4065372",
+    "semantic_hash": ""
+  },
+  "veri_setleri/sokak_i_spanyolcas_jerga_tan_ma_ve_fl_rt_maksimum_yo_unluklu_veri_seti.md": {
+    "mtime": 1796510198.1111543,
+    "seen": 1796511037.6151724,
+    "ast_hash": "3dfcf309b7b4a05ae2e1bc53a5d125fe",
     "semantic_hash": ""
   }
 }

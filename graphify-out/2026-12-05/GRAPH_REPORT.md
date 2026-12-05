@@ -1,7 +1,7 @@
 # Graph Report - spanih-learn  (2026-12-05)
 
 ## Corpus Check
-- 13 files · ~36,236 words
+- 13 files · ~36,256 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .webmanifest 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 57,217 input · 21,432 output
 
 ## Graph Freshness
-- Built from commit: `b482bc08`
+- Built from commit: `6705009a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

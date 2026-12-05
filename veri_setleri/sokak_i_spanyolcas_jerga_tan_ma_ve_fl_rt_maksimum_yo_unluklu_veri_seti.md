@@ -1,0 +1,128 @@
+# SOKAK ISPANYOLCASI (JERGA), TANISMA VE FLORT VERI SETI (IFADE | TR | KOK/CEKIM | BAGLAM)
+
+## 1. SOKAK AGZI SELAMLAŞMA VE GUNLUK TEPKILER
+- ¿Qué pasa, tío? | Naber dostum / kanka? | tío (e), tía (d), tíos, tías | ¡Eh, qué pasa tío! ¿Cómo va todo?
+- ¿Qué tal andas? | Nasıl gidiyor? | andar (ando, andas, anda) | ¿Qué tal andas últimamente, tía?
+- ¿Qué hay de nuevo? | Ne var ne yok? | haber (hay) | Cuéntame, ¿qué hay de nuevo por tu vida?
+- ¡Hombre! ¿Tú por aquí? | Vay! Sen buralarda mıydın? | hombre (ünlem) | ¡Hombre, cuánto tiempo! ¿Tú por aquí?
+- ¡Qué pasa, máquina! | Naber kral / efsane! | máquina, crack, fiera | ¡Qué pasa, máquina! ¿Listo para hoy?
+- ¿Qué onda? / ¿Qué hubo? | Naber? (Latin Amerika) | onda, haber | ¿Qué onda, güey? ¿Todo chido?
+- ¡Vaya tela! | Hadi ya! / Ne iş ama! | tela | ¿Que perdiste el vuelo? ¡Vaya tela!
+- ¡No me digas! | Yok artık! / Deme ya! | decir (digo, dices, digas) | ¿En serio te dijo eso? ¡No me digas!
+- ¡De puta madre! | Süper! / Efsane! (Argo) | madre | El concierto estuvo de puta madre.
+- ¡Qué guay! | Ne harika! / Çok iyi! | guay (değişmez) | ¡Qué guay tu chaqueta nueva!
+- ¡Qué fuerte! | İnanılmaz! / Şok edici! | fuerte, fuertes | ¿Se casaron ayer? ¡Qué fuerte!
+- ¡Flipante! / ¡Alucinante! | Akıl almaz! / Uçurucu! | flipar (flipo, flipas, flipa) | Lo que vi anoche fue flipante.
+- ¡Venga, vamos! | Hadi gidelim! | venir (venga), ir (vamos) | ¡Venga, vamos que llegamos tarde!
+- ¡Dale! / ¡A tope! | Yapıştır! / Tam gaz! | dar (da + le), tope | ¡Dale duro! Hoy estamos a tope.
+- Me mola mucho. | Çok hoşuma gitti / Bayıldım. | molar (mola, molan, moló) | Esa chica me mola un montón.
+- Estoy de bajón. | Modum düşük / Moralim bozuk. | bajón, subidón (yüksek mod) | Hoy estoy de bajón, no salgo.
+- Me da igual. | Umurumda değil / Fark etmez. | dar (da, dio) | Haz lo que quieras, me da igual.
+- Paso de todo. | Her şeyi boş verdim / Takmıyorum. | pasar (paso, pasas, pasa) | Hoy paso de trabajar, me quedo en casa.
+- ¡Qué palo! / ¡Qué pereza! | Ne üşengeçlik / Off hiç çekilmez! | palo, pereza | ¿Ir hasta allá andando? ¡Qué pereza!
+- Es la hostia / Es la caña. | Müthiş bir şey / Çok iyi. | hostia, caña | Este bar es la caña, siempre hay ambiente.
+- ¡Ni de coña! | Asla! / Şakası bile olamaz! | coña (şaka) | ¿Prestarte mi coche? ¡Ni de coña!
+- Estoy flipando. | Şoktayım / Aklım almıyor. | flipar (estoy flipando) | Estoy flipando con lo que me cuentas.
+- ¡Qué morro tienes! | Ne yüzsüzsün / Ne uyanıksın! | morro | Te comes mi comida sin pedir, ¡qué morro tienes!
+- ¡Cállate ya! | Kes sesini artık! (Şakacı/Ciddi) | callar (cállate, callaos) | ¡Cállate ya, no digas tonterías!
+- No te rayes. | Kafana takma / Kuruntu yapma. | rayarse (me rayo, te rayas) | Tranquilo, no te rayes por eso.
+- Qué pesado eres. | Ne yapışkansın / Ne kafa ütüledin. | pesado (e), pesada (d) | Deja de insistir, qué pesado eres.
+- Me piro / Me largo. | Ben kaçar / Uzuyorum. | pirarse (me piro), largarse | Es muy tarde, me piro a casa.
+- Currar mucho. | Çok çalışmak (Argo iş). | currar (curro, curras), curro (iş) | Hoy me toca currar hasta las diez.
+- No tener ni un duro / estar sin blanca. | Meteliksiz kalmak / Beş parasız olmak. | blanca, pasta (para) | No puedo salir, estoy sin blanca.
+- Tener mucha pasta. | Çok parası olmak. | pasta (argo para) | Ese tío tiene mucha pasta.
+- Ir de marcha / salir de fiesta. | Gece eğlencesine / partiye çıkmak. | marcha, fiesta | Este viernes salimos de marcha.
+- Pillar una borrachera / ir pedo. | Zil zurna sarhoş olmak. | pillar, pedo | Anoche pillamos una buena borrachera.
+- Tener resaca. | Akşamdan kalma olmak. | resaca | Hoy no puedo ni moverme, tengo resaca.
+- ¡Qué vergüenza! | Ne utanç verici! / Ayıp ya! | vergüenza | Me caí delante de todos, ¡qué vergüenza!
+- ¡Ostras! / ¡Joder! / ¡Coño! | Hay aksi! / Vay anasını! (Ünlemler) | ostras (yumuşak), joder (sert) | ¡Joder, se me olvidó el móvil en el bar!
+
+## 2. KAFE, BAR VE MASADAN MASAYA TANISMA (ROMPEHIELOS)
+- Perdona, ¿tienes fuego? | Pardon, ateşin var mı? | perdonar (perdona/perdonad), tener | Perdona, ¿tienes fuego? Se me acabó el mechero.
+- Disculpa, ¿me vigilas un segundo las cosas? | Affedersin, bir saniye eşyalarıma bakar mısın? | disculpar, vigilar (vigilas) | Disculpa, voy al baño, ¿me vigilas un segundo las cosas?
+- Oye, ¿qué es eso que estáis tomando? Tiene buena pinta. | Hey, o içtiğiniz şey ne? Çok güzel görünüyor. | oír (oye/oíd), tomar, pintar | Oye, ¿qué es eso que estáis tomando? Tiene muy buena pinta.
+- Perdonad que os moleste, ¿sois de por aquí? | Rahatsız ettiğim için kusura bakmayın, buralı mısınız? | molestar (moleste), ser (sois) | Perdonad que os moleste, acabamos de llegar, ¿sois de por aquí?
+- ¿Me dais vuestra opinión sobre algo? | Bir konuda fikrinizi alabilir miyim? | dar (dais), opinión | Chicas, ¿me dais vuestra opinión sobre algo rápido?
+- Necesito el punto de vista de una chica. | Bir kızın bakış açısına ihtiyacım var. | necesitar (necesito) | Necesito el punto de vista de una chica para ganar una apuesta.
+- Oye, os veo muy serias, ¿todo bien por esa mesa? | Hey, sizi çok ciddi görüyorum, o masada her şey yolunda mı? | ver (veo), serio (serias) | Oye, os veo muy serias, ¿todo bien por esa mesa o os aburrís?
+- ¿A qué brindamos? | Neye kadeh kaldırıyoruz? | brindar (brindamos) | ¡Eh! ¿A qué brindamos? Que no se diga que no celebramos nada.
+- Hola, me llamo [X], no podía irme sin saludarte. | Selam, adım [X], sana selam vermeden gidemezdim. | llamarse, poder (podía), saludar | Hola, me llamo Ali, te vi antes y no podía irme sin saludarte.
+- ¿Puedo sentarme un rato con vosotras? | Biraz yanınıza oturabilir miyim? | poder (puedo), sentarse (sentarme) | ¿Puedo sentarme un rato con vosotras? Prometo no dar la lata.
+- Oye, ¿nos conocemos de algo? Me suena tu cara. | Hey, bir yerden tanışıyor muyuz? Yüzün tanıdık geliyor. | conocerse (conocemos), sonar (suena) | Oye, ¿nos conocemos de algo? Me suena muchísimo tu cara.
+- ¿Os importa si nos unimos a vuestra mesa? | Masanıza katılırsak sorun olur mu? | importar (importa), unirse (unimos) | Este bar está lleno, ¿os importa si nos unimos a vuestra mesa?
+- ¿Qué recomendáis pedir en este sitio? | Burada ne sipariş etmeyi önerirsiniz? | recomendar (recomendáis), pedir | Es mi primera vez aquí, ¿qué recomendáis pedir en este sitio?
+- Os invito a una ronda si nos contáis un secreto. | Bize bir sır verirseniz size bir tur içki ısmarlarım. | invitar (invito), contar (contáis) | Os invito a una ronda si nos contáis qué hacéis por aquí.
+- Perdona, ¿sabes a qué hora cierra este bar? | Pardon, bu barın saat kaçta kapandığını biliyor musun? | saber (sabes), cerrar (cierra) | Perdona, ¿sabes a qué hora cierra este bar? Es que llegamos tarde.
+- Tenía que venir a decirte que tienes una energía brutal. | Gelip sana müthiş bir enerjin olduğunu söylemem gerekiyordu. | tener (tenía), venir, decir | Perdona que te corte, tenía que venir a decirte que tienes una energía brutal.
+- ¿Eres de Madrid o estás de paso? | Madridli misin yoksa geçerken mi uğradın? | ser (eres), estar (estás) | Dime la verdad, ¿eres de Madrid o estás de paso como yo?
+- ¿Qué hace una chica tan maja sola en esta barra? | Bu kadar tatlı bir kız bu barda tek başına ne yapıyor? | hacer (hace), majo (maja) | Oye, ¿qué hace una chica tan maja sola en esta barra?
+- Mi amigo dice que no me atrevo a venir a saludarte. | Arkadaşım gelip sana selam vermeye cesaret edemeyeceğimi söyledi. | decir (dice), atreverse (atrevo) | Mi amigo dice que no me atrevo a venir a saludarte, así que aquí estoy.
+- ¿Tienes un minuto? Prometo que no vendo nada. | Bir dakikan var mı? Söz veriyorum bir şey satmıyorum. | tener (tienes), prometer, vender | Hola, ¿tienes un minuto? Prometo que no vendo nada, solo quería conocerte.
+
+## 3. FLORT, ILTIFAT VE ETKILEME CUMLERI (LIGAR Y PIROPOS)
+- Tienes una sonrisa preciosa. | Çok güzel bir gülüşün var. | tener (tienes), sonrisa | Me encanta cuando te ríes, tienes una sonrisa preciosa.
+- Me encantan tus ojos. | Gözlerine bayıldım. | encantar (me encanta / me encantan) | No puedo dejar de mirarte, me encantan tus ojos.
+- Qué guapa estás hoy. | Bugün ne kadar güzelsin. | estar (estás), guapo (guapa) | ¡Madre mía, qué guapa estás hoy con ese vestido!
+- Me caes súper bien, tienes muy buen rollo. | Sana kanım çok ısındı, harika bir enerjin var. | caer bien (me caes), rollo | Hablar contigo es fácil, me caes súper bien y tienes muy buen rollo.
+- ¿Sabes que tienes un estilo increíble? | İnanılmaz bir tarzın olduğunu biliyor musun? | saber (sabes), tener (tienes) | Me fijé en ti nada más entrar, ¿sabes que tienes un estilo increíble?
+- Me has dejado sin palabras. | Beni nutkum tutulmuş halde bıraktın. | dejar (has dejado) | Eres tan guapa que me has dejado sin palabras.
+- Contigo se pasa el tiempo volando. | Seninle zaman su gibi geçiyor. | pasar (pasa), volar (volando) | Ya son las tres, contigo se pasa el tiempo volando.
+- Eres un encanto. | Çok tatlısın / Büyüleyicisin. | ser (eres), encanto | Gracias por ayudarme, de verdad que eres un encanto.
+- ¿Siempre eres así de simpática o hoy tengo suerte? | Her zaman böyle sıcakkanlı mısın yoksa bugün benim şansım mı? | ser (eres), tener (tengo) | Dime, ¿siempre eres así de simpática o hoy tengo suerte?
+- Me gustas mucho, ¿lo sabías? | Senden çok hoşlanıyorum, biliyor muydun? | gustar (me gustas), saber (sabías) | No quiero dar más rodeos, me gustas mucho, ¿lo sabías?
+- Eres peligrosamente atractiva. | Tehlikeli derecede çekicisin. | ser (eres), atractivo (atractiva) | Ten cuidado, porque eres peligrosamente atractiva.
+- Me vuelve loco tu forma de hablar. | Konuşma tarzın beni deli ediyor. | volver loco (me vuelve) | No sé qué tienes, pero me vuelve loco tu forma de hablar.
+- Tienes una mirada que mata. | Öldürücü bir bakışın var. | tener (tienes), mirada, matar | Cuando me miras así, tienes una mirada que mata.
+- Eres lo mejor que me ha pasado hoy. | Bugün başıma gelen en güzel şeysin. | ser (eres), pasar (ha pasado) | Tenía un día horrible, pero eres lo mejor que me ha pasado hoy.
+- ¿Crees en el amor a primera vista o vuelvo a pasar? | İlk görüşte aşka inanır mısın yoksa tekrar önünden geçeyim mi? | creer (crees), volver (vuelvo) | Perdona, ¿crees en el amor a primera vista o vuelvo a pasar?
+- Me encanta tu sentido del humor. | Mizah anlayışına bayıldım. | encantar (me encanta) | Me haces reír mucho, me encanta tu sentido del humor.
+- Qué bien hueles. | Ne kadar güzel kokuyorsun. | oler (huelo, hueles, huele) | Acércate un poco, qué bien hueles.
+- Eres única / Eres diferente a todas. | Eşsizsin / Diğerlerinden farklısın. | ser (eres), único (única) | No conozco a nadie como tú, eres diferente a todas.
+- Me gustaría conocerte mucho más. | Seni çok daha yakından tanımak isterim. | gustar (gustaría), conocer | Se me hace corto este rato, me gustaría conocerte mucho más.
+- No puedo quitarme tu sonrisa de la cabeza. | Gülüşünü aklımdan çıkaramıyorum. | poder (puedo), quitar | Desde que te vi no puedo quitarme tu sonrisa de la cabeza.
+
+## 4. ILETISIM BILGISI ISTEME VE BULUSMA TEKLIFI (QUEDAR)
+- Oye, ¿tienes Instagram? Pásamelo y seguimos hablando. | Hey, Instagram'ın var mı? Ver de konuşmaya devam edelim. | tener (tienes), pasar (pásamelo), seguir | Me tengo que ir ya, pero oye, ¿tienes Instagram? Pásamelo y seguimos hablando.
+- Dame tu número y te escribo luego. | Numaranı ver, sana daha sonra yazarım. | dar (dame), escribir (escribo) | Apunta mi móvil o dame tu número y te escribo luego.
+- ¿Te apetece tomar algo otro día? | Başka bir gün bir şeyler içmek ister misin? | apetecer (te apetece), tomar | Me ha encantado charlar contigo, ¿te apetece tomar algo otro día?
+- ¿Qué planes tienes para este finde? | Bu hafta sonu için ne planların var? | tener (tienes), finde (hafta sonu) | Oye, ¿qué planes tienes para este finde? Podríamos hacer algo.
+- Te invito a una copa / un café. | Sana bir kadeh içki / bir kahve ısmarlayayım. | invitar (invito) | Déjame que te invite a una copa antes de irnos.
+- ¿Quedamos mañana por la tarde? | Yarın öğleden sonra buluşalım mı? | quedar (quedamos) | ¿Estás libre mañana? ¿Quedamos mañana por la tarde por el centro?
+- Escríbeme cuando llegues a casa, ¿vale? | Eve vardığında bana yaz, tamam mı? | escribir (escríbeme), llegar (llegues) | Ten cuidado al volver y escríbeme cuando llegues a casa, ¿vale?
+- Ha sido un placer conocerte, nos vemos pronto. | Seni tanımak çok keyifliydi, yakında görüşürüz. | ser (ha sido), verse (nos vemos) | Ha sido un placer conocerte, nos vemos pronto seguro.
+- ¿Cuándo nos volvemos a ver? | Tekrar ne zaman görüşüyoruz? | volver (volvemos), ver | No quiero esperar mucho, ¿cuándo nos volvemos a ver?
+- Pásame tu WhatsApp y quedamos esta semana. | WhatsApp'ını ver de bu hafta buluşalım. | pasar (pásame), quedar (quedamos) | Pásame tu WhatsApp y quedamos esta semana sin falta.
+- ¿Te llevo a casa en coche? | Seni arabayla eve bırakayım mı? | llevar (llevo) | Es tarde y hace frío, ¿te llevo a casa en coche?
+- Avísame si te apetece salir hoy. | Bugün dışarı çıkmak istersen bana haber ver. | avisar (avísame), apetecer | No tengo planes hoy, avísame si te apetece salir.
+
+## 5. SOKAK DILI ARGO SOZLUGU VE KOK/CEKIMLERI
+- ligar | flört etmek, tavlamak | ligo, ligas, liga, ligamos, ligan / ligue (flört edilen kişi) | Salimos a ligar esta noche; ella es mi nuevo ligue.
+- tío / tía | adam, herif / kız, hatun / kanka | tío, tía, tíos, tías | Esa tía es muy guapa; dime la verdad, tío.
+- majo / maja | tatlı, cana yakın, hoş | majo, maja, majos, majas | Tus amigas son súper majas.
+- buenorro / buenorra | çok çekici, taş gibi (argo) | buenorro, buenorra, buenorros, buenorras | Mira ese chico, está buenorro.
+- rollo | enerji, hava, durum, ilişki | buen rollo, mal rollo, enrollarse (takılmak) | Hay muy buen rollo entre nosotros; se enrollaron en la fiesta.
+- dar calabazas | reddetmek, yüz vermemek | doy, das, da, dio calabazas | Le pedí salir pero me dio calabazas.
+- tirar los tejos | yürümek, kur yapmak | tiro, tiras, tira los tejos | Lleva toda la noche tirándole los tejos a tu amiga.
+- entrar (a alguien) | açılmak, yürümek | entro, entras, entra, entró | Me gustó mucho y decidí entrarle en la barra.
+- hacerse el duro / la dura | zor oynamak, naz yapmak | me hago, te haces, se hace | No te hagas la dura, sé que quieres venir.
+- quedar | buluşmak, sözleşmek | quedo, quedas, queda, quedamos, quedado | Hemos quedado a las nueve en la plaza.
+- caña / copa | küçük fıçı bira / kadeh içki | cañas, copas, ir de cañas | Vamos a tomar unas cañas después del trabajo.
+- garito / antro | bar, gece kulübü, mekan (argo) | garitos, antros | Conozco un garito muy bueno por aquí.
+- estar pillado / pillada | fena tutulmak, aşık olmak | estoy pillado, está pillada | Está súper pillado por ella desde el verano.
+- poner los cuernos | aldatmak (ilişkide) | pongo, pones, pone, puso los cuernos | Se enteró de que le ponía los cuernos.
+- cortar (con alguien) | ayrılmak (sevgiliden) | corto, cortas, corta, cortaron | Cortaron hace dos semanas después de discutir.
+- ser un crack / máquina | çok başarılı, harika biri olmak | crack, máquina | Eres un crack hablando español.
+- flipar | şaşırmak, bayılmak, uçmak | flipo, flipas, flipa, flipando | Vas a flipar cuando veas el sitio.
+- molar | hoşuna gitmek, havalı olmak | molo, molas, mola, molan | ¡Cómo mola tu coche!
+- currar | çalışmak | curro, curras, curra, currando | Mañana me toca currar todo el día.
+- pasta | para (argo) | pasta, pastón (çok büyük para) | Ese reloj cuesta un pastón.
+- chaval / chavala | genç, delikanlı / genç kız | chaval, chavala, chavales, chavalas | ¡Venga chavales, vamos a pedir!
+- guiri | yabancı turist (özellikle Kuzey Avrupalı) | guiri, guiris | Ese bar está siempre lleno de guiris.
+- botellón | sokakta/parkta toplanıp içki içme | botellón, hacer botellón | Los jóvenes hacen botellón los viernes.
+- resaca | akşamdan kalmalık | resaca, resacoso | Tengo una resaca terrible hoy.
+- estar sin blanca | parasız kalmak | estar sin blanca | No puedo ir al cine, estoy sin blanca.
+- tener morro | yüzsüz / uyanık olmak | tener morro, morro | ¡Qué morro tienes, siempre llegas tarde!
+- dar la lata / ser un coñazo | kafa ütülemek, sıkıcı olmak | dar la lata, coñazo | No des más la lata y vámonos.
+- ¡Qué fuerte! | İnanılmaz! / Vay canına! | fuerte | ¡Qué fuerte lo que pasó ayer!
+- ni idea | hiç fikrim yok | idea | ¿Dónde está Juan? Ni idea, tío.
+- por si acaso | ne olur ne olmaz diye | acaso | Lleva chaqueta por si acaso refresca.
