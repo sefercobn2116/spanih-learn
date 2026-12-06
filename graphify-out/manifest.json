@@ -1,15 +1,14 @@
 {
   "app.css": {
-    "mtime": 1796489244.124694,
-    "seen": 1796504849.0747046,
-    "ast_hash": "1dbcf9325088eefcd7f7a03eb286cddc",
-    "semantic_hash": "1dbcf9325088eefcd7f7a03eb286cddc",
-    "ast_empty": true
+    "mtime": 1796518031.4049509,
+    "seen": 1796518032.8072329,
+    "ast_hash": "631877a686ee43f4a5a1858f9ed19dec",
+    "semantic_hash": ""
   },
   "curriculum.js": {
-    "mtime": 1796513033.9267561,
-    "seen": 1796513687.00677,
-    "ast_hash": "d6e6e291d7d7b835a5240ecd43eb63c5",
+    "mtime": 1796518327.5093138,
+    "seen": 1796518329.3507605,
+    "ast_hash": "fd2a0622dc50e25271bb740f0025c3b8",
     "semantic_hash": ""
   },
   "supabase-schema.sql": {
@@ -44,9 +43,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796515708.0291853,
-    "seen": 1796517387.5595036,
-    "ast_hash": "08d2c429d086ac2ff68fa65f2d3ad074",
+    "mtime": 1796518745.5743296,
+    "seen": 1796518746.9367757,
+    "ast_hash": "1383c63d97d1c3365a22c1cc2ae39a7c",
     "semantic_hash": ""
   },
   "pwa-icon.svg": {

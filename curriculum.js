@@ -5205,6 +5205,80 @@ window.SPANISH_CURRICULUM = (function () {
       exEs: "Lleva chaqueta por si acaso refresca.", exTr: '', exEn: '',
       keywords: ["acaso"],
     },
+    {
+      id: 'c1_1', level: 'C1', topic: 'ds1_soyut',
+      es: 'sostenibilidad', tr: 'sürdürülebilirlik', en: 'sustainability',
+      exEs: 'La sostenibilidad urbana es un desafío clave del siglo XXI.', exTr: 'Kentsel sürdürülebilirlik 21. yüzyılın temel zorluklarından biridir.', exEn: 'Urban sustainability is a key challenge of the 21st century.',
+      keywords: ['sostenibilidad', 'urbana', 'desafío'],
+      tipTr: 'C1 seviyesinde akademik kelimeleri cümle içinde öğren.',
+      tipEn: 'At C1 level, learn academic words within sentences.'
+    },
+    {
+      id: 'c1_2', level: 'C1', topic: 'ds1_soyut',
+      es: 'No cabe duda de que', tr: 'Şüphesiz ki', en: 'There is no doubt that',
+      exEs: 'No cabe duda de que el cambio climático afecta a todos.', exTr: 'Şüphesiz ki iklim değişikliği herkesi etkiler.', exEn: 'There is no doubt that climate change affects everyone.',
+      keywords: ['cabe', 'duda', 'cambio', 'climático']
+    },
+    {
+      id: 'c1_3', level: 'C1', topic: 'ds1_soyut',
+      es: 'A pesar de', tr: 'Rağmen / karşın', en: 'Despite / In spite of',
+      exEs: 'A pesar de las dificultades, terminamos el proyecto.', exTr: 'Zorluklara karşın projeyi bitirdik.', exEn: 'Despite the difficulties, we finished the project.',
+      keywords: ['pesar', 'dificultades', 'terminamos']
+    },
+    {
+      id: 'c1_4', level: 'C1', topic: 'work',
+      es: 'asesoramiento legal', tr: 'hukuki danışmanlık', en: 'legal advice',
+      exEs: 'Necesito asesoramiento legal antes de firmar el contrato.', exTr: 'Sözleşmeyi imzalamadan önce hukuki danışmanlık almalıyım.', exEn: 'I need legal advice before signing the contract.',
+      keywords: ['asesoramiento', 'legal', 'contrato', 'firmar']
+    },
+    {
+      id: 'c1_5', level: 'C1', topic: 'opinions',
+      es: 'Desde mi punto de vista', tr: 'Benim açımdan / bence', en: 'From my point of view',
+      exEs: 'Desde mi punto de vista, deberíamos invertir en energías renovables.', exTr: 'Bence yenilenebilir enerjiye yatırım yapmalıyız.', exEn: 'From my point of view, we should invest in renewable energy.',
+      keywords: ['punto', 'vista', 'invertir', 'energías']
+    },
+    {
+      id: 'c1_6', level: 'C1', topic: 'fluency',
+      es: 'Sin embargo', tr: 'Buna rağmen / ancak', en: 'Nevertheless / However',
+      exEs: 'El presupuesto es bajo; sin embargo, la calidad es excelente.', exTr: 'Bütçe düşük; ancak kalite mükemmel.', exEn: 'The budget is low; however, the quality is excellent.',
+      keywords: ['presupuesto', 'calidad', 'excelente']
+    },
+    {
+      id: 'c1_7', level: 'C1', topic: 'idioms',
+      es: 'Vale la pena', tr: 'Değerlidir', en: 'It is worth it',
+      exEs: 'Vale la pena estudiar español todos los días.', exTr: 'Her gün İspanyolca çalışmaya değer.', exEn: 'It is worth studying Spanish every day.',
+      keywords: ['vale', 'pena', 'estudiar', 'días']
+    },
+    {
+      id: 'c1_8', level: 'C1', topic: 'ds1_soyut',
+      es: 'desempeño', tr: 'performans', en: 'performance',
+      exEs: 'El desempeño del equipo mejoró este trimestre.', exTr: 'Ekip performansı bu çeyrekte iyileşti.', exEn: "The team's performance improved this quarter.",
+      keywords: ['desempeño', 'equipo', 'mejoró']
+    },
+    {
+      id: 'c1_9', level: 'C1', topic: 'work',
+      es: 'plantear una propuesta', tr: 'bir teklif sunmak', en: 'to propose a proposal',
+      exEs: 'Voy a plantear una propuesta en la reunión de mañana.', exTr: 'Yarınki toplantıda bir teklif sunacağım.', exEn: 'I am going to present a proposal at the meeting tomorrow.',
+      keywords: ['plantear', 'propuesta', 'reunión']
+    },
+    {
+      id: 'c1_10', level: 'C1', topic: 'opinions',
+      es: 'Estoy totalmente de acuerdo', tr: 'Tamamen katılıyorum', en: 'I totally agree',
+      exEs: 'Estoy totalmente de acuerdo con tu análisis de la situación.', exTr: 'Durum hakkında analizinle tamamen katılıyorum.', exEn: 'I totally agree with your analysis of the situation.',
+      keywords: ['totalmente', 'acuerdo', 'análisis']
+    },
+    {
+      id: 'c1_11', level: 'C1', topic: 'fluency',
+      es: 'A medida que', tr: '... edükçe / ne kadar çok...', en: 'As / The more... the more',
+      exEs: 'A medida que practicas, hablas con más fluidez.', exTr: 'Pratik yaptıkça daha akıcı konuşursun.', exEn: 'As you practice, you speak more fluently.',
+      keywords: ['medida', 'practicas', 'fluidez']
+    },
+    {
+      id: 'c1_12', level: 'C1', topic: 'ds1_soyut',
+      es: 'análisis más profundo', tr: 'daha derin analiz', en: 'deeper analysis',
+      exEs: 'Este problema requiere un análisis más profundo antes de decidir.', exTr: 'Bu sorun karar vermeden önce daha derin bir analiz gerektiriyor.', exEn: 'This problem requires a deeper analysis before deciding.',
+      keywords: ['análisis', 'problema', 'requiere', 'decidir']
+    },
   ];
 
   // 20 Single-Turn Speaking Scenes (A0 -> B2)
@@ -5806,6 +5880,22 @@ window.SPANISH_CURRICULUM = (function () {
         { tr: '"Buna rağmen seyahat ediyoruz" de', en: 'Say "Nevertheless, we are travelling"', es: 'Sin embargo, viajamos', kw: ['sin embargo', 'viajamos'] },
         { tr: '"Sana güveniyorum, beni kandırma" de', en: 'Say "I trust you, do not deceive me"', es: 'Confío en ti, no me engañes', kw: ['confío', 'engañes'] },
         { tr: '"Zamanım olsaydı daha çok seyahat ederdim" de', en: 'Say "If I had time I would travel more"', es: 'Si tuviera tiempo viajaría más', kw: ['tuviera', 'tiempo', 'viajaría'] }
+      ]
+    },
+    C1: {
+      written: [
+        { tr: 'Sürdürülebilirlik konulu sunumumu yapmak istiyorum.', en: 'I would like to present my paper on urban sustainability.', es: 'Me gustaría presentar mi ponencia sobre sostenibilidad urbana.', accept: ['me gustaria presentar mi ponencia sobre sostenibilidad urbana', 'quiero presentar mi ponencia sobre sostenibilidad urbana'] },
+        { tr: 'Bu sözleşme hakkında hukuki danışmanlık almak istiyorum.', en: 'I need legal advice on this contract.', es: 'Necesito asesoramiento legal sobre este contrato.', accept: ['necesito asesoramiento legal sobre este contrato', 'necesito consejo legal sobre este contrato'] },
+        { tr: 'Şüphesiz ki durumun daha derin bir analiz gerekiyor.', en: 'There is no doubt that the situation requires a deeper analysis.', es: 'No cabe duda de que la situación requiere un análisis más profundo.', accept: ['no cabe duda de que la situacion requiere un analisis mas profundo'] },
+        { tr: 'Konunun karmaşıklığı göz önüne alındığında bir uzmanla danışmak tavsiye edilir.', en: 'Given the complexity of the matter, it is advisable to consult an expert.', es: 'Dada la complejidad del asunto, es recomendable consultar a un experto.', accept: ['dada la complejidad del asunto es recomendable consultar a un experto'] },
+        { tr: 'Zorluklara karşın ekipe sonuna kadar motivasyonunu korudu.', en: 'Despite the difficulties, the team kept motivation until the end.', es: 'A pesar de las dificultades, el equipo mantuvo la motivación hasta el final.', accept: ['a pesar de las dificultades el equipo mantuvo la motivacion hasta el final'] },
+        { tr: 'Akıcılık kazanmak için hata yapmaya değer.', en: 'It is worth making mistakes to gain fluency.', es: 'Vale la pena cometer errores para ganar soltura.', accept: ['vale la pena cometer errores para ganar soltura'] }
+      ],
+      voice: [
+        { tr: '"Me gustaría presentar mi ponencia sobre sostenibilidad urbana" de', en: 'Say "I would like to present my paper on urban sustainability"', es: 'Me gustaría presentar mi ponencia sobre sostenibilidad urbana.', kw: ['gustaría', 'presentar', 'ponencia', 'sostenibilidad'] },
+        { tr: '"Necesito asesoramiento legal sobre este contrato" de', en: 'Say "I need legal advice on this contract"', es: 'Necesito asesoramiento legal sobre este contrato.', kw: ['necesito', 'asesoramiento', 'legal', 'contrato'] },
+        { tr: '"No cabe duda de que la situación requiere un análisis más profundo" de', en: 'Say "There is no doubt that the situation requires a deeper analysis"', es: 'No cabe duda de que la situación requiere un análisis más profundo.', kw: ['cabe', 'duda', 'situación', 'análisis'] },
+        { tr: '"A pesar de las dificultades, el equipo mantuvo la motivación hasta el final" de', en: 'Say "Despite the difficulties, the team kept motivation until the end"', es: 'A pesar de las dificultades, el equipo mantuvo la motivación hasta el final.', kw: ['pesar', 'dificultades', 'equipo', 'motivación'] }
       ]
     }
   };

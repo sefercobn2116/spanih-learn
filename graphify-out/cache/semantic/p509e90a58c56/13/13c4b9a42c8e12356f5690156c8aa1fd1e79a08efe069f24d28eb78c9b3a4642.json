@@ -1,1 +1,0 @@
-{"nodes": [{"id": "index_pwa_icon", "label": "pwa-icon.svg", "file_type": "image", "source_file": "pwa-icon.svg", "source_location": null, "source_url": null, "author": null, "contributor": null, "rationale": "PWA app icon SVG referenced from index.html.", "metadata": {"graphify_reference_stub": false}, "_origin": "semantic"}], "edges": [], "hyperedges": []}

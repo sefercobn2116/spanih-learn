@@ -224,6 +224,7 @@
       min-height: 255px;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
+      will-change: transform;
     }
     .card-inner.flipped { transform: rotateY(180deg); }
     .card-face {
@@ -428,9 +429,22 @@
     /* --- Mobile improvements (iOS zoom, safe area, touch targets) --- */
     @media (max-width: 640px) {
       body { padding-top: env(safe-area-inset-top, 0); }
+      /* Fixed background repaints on every scroll; cheaper on mobile */
+      body { background-attachment: scroll; }
       input, select, textarea { font-size: 16px !important; } /* iOS odaklanma zoomunu engelle */
       .seg-btn { padding: 0.62rem 0.8rem; min-height: 46px; font-size: 0.8rem; }
-      /* iOS ses/konuşma butonları için ≥44px dokunma hedefi */
+
+      /* Lighter backdrop-filter on mobile: less compositor/paint work while scrolling */
+      .glass { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      .app-header { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+      .tab-bar { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      .modal-backdrop { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+      /* Primary actions: ≥48px touch target on mobile */
+      #languageOverlay .language-choice { min-height: 48px; padding: 0.95rem 1rem !important; }
+      #cardRatingGrid button { min-height: 48px; padding: 0.9rem 0.5rem !important; font-size: 0.85rem !important; }
+
+      /* ≥44px touch targets for remaining interactive buttons on mobile */
       #logicMicBtn, #logicSpeakBtn,
       #examVMicBtn, #examVCheckBtn, #examWListenBtn,
       #quizMicBtn, #quizSpeakTargetBtn,
@@ -439,12 +453,28 @@
       #reviewListenBtn, #reviewSentenceMicBtn,
       #coachSpeakBtn, #coachDueBtn, #coachPronBtn,
       #settingsBtn, #changeLanguageBtn, #accountBtn,
-      #speechRateSelect, #coachOpenRoadmapBtn {
+      #speechRateSelect, #coachOpenRoadmapBtn,
+      #roadmapBtn, #roadmapCloseBtn, #settingsCloseBtn,
+      #roleplayListenPartnerBtn, #roleplayListenTargetBtn,
+      #deleteCustomCardBtn, #customCardCloseBtn,
+      #shadowPlaySlowBtn, #shadowPlayNormBtn,
+      #restartExamBtn, #reviewRestartBtn, #examWSubmitBtn,
+      #examResultsRestartBtn, #customCardSaveBtn,
+      #podcastList button, #podcastList a {
         min-height: 46px;
         min-width: 44px;
       }
+      /* Icon-only / text-only buttons need explicit padding to reach ≥44px */
       #logicMicBtn, #logicSpeakBtn { padding: 0.5rem 0.85rem !important; }
       #settingsBtn, #changeLanguageBtn, #accountBtn { padding: 0.5rem 0.75rem !important; }
+      #roadmapCloseBtn, #settingsCloseBtn, #customCardCloseBtn { padding: 0.6rem 0.9rem !important; }
+      #verbButtons > button, #subjectButtons > button,
+      #tenseButtons > button, #logicLevelBar > button {
+        min-height: 46px; padding: 0.72rem 0.6rem !important;
+      }
+      button.flex-shrink-0, #pronunciationGrid button {
+        min-height: 46px; min-width: 46px; padding: 0.6rem !important;
+      }
     }
 
   </style>
@@ -927,7 +957,21 @@
         <div class="glass rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 id="examTitle" class="text-base font-extrabold txt-main">A0 Final Sınavı</h2>
+              <div class="exam-stepper" id="examStepper" role="tablist" aria-label="Sınav fazları">
+                <div class="exam-step active" id="examStepMCQ" role="tab" aria-selected="true">
+                  <span class="step-num">1</span><span class="step-label">Çoktan Seçmeli</span><span class="exam-step-connector" aria-hidden="true"></span>
+                </div>
+                <div class="exam-step" id="examStepWritten" role="tab" aria-selected="false">
+                  <span class="step-num">2</span><span class="step-label">Yazılı</span><span class="exam-step-connector" aria-hidden="true"></span>
+                </div>
+                <div class="exam-step" id="examStepVoice" role="tab" aria-selected="false">
+                  <span class="step-num">3</span><span class="step-label">Sesli</span><span class="exam-step-connector" aria-hidden="true"></span>
+                </div>
+                <div class="exam-step" id="examStepResults" role="tab" aria-selected="false">
+                  <span class="step-num">4</span><span class="step-label">Sonuç</span>
+                </div>
+              </div>
+              <h2 id="examTitle" class="text-base font-extrabold txt-main mt-2">A0 Final Sınavı</h2>
               <p id="examSubtitle" class="text-xs txt-muted"></p>
               <p id="examPhaseText" class="text-xs txt-muted font-semibold"></p>
             </div>
@@ -993,26 +1037,26 @@
         <!-- SONUÇ -->
         <div id="examResultsPanel" class="glass rounded-2xl p-4 space-y-3 hidden">
           <h3 id="examResultsHeading" class="text-base font-extrabold txt-main">Sınav Sonuçları</h3>
-          <div class="grid grid-cols-3 gap-3 text-sm">
-            <div class="p-3 rounded-xl surface-soft">
-              <p id="examResultMCLabel" class="text-xs txt-muted uppercase">Çoktan Seçmeli</p>
-              <p id="examResultMCQ" class="text-lg font-bold">%0</p>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="exam-result-score">
+              <p id="examResultMCLabel" class="score-label">Çoktan Seçmeli</p>
+              <p id="examResultMCQ" class="score-number">%0</p>
             </div>
-            <div class="p-3 rounded-xl surface-soft">
-              <p id="examResultWLabel" class="text-xs txt-muted uppercase">Yazılı</p>
-              <p id="examResultW" class="text-lg font-bold">%0</p>
+            <div class="exam-result-score">
+              <p id="examResultWLabel" class="score-label">Yazılı</p>
+              <p id="examResultW" class="score-number">%0</p>
             </div>
-            <div class="p-3 rounded-xl surface-soft">
-              <p id="examResultVLabel" class="text-xs txt-muted uppercase">Sesli</p>
-              <p id="examResultV" class="text-lg font-bold">%0</p>
+            <div class="exam-result-score">
+              <p id="examResultVLabel" class="score-label">Sesli</p>
+              <p id="examResultV" class="score-number">%0</p>
             </div>
           </div>
-          <div class="p-4 rounded-xl surface-soft mb-2">
-            <p id="examResultTotalLabel" class="text-xs txt-muted uppercase">Genel Ortalama (3 Sınav)</p>
-            <p id="examResultTotal" class="text-xl font-extrabold txt-main">%0</p>
+          <div class="exam-result-score">
+            <p id="examResultTotalLabel" class="score-label">Genel Ortalama (3 Sınav)</p>
+            <p id="examResultTotal" class="score-number">%0</p>
           </div>
           <p id="examResultPass" class="text-sm font-bold text-center"></p>
-          <div id="examResultBanner" class="hidden rounded-2xl p-4 fb-ok text-center space-y-2">
+          <div id="examResultBanner" class="hidden exam-pass-banner rounded-2xl p-4 text-center space-y-2">
             <p id="examUnlockHeading" class="text-lg font-extrabold">🔓 Seviye Geçildi!</p>
             <p id="examUnlockText" class="text-xs font-semibold"></p>
           </div>
@@ -1345,6 +1389,7 @@
         examMCQTitle: '🔢 Çoktan Seçmeli', examWTitle: '✍️ Yazılı', examVTitle: '🎙️ Sesli',
         examMCQSection: 'Faz 1: Çoktan Seçmeli',
         examWSection: 'Faz 2: Yazılı Sınav', examVSection: 'Faz 3: Sesli Sınav',
+        examStepMCQ: 'Çoktan Seçmeli', examStepWritten: 'Yazılı', examStepVoice: 'Sesli', examStepResults: 'Sonuç',
         examWPh: 'Tam İspanyolca karşılığını yaz...',
         examWSubmit: 'Onayla',
         examVMic: '🎙️ Konuş', examVPh: 'Veya klavye 🎙️ diktesi ile söyle...',
@@ -1443,6 +1488,7 @@
         examMCQTitle: '🔢 Multiple Choice', examWTitle: '✍️ Written', examVTitle: '🎙️ Speaking',
         examMCQSection: 'Part 1: Multiple Choice',
         examWSection: 'Part 2: Written Exam', examVSection: 'Part 3: Speaking Exam',
+        examStepMCQ: 'Multiple Choice', examStepWritten: 'Written', examStepVoice: 'Speaking', examStepResults: 'Results',
         examWPh: 'Write the full Spanish translation...',
         examWSubmit: 'Confirm',
         examVMic: '🎙️ Speak', examVPh: 'Or use 🎙️ dictation on your keyboard...',
@@ -1567,6 +1613,10 @@
         ['#examMCQSectionTitle', 'examMCQSection'],
         ['#examWSectionTitle', 'examWSection'],
         ['#examVSectionTitle', 'examVSection'],
+        ['#examStepMCQ .step-label', 'examStepMCQ'],
+        ['#examStepWritten .step-label', 'examStepWritten'],
+        ['#examStepVoice .step-label', 'examStepVoice'],
+        ['#examStepResults .step-label', 'examStepResults'],
         ['#examWSubmitBtn', 'examWSubmit'],
         ['#examVMicBtn', 'examVMic'],
         ['#examVCheckBtn', 'checkBtn'],
@@ -2848,8 +2898,15 @@
 
       // ----- Written: up to 100 (translate / fill-in-the-blank / incomplete) -----
       const wCount = Math.min(100, cards.length);
+      const staticW = (EXAMS[curLvl] && EXAMS[curLvl].written || []).map((q, i) => ({
+        id: `exam_w_${curLvl}_${i}`,
+        prompt: q.tr,
+        target: q.es,
+        type: 'static',
+        accept: q.accept || []
+      }));
       const wCards = shuffle([...cards]).slice(0, wCount);
-      const wPool = wCards.map((c, i) => {
+      const wGenerated = wCards.map((c, i) => {
         const type = i % 3 === 0 ? 'fillblank' : i % 3 === 1 ? 'incomplete' : 'translate';
         const words = c.es.split(/\s+/).filter(Boolean);
         let prompt, target;
@@ -2867,15 +2924,23 @@
         }
         return { id: c.id, prompt, target, type };
       });
+      const wPool = [...staticW, ...wGenerated].slice(0, wCount);
 
       // ----- Voice: up to 100 (speak the Spanish sentence aloud) -----
       const vCount = Math.min(100, cards.length);
+      const staticV = (EXAMS[curLvl] && EXAMS[curLvl].voice || []).map((q, i) => ({
+        id: `exam_v_${curLvl}_${i}`,
+        es: q.es,
+        kw: q.kw || [],
+        tr: q.tr, en: q.en
+      }));
       const vCards = shuffle([...cards]).slice(0, vCount);
-      const vPool = vCards.map(c => ({
+      const vGenerated = vCards.map(c => ({
         id: c.id, es: c.es,
         kw: (c.keywords || []).slice(0, 6),
         tr: c.tr, en: c.en
       }));
+      const vPool = [...staticV, ...vGenerated].slice(0, vCount);
 
       shuffle(mcqPool);
       shuffle(wPool);
@@ -2966,6 +3031,14 @@
       document.getElementById('examResultW').textContent = `%${wAvg}`;
       document.getElementById('examResultV').textContent = `%${vAvg}`;
       document.getElementById('examResultTotal').textContent = `%${totalAvg}`;
+      document.getElementById('examResultMCQ').classList.toggle('pass', mcqAvg >= 85);
+      document.getElementById('examResultMCQ').classList.toggle('fail', mcqAvg < 85);
+      document.getElementById('examResultW').classList.toggle('pass', wAvg >= 85);
+      document.getElementById('examResultW').classList.toggle('fail', wAvg < 85);
+      document.getElementById('examResultV').classList.toggle('pass', vAvg >= 85);
+      document.getElementById('examResultV').classList.toggle('fail', vAvg < 85);
+      document.getElementById('examResultTotal').classList.toggle('pass', totalAvg >= 85);
+      document.getElementById('examResultTotal').classList.toggle('fail', totalAvg < 85);
 
       const passMsg = passed
         ? (isEn() ? `🎉 Passed! General average %${totalAvg} ≥ 85 — next level unlocked.` : `🎉 Geçti! Genel ortalama %${totalAvg} ≥ 85 — sonraki seviye açıldı.`)
@@ -3004,6 +3077,26 @@
       renderExam();
     }
 
+    function updateExamStepper(phase) {
+      const steps = ['mcq', 'written', 'voice', 'results'];
+      const els = {
+        mcq: document.getElementById('examStepMCQ'),
+        written: document.getElementById('examStepWritten'),
+        voice: document.getElementById('examStepVoice'),
+        results: document.getElementById('examStepResults')
+      };
+      steps.forEach((p, i) => {
+        const el = els[p];
+        if (!el) return;
+        const isActive = p === phase;
+        const isDone = p !== phase && i < steps.indexOf(phase);
+        el.classList.toggle('active', isActive);
+        el.classList.toggle('done', isDone);
+        el.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        el.tabIndex = isActive ? 0 : -1;
+      });
+    }
+
     function renderExam() {
       const curLvl = LEVELS[state.unlockedIdx];
       const nextLvl = LEVELS[state.unlockedIdx + 1];
@@ -3038,6 +3131,8 @@
           : phase === 'voice'
             ? (isEn() ? 'Part 3: Speaking Exam' : 'Faz 3: Sesli Sınav')
             : (isEn() ? 'Results' : 'Sonuçlar');
+
+      updateExamStepper(phase);
 
       const mcqTotal = state.examMCQPool.length;
       const wTotal = state.examWPool.length;
@@ -3884,7 +3979,8 @@
       fb.classList.remove('hidden');
       const userNorm = normalizeText(document.getElementById('examWInput').value);
       const targetNorm = normalizeText(item.target);
-      const passed = userNorm && userNorm === targetNorm;
+      const acceptNorms = (item.accept || []).map(a => normalizeText(a));
+      const passed = userNorm && (userNorm === targetNorm || acceptNorms.includes(userNorm));
       if (passed) {
         state.examWCorrect += 1;
         fb.className = 'rounded-xl p-3 text-xs font-semibold fb-ok';
