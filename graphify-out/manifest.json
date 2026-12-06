@@ -44,9 +44,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796515149.166546,
-    "seen": 1796515205.341582,
-    "ast_hash": "ad696f36ed9a08fa678de403f0823dd3",
+    "mtime": 1796515708.0291853,
+    "seen": 1796517387.5595036,
+    "ast_hash": "08d2c429d086ac2ff68fa65f2d3ad074",
     "semantic_hash": ""
   },
   "pwa-icon.svg": {
@@ -125,6 +125,12 @@
     "mtime": 1796512572.23954,
     "seen": 1796513687.00677,
     "ast_hash": "d06cb2f94d3918cc014adb25dd3f8bec",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796517364.4368148,
+    "seen": 1796517387.5595036,
+    "ast_hash": "4ecc63aa9f230ce532bf50f949128629",
     "semantic_hash": ""
   }
 }

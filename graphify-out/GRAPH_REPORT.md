@@ -1,17 +1,17 @@
 # Graph Report - spanih-learn  (2026-12-06)
 
 ## Corpus Check
-- 19 files · ~73,424 words
+- 20 files · ~75,187 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .webmanifest 1)
 
 ## Summary
-- 188 nodes · 191 edges · 25 communities (14 shown, 11 thin omitted)
+- 198 nodes · 200 edges · 26 communities (15 shown, 11 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 57,217 input · 21,432 output
 
 ## Graph Freshness
-- Built from commit: `eddb0766`
+- Built from commit: `2aff95f3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,18 +34,19 @@
 - integrate-veriseti.js
 - ISPANYOLCA A0-C1 VERI SETI (KOK | TR | CEKIM/DONUSUM | BAGLAM)
 - SOKAK ISPANYOLCASI (JERGA), TANISMA VE FLORT VERI SETI (IFADE | TR | KOK/CEKIM | BAGLAM)
+- CLAUDE.md — Español B2 Spanish Learning PWA
 
 ## God Nodes (most connected - your core abstractions)
 1. `renderAll()` - 13 edges
 2. `PWA Speaking, Scenes/Shadowing, Exam, Logic & Review Implementation Plan` - 11 edges
-3. `ISPANYOLCA A0-C1 VERI SETI (KOK | TR | CEKIM/DONUSUM | BAGLAM)` - 9 edges
-4. `Español B2 App` - 8 edges
-5. `saveState()` - 8 edges
-6. `Tasarım — Konuşma, Sahne/Gölgeleme, Sınav, Mantık ve Tekrar iyileştirmeleri` - 7 edges
+3. `CLAUDE.md — Español B2 Spanish Learning PWA` - 9 edges
+4. `ISPANYOLCA A0-C1 VERI SETI (KOK | TR | CEKIM/DONUSUM | BAGLAM)` - 9 edges
+5. `Español B2 App` - 8 edges
+6. `saveState()` - 8 edges
 7. `steps` - 7 edges
-8. `rateCurrentCard()` - 7 edges
+8. `Tasarım — Konuşma, Sahne/Gölgeleme, Sınav, Mantık ve Tekrar iyileştirmeleri` - 7 edges
 9. `checkReviewSentence()` - 7 edges
-10. `renderCoachAndHeader()` - 7 edges
+10. `rateCurrentCard()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `spanish-app-builder` --references--> `graphify-architect`  [EXTRACTED]
@@ -60,7 +61,7 @@
 - **SRS Engine** — index_rate_current_card, index_is_card_due, index_get_card_state, index_get_filtered_cards, index_compute_streak, index_get_current_day_number, index_log_daily_action [EXTRACTED 0.90]
 - **Architect-Builder workflow** — claude_agents_graphify_architect_graphify_architect, claude_agents_spanish_app_builder_spanish_app_builder [INFERRED 0.75]
 
-## Communities (25 total, 11 thin omitted)
+## Communities (26 total, 11 thin omitted)
 
 ### Community 0 - "deploy-pages.yml"
 Cohesion: 0.15
@@ -118,22 +119,26 @@ Nodes (9): 1. ZAMIRLER, EDATLAR, BAGLACLAR (A0-A1), 2. TEMEL FIILLER VE CEKIMLER
 Cohesion: 0.29
 Nodes (6): 1. SOKAK AGZI SELAMLAŞMA VE GUNLUK TEPKILER, 2. KAFE, BAR VE MASADAN MASAYA TANISMA (ROMPEHIELOS), 3. FLORT, ILTIFAT VE ETKILEME CUMLERI (LIGAR Y PIROPOS), 4. ILETISIM BILGISI ISTEME VE BULUSMA TEKLIFI (QUEDAR), 5. SOKAK DILI ARGO SOZLUGU VE KOK/CEKIMLERI, SOKAK ISPANYOLCASI (JERGA), TANISMA VE FLORT VERI SETI (IFADE | TR | KOK/CEKIM | BAGLAM)
 
+### Community 25 - "CLAUDE.md — Español B2 Spanish Learning PWA"
+Cohesion: 0.20
+Nodes (9): Claude Code Configuration, CLAUDE.md — Español B2 Spanish Learning PWA, Development Commands, Key Files, Memory, Project, Supabase (Optional Cloud Sync), Tech Stack (+1 more)
+
 ## Knowledge Gaps
 - **14 isolated node(s):** `graphify-architect`, `spanish-app-builder`, `App State (state)`, `Spanish Curriculum (C / window.SPANISH_CURRICULUM)`, `./curriculum.js` (+9 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 134 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 143 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `renderAll()` connect `renderAll` to `saveState`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **What connects `graphify-architect`, `spanish-app-builder`, `App State (state)` to the rest of the system?**
   _14 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Why does `loadProgressForUser()` connect `renderAll` to `saveState`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Should `renderAll` be split into smaller, more focused modules?**
   _Cohesion score 0.09956709956709957 - nodes in this community are weakly interconnected._
 - **Should `saveState` be split into smaller, more focused modules?**
