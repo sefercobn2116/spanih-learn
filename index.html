@@ -2912,7 +2912,11 @@
           [...opts.children].forEach(b => { b.disabled = true; });
           state.examMCQIdx += 1;
           saveState();
-          setTimeout(() => advanceExamPhase(), 700);
+          if (state.examMCQIdx >= state.examMCQPool.length) {
+            setTimeout(() => advanceExamPhase(), 700);
+          } else {
+            setTimeout(() => renderExam(), 700);
+          }
         });
         opts.appendChild(btn);
       });
@@ -3896,7 +3900,11 @@
       state.examWPoolIdx += 1;
       saveState();
       renderCoachAndHeader();
-      setTimeout(() => advanceExamPhase(), 700);
+      if (state.examWPoolIdx >= state.examWPool.length) {
+        setTimeout(() => advanceExamPhase(), 700);
+      } else {
+        setTimeout(() => renderExam(), 700);
+      }
     });
     document.getElementById('examVMicBtn').addEventListener('click', () => {
       const item = state.examVPool && state.examVPool[state.examVPoolIdx];
@@ -3935,7 +3943,11 @@
       state.examVPoolIdx += 1;
       saveState();
       renderCoachAndHeader();
-      setTimeout(() => advanceExamPhase(), 700);
+      if (state.examVPoolIdx >= state.examVPool.length) {
+        setTimeout(() => advanceExamPhase(), 700);
+      } else {
+        setTimeout(() => renderExam(), 700);
+      }
     });
 
     // Logic Studio Listeners
