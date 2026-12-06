@@ -37,15 +37,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796518904.973907,
-    "seen": 1796518906.4521348,
-    "ast_hash": "4028989f9c1f7a3ee608c4d8991d5b7d",
+    "mtime": 1796520575.629025,
+    "seen": 1796520579.4597838,
+    "ast_hash": "e57bd3b468c553336ab7f35478975773",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796520507.8472757,
-    "seen": 1796520509.4841597,
-    "ast_hash": "d085d78a3d7bc2d89ca196182498df2f",
+    "mtime": 1796570560.0995128,
+    "seen": 1796570562.799277,
+    "ast_hash": "819db2f73b25d19be66945f2f7df60f3",
     "semantic_hash": ""
   },
   "pwa-icon.svg": {
@@ -138,10 +138,10 @@
     "ast_hash": "ccb857d691c6c2ff6d8c8803c7dfb203",
     "semantic_hash": ""
   },
-  "C\uf03aUserssefercDocumentsGitHubspanih-learnespanol-mockup.html": {
-    "mtime": 1796519558.6090324,
-    "seen": 1796519620.8653946,
-    "ast_hash": "369f3460da1fb1f974f90702fbec4dae",
+  "docs/superpowers/specs/2026-12-06-typing-trainer-hybrid-design.md": {
+    "mtime": 1796573190.401757,
+    "seen": 1796573194.0200071,
+    "ast_hash": "395624dd9baba173c1e179d1a88f5ffe",
     "semantic_hash": ""
   }
 }

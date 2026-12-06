@@ -137,5 +137,17 @@
     "seen": 1796519108.336437,
     "ast_hash": "ccb857d691c6c2ff6d8c8803c7dfb203",
     "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-06-typing-trainer-hybrid-design.md": {
+    "mtime": 1796573190.401757,
+    "seen": 1796573194.0200071,
+    "ast_hash": "395624dd9baba173c1e179d1a88f5ffe",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-06-typing-trainer-hybrid-plan.md": {
+    "mtime": 1796573263.218678,
+    "seen": 1796573264.696703,
+    "ast_hash": "feb223550cbbf1fe811bbe030ab05912",
+    "semantic_hash": ""
   }
 }

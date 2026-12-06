@@ -9,7 +9,7 @@
   "7": "ISPANYOLCA A0-C1 VERI SETI (KOK | TR | CEKIM/DONUSUM | BAGLAM)",
   "8": "Tasarım — Konuşma, Sahne/Gölgeleme, Sınav, Mantık ve Tekrar iyileştirmeleri",
   "9": "SOKAK ISPANYOLCASI (JERGA), TANISMA VE FLORT VERI SETI (IFADE | TR | KOK/CEKIM | BAGLAM)",
-  "10": "deploy",
+  "10": "Review Focus",
   "11": "qa-verifier/SKILL.md",
   "12": "spanish-app-dev/SKILL.md",
   "13": "sw.js",
@@ -17,5 +17,6 @@
   "15": "GEMINI.md",
   "16": "graphify-architect.md",
   "17": "spanish-app-builder.md",
-  "18": "supabase-config.example.js"
+  "18": "supabase-config.example.js",
+  "19": "Design: Espanol B2 — Yazma Antrenmanı + Hibrit Backend (Linux + Cloudflare Tunnel)"
 }

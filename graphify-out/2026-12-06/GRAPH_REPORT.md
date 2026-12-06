@@ -1,17 +1,17 @@
 # Graph Report - spanih-learn  (2026-12-06)
 
 ## Corpus Check
-- 21 files · ~78,842 words
+- 22 files · ~79,341 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .webmanifest 1)
 
 ## Summary
-- 146 nodes · 130 edges · 19 communities (14 shown, 5 thin omitted)
+- 155 nodes · 138 edges · 20 communities (15 shown, 5 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 57,217 input · 21,432 output
 
 ## Graph Freshness
-- Built from commit: `dc2af86a`
+- Built from commit: `1c4e014c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,18 +32,19 @@
 - sw.js
 - superdesign/SKILL.md
 - GEMINI.md
+- Design: Espanol B2 — Yazma Antrenmanı + Hibrit Backend (Linux + Cloudflare Tunnel)
 
 ## God Nodes (most connected - your core abstractions)
 1. `PWA Speaking, Scenes/Shadowing, Exam, Logic & Review Implementation Plan` - 11 edges
 2. `CLAUDE.md — Español B2 Spanish Learning PWA` - 9 edges
 3. `ISPANYOLCA A0-C1 VERI SETI (KOK | TR | CEKIM/DONUSUM | BAGLAM)` - 9 edges
-4. `steps` - 7 edges
-5. `Tasarım — Konuşma, Sahne/Gölgeleme, Sınav, Mantık ve Tekrar iyileştirmeleri` - 7 edges
-6. `Español B2` - 6 edges
-7. `SOKAK ISPANYOLCASI (JERGA), TANISMA VE FLORT VERI SETI (IFADE | TR | KOK/CEKIM | BAGLAM)` - 6 edges
-8. `permissions` - 4 edges
-9. `deploy` - 4 edges
-10. `with` - 4 edges
+4. `Design: Espanol B2 — Yazma Antrenmanı + Hibrit Backend (Linux + Cloudflare Tunnel)` - 7 edges
+5. `steps` - 7 edges
+6. `Español B2` - 7 edges
+7. `Tasarım — Konuşma, Sahne/Gölgeleme, Sınav, Mantık ve Tekrar iyileştirmeleri` - 7 edges
+8. `SOKAK ISPANYOLCASI (JERGA), TANISMA VE FLORT VERI SETI (IFADE | TR | KOK/CEKIM | BAGLAM)` - 6 edges
+9. `permissions` - 4 edges
+10. `deploy` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -51,7 +52,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (19 total, 5 thin omitted)
+## Communities (20 total, 5 thin omitted)
 
 ### Community 0 - "integrate-veriseti.js"
 Cohesion: 0.10
@@ -70,8 +71,8 @@ Cohesion: 0.17
 Nodes (12): steps, SUPABASE_ANON_KEY, SUPABASE_URL, env, id, name, run, uses (+4 more)
 
 ### Community 4 - "Español B2"
-Cohesion: 0.18
-Nodes (8): Data and privacy, Español B2, Publish on GitHub Pages, Set up private progress sync, Sınav Sistemi / Exam System, Use on iPhone, Yerel Geliştirme / Local Development, public.user_progress
+Cohesion: 0.17
+Nodes (9): 3D Immersive Design, Data and privacy, Español B2, Publish on GitHub Pages, Set up private progress sync, Sınav Sistemi / Exam System, Use on iPhone, Yerel Geliştirme / Local Development (+1 more)
 
 ### Community 5 - "plan-check.js"
 Cohesion: 0.18
@@ -109,6 +110,10 @@ Nodes (4): Checklist, Gerekli eklentiler / ortam, Ne zaman çağrılır, Çalı�
 Cohesion: 0.50
 Nodes (3): Core scenarios (what this skill handles), How it works, Superdesign CLI
 
+### Community 19 - "Design: Espanol B2 — Yazma Antrenmanı + Hibrit Backend (Linux + Cloudflare Tunnel)"
+Cohesion: 0.25
+Nodes (7): Approaches (değerlendirildi), Constraints, Decisions (builder calls), Design: Espanol B2 — Yazma Antrenmanı + Hibrit Backend (Linux + Cloudflare Tunnel), Intent / Why, What's left to the builder (bu oturumda), What's left to you (kullanıcı, Linux tarafı)
+
 ## Knowledge Gaps
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -116,10 +121,10 @@ Nodes (3): Core scenarios (what this skill handles), How it works, Superdesign C
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `deploy` connect `deploy` to `steps`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Should `integrate-veriseti.js` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Why does `steps` connect `steps` to `deploy`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Why does `jobs` connect `deploy` to `deploy-pages.yml`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
