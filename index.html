@@ -928,53 +928,95 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <h2 id="examTitle" class="text-base font-extrabold txt-main">A0 Final Sınavı</h2>
-              <p id="examSubtitle" class="text-xs txt-muted">A1 kilidini açmak için Yazılı ve Sesli testleri %100 geçmelisin.</p>
+              <p id="examSubtitle" class="text-xs txt-muted"></p>
+              <p id="examPhaseText" class="text-xs txt-muted font-semibold"></p>
             </div>
             <button id="restartExamBtn" type="button" class="px-3 py-1.5 rounded-xl btn-ghost text-xs font-bold">Sıfırla</button>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl surface-soft text-xs">
-              <p id="examWrittenBoxTitle" class="font-bold txt-main">✍️ Yazılı Test</p>
-              <p id="examWrittenStatusText" class="txt-amber font-bold mt-0.5">0 / 6 Tamamlandı</p>
+          <div class="grid grid-cols-3 gap-2 text-xs mb-1">
+            <div class="p-2 rounded-xl surface-soft">
+              <p id="examMCQBoxTitle" class="font-bold txt-main">🔢 Çoktan Seçmeli</p>
+              <p id="examMCQStatusText" class="txt-amber font-bold mt-0.5">– / –</p>
             </div>
-            <div class="p-2.5 rounded-xl surface-soft text-xs">
-              <p id="examVoiceBoxTitle" class="font-bold txt-main">🎙️ Sesli Test</p>
-              <p id="examVoiceStatusText" class="txt-amber font-bold mt-0.5">0 / 4 Tamamlandı</p>
+            <div class="p-2 rounded-xl surface-soft">
+              <p id="examWBoxTitle" class="font-bold txt-main">✍️ Yazılı</p>
+              <p id="examWStatusText" class="txt-amber font-bold mt-0.5">– / –</p>
+            </div>
+            <div class="p-2 rounded-xl surface-soft">
+              <p id="examVBoxTitle" class="font-bold txt-main">🎙️ Sesli</p>
+              <p id="examVStatusText" class="txt-amber font-bold mt-0.5">– / –</p>
             </div>
           </div>
         </div>
 
-        <div id="examWrittenPanel" class="glass rounded-2xl p-4 space-y-3">
+        <!-- FAZ 1: Çoktan Seçmeli -->
+        <div id="examMCQPanel" class="glass rounded-2xl p-4 space-y-3 hidden">
           <div class="flex items-center justify-between">
-            <span id="examWSectionTitle" class="text-xs font-bold uppercase txt-accent">Bölüm 1: Yazılı Sınav</span>
-            <span id="examWIndex" class="text-xs txt-muted font-semibold">Soru 1 / 6</span>
+            <span id="examMCQSectionTitle" class="text-xs font-bold uppercase txt-accent">Faz 1: Çoktan Seçmeli</span>
+            <span id="examMCQIndex" class="text-xs txt-muted font-semibold">Soru 1 / 50</span>
+          </div>
+          <p id="examMCQPrompt" class="text-base font-bold txt-main"></p>
+          <div id="examMCQOptions" class="grid grid-cols-2 gap-2"></div>
+          <div id="examMCQFeedback" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
+        </div>
+
+        <!-- FAZ 2: Yazılı -->
+        <div id="examWrittenPanel" class="glass rounded-2xl p-4 space-y-3 hidden">
+          <div class="flex items-center justify-between">
+            <span id="examWSectionTitle" class="text-xs font-bold uppercase txt-accent">Faz 2: Yazılı Sınav</span>
+            <span id="examWIndex" class="text-xs txt-muted font-semibold">Soru 1 / 100</span>
           </div>
           <p id="examWPrompt" class="text-base font-bold txt-main"></p>
           <input id="examWInput" type="text" placeholder="Tam İspanyolca karşılığını yaz..." class="field-input w-full px-3 py-2.5 rounded-xl text-sm" />
           <div class="flex gap-2">
-            <button id="examWSubmitBtn" type="button" class="flex-1 py-2.5 rounded-xl btn-primary text-sm font-bold">Yazılı Cevabı Onayla</button>
+            <button id="examWSubmitBtn" type="button" class="flex-1 py-2.5 rounded-xl btn-primary text-sm font-bold">Onayla</button>
             <button id="examWListenBtn" type="button" class="px-3.5 py-2.5 rounded-xl btn-ghost text-sm font-bold" title="Telaffuzu dinle">🔊</button>
           </div>
           <div id="examWFeedback" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
         </div>
 
-        <div id="examVoicePanel" class="glass rounded-2xl p-4 space-y-3">
+        <!-- FAZ 3: Sesli -->
+        <div id="examVoicePanel" class="glass rounded-2xl p-4 space-y-3 hidden">
           <div class="flex items-center justify-between">
-            <span id="examVSectionTitle" class="text-xs font-bold uppercase txt-rose">Bölüm 2: Sesli Sınav</span>
-            <span id="examVIndex" class="text-xs txt-muted font-semibold">Cümle 1 / 4</span>
+            <span id="examVSectionTitle" class="text-xs font-bold uppercase txt-rose">Faz 3: Sesli Sınav</span>
+            <span id="examVIndex" class="text-xs txt-muted font-semibold">Cümle 1 / 100</span>
           </div>
           <p id="examVPrompt" class="text-sm font-bold txt-main"></p>
           <div class="flex items-center gap-2">
             <button id="examVMicBtn" type="button" class="px-4 py-2.5 rounded-xl btn-rose text-xs font-bold">🎙️ Konuş</button>
             <input id="examVInput" type="text" placeholder="Veya klavye 🎙️ diktesi ile söyle..." class="field-input flex-1 px-3 py-2.5 rounded-xl text-sm" />
-            <button id="examVCheckBtn" type="button" class="px-3.5 py-2.5 rounded-xl btn-emerald text-xs font-bold">Kontrol Et</button>
+            <button id="examVCheckBtn" type="button" class="px-3.5 py-2.5 rounded-xl btn-emerald text-xs font-bold">Onayla</button>
           </div>
-          <div id="examVFeedback" class="hidden rounded-xl p-3 text-xs space-y-1.5"></div>
+          <div id="examVFeedback" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
         </div>
 
-        <div id="examUnlockBanner" class="hidden rounded-2xl p-4 fb-ok text-center space-y-2">
-          <p id="examUnlockHeading" class="text-lg font-extrabold">🔓 Tebrikler! Yeni Seviye Açıldı!</p>
-          <p id="examUnlockText" class="text-xs font-semibold"></p>
+        <!-- SONUÇ -->
+        <div id="examResultsPanel" class="glass rounded-2xl p-4 space-y-3 hidden">
+          <h3 id="examResultsHeading" class="text-base font-extrabold txt-main">Sınav Sonuçları</h3>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div class="p-3 rounded-xl surface-soft">
+              <p id="examResultMCLabel" class="text-xs txt-muted uppercase">Çoktan Seçmeli</p>
+              <p id="examResultMCQ" class="text-lg font-bold">%0</p>
+            </div>
+            <div class="p-3 rounded-xl surface-soft">
+              <p id="examResultWLabel" class="text-xs txt-muted uppercase">Yazılı</p>
+              <p id="examResultW" class="text-lg font-bold">%0</p>
+            </div>
+            <div class="p-3 rounded-xl surface-soft">
+              <p id="examResultVLabel" class="text-xs txt-muted uppercase">Sesli</p>
+              <p id="examResultV" class="text-lg font-bold">%0</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl surface-soft mb-2">
+            <p id="examResultTotalLabel" class="text-xs txt-muted uppercase">Genel Ortalama (3 Sınav)</p>
+            <p id="examResultTotal" class="text-xl font-extrabold txt-main">%0</p>
+          </div>
+          <p id="examResultPass" class="text-sm font-bold text-center"></p>
+          <div id="examResultBanner" class="hidden rounded-2xl p-4 fb-ok text-center space-y-2">
+            <p id="examUnlockHeading" class="text-lg font-extrabold">🔓 Seviye Geçildi!</p>
+            <p id="examUnlockText" class="text-xs font-semibold"></p>
+          </div>
+          <button id="examResultsRestartBtn" type="button" class="w-full py-2.5 rounded-xl btn-primary text-sm font-bold">Yeniden Dene</button>
         </div>
       </section>
 
@@ -1167,12 +1209,18 @@
       activeTab: 'cards',
       reviewStep: 0,
       reviewWordKey: null,
-      examWPassed: 0,
-      examVPassed: 0,
+      // Fazlı sınav: çoktan seçmeli -> yazili -> sesli -> sonuc
+      examPhase: null,
+      examMCQPool: null,
+      examMCQIdx: 0,
+      examMCQCorrect: 0,
       examWPool: null,
       examVPool: null,
       examWPoolIdx: 0,
       examVPoolIdx: 0,
+      examWCorrect: 0,
+      examVCorrect: 0,
+      examResults: null,
       examBuiltForLvl: null,
       listenedPodcasts: [],
       reviewedWords: [],
@@ -1264,7 +1312,7 @@
         checkBtn: 'Kontrol Et',
         rateHard: 'Zorlandım ↺', rateSkip: 'Sonraki →',
         deckStats: 'Seviye İlerlemesi',
-        goExamCta: '🏆 Seviyeyi Bitirdin mi? Yazılı + Sesli Final Sınavına Gir →',
+        goExamCta: '🏆 Seviyeyi Bitirdin mi? 3-Bölümlü Final Sınavına Gir →',
         reviewKicker: 'Günlük çalışma', reviewTitle: 'Kelime tekrarı',
         reviewIntro: 'Açık seviyelerdeki kelimeleri tekrar et. Önce yaz, sonra kendi cümlende kullan.',
         reviewCountLbl: 'kelime',
@@ -1294,12 +1342,17 @@
         shadowMicPrompt: 'Dinledikten sonra hemen tekrarla',
         shadowPh: 'Söylediğin metin burada görünür...',
         restartExamBtn: 'Sıfırla',
-        examWrittenTitle: '✍️ Yazılı Test', examVoiceTitle: '🎙️ Sesli Test',
-        examWSection: 'Bölüm 1: Yazılı Sınav', examVSection: 'Bölüm 2: Sesli Sınav',
+        examMCQTitle: '🔢 Çoktan Seçmeli', examWTitle: '✍️ Yazılı', examVTitle: '🎙️ Sesli',
+        examMCQSection: 'Faz 1: Çoktan Seçmeli',
+        examWSection: 'Faz 2: Yazılı Sınav', examVSection: 'Faz 3: Sesli Sınav',
         examWPh: 'Tam İspanyolca karşılığını yaz...',
-        examWSubmit: 'Yazılı Cevabı Onayla',
+        examWSubmit: 'Onayla',
         examVMic: '🎙️ Konuş', examVPh: 'Veya klavye 🎙️ diktesi ile söyle...',
-        examUnlockTitle: '🔓 Tebrikler! Yeni Seviye Açıldı!',
+        examUnlockTitle: '🔓 Seviye Geçildi!',
+        examResultsHeading: 'Sınav Sonuçları',
+        examResultMCQ: 'Çoktan Seçmeli', examResultW: 'Yazılı', examResultV: 'Sesli',
+        examResultTotal: 'Genel Ortalama (3 Sınav)',
+        examResultsRestartBtn: 'Yeniden Dene',
         logicModeBuilder: '⚡ Fiil & Zaman', logicModeGuides: '⚖️ Ser / Estar', logicModePron: '🔤 Telaffuz',
         logicHeading: 'Kural Mantığı Motoru',
         logicSub: 'Fiil, özne, zaman ve kipi seç; cümlenin mantığını görüp sesli söyle.',
@@ -1357,7 +1410,7 @@
         checkBtn: 'Check',
         rateHard: 'Hard ↺', rateSkip: 'Next →',
         deckStats: 'Level Mastery',
-        goExamCta: '🏆 Ready to finish this level? Take the written + speaking final →',
+        goExamCta: '🏆 Ready to finish this level? Take the 3-part final exam →',
         reviewKicker: 'Daily practice', reviewTitle: 'Word review',
         reviewIntro: 'Review every word in your unlocked levels. Write it, then use it in your own sentence.',
         reviewCountLbl: 'words',
@@ -1387,12 +1440,17 @@
         shadowMicPrompt: 'Repeat aloud right after listening',
         shadowPh: 'Recognized speech appears here...',
         restartExamBtn: 'Reset',
-        examWrittenTitle: '✍️ Written Test', examVoiceTitle: '🎙️ Speaking Test',
-        examWSection: 'Part 1: Written Exam', examVSection: 'Part 2: Speaking Exam',
+        examMCQTitle: '🔢 Multiple Choice', examWTitle: '✍️ Written', examVTitle: '🎙️ Speaking',
+        examMCQSection: 'Part 1: Multiple Choice',
+        examWSection: 'Part 2: Written Exam', examVSection: 'Part 3: Speaking Exam',
         examWPh: 'Write the full Spanish translation...',
-        examWSubmit: 'Check Written Answer',
+        examWSubmit: 'Confirm',
         examVMic: '🎙️ Speak', examVPh: 'Or use 🎙️ dictation on your keyboard...',
-        examUnlockTitle: '🔓 Congratulations! New Level Unlocked!',
+        examUnlockTitle: '🔓 Level Passed!',
+        examResultsHeading: 'Exam Results',
+        examResultMCQ: 'Multiple Choice', examResultW: 'Written', examResultV: 'Speaking',
+        examResultTotal: 'Overall Average (3 Exams)',
+        examResultsRestartBtn: 'Try Again',
         logicModeBuilder: '⚡ Verbs & Tenses', logicModeGuides: '⚖️ Ser / Estar', logicModePron: '🔤 Pronunciation',
         logicHeading: 'Grammar Pattern Builder',
         logicSub: 'Choose a verb, subject, tense, and form — then listen and speak it aloud.',
@@ -1503,13 +1561,21 @@
         ['#shadowMicStatus', 'shadowMicPrompt'],
         ['#shadowCheckBtn', 'checkBtn'],
         ['#restartExamBtn', 'restartExamBtn'],
-        ['#examWrittenBoxTitle', 'examWrittenTitle'],
-        ['#examVoiceBoxTitle', 'examVoiceTitle'],
+        ['#examMCQBoxTitle', 'examMCQTitle'],
+        ['#examWBoxTitle', 'examWTitle'],
+        ['#examVBoxTitle', 'examVTitle'],
+        ['#examMCQSectionTitle', 'examMCQSection'],
         ['#examWSectionTitle', 'examWSection'],
         ['#examVSectionTitle', 'examVSection'],
         ['#examWSubmitBtn', 'examWSubmit'],
         ['#examVMicBtn', 'examVMic'],
         ['#examVCheckBtn', 'checkBtn'],
+        ['#examResultsHeading', 'examResultsHeading'],
+        ['#examResultsRestartBtn', 'examResultsRestartBtn'],
+        ['#examResultMCLabel', 'examResultMCQ'],
+        ['#examResultWLabel', 'examResultW'],
+        ['#examResultVLabel', 'examResultV'],
+        ['#examResultTotalLabel', 'examResultTotal'],
         ['#examUnlockHeading', 'examUnlockTitle'],
         ['#logicModeBuilderBtn', 'logicModeBuilder'],
         ['#logicModeGuidesBtn', 'logicModeGuides'],
@@ -1937,10 +2003,15 @@
         cardProgress: state.cardProgress,
         customCards: state.customCards,
         unlockedIdx: state.unlockedIdx,
-        examWPassed: state.examWPassed,
-        examVPassed: state.examVPassed,
+        examPhase: state.examPhase,
+        examMCQIdx: state.examMCQIdx,
+        examMCQCorrect: state.examMCQCorrect,
+        examBuiltForLvl: state.examBuiltForLvl,
         examWPoolIdx: state.examWPoolIdx,
+        examWCorrect: state.examWCorrect,
         examVPoolIdx: state.examVPoolIdx,
+        examVCorrect: state.examVCorrect,
+        examResults: state.examResults,
         listenedPodcasts: state.listenedPodcasts,
         reviewedWords: state.reviewedWords,
         reviewStep: state.reviewStep,
@@ -1974,10 +2045,15 @@
         ? p.customCards.filter(c => c && typeof c.es === 'string' && c.id)
         : [];
       if (Number.isInteger(p.unlockedIdx)) state.unlockedIdx = Math.max(0, Math.min(LEVELS.length - 1, p.unlockedIdx));
-      if (Number.isInteger(p.examWPassed)) state.examWPassed = Math.max(0, p.examWPassed);
-      if (Number.isInteger(p.examVPassed)) state.examVPassed = Math.max(0, p.examVPassed);
+      if (Number.isInteger(p.examMCQIdx)) state.examMCQIdx = Math.max(0, p.examMCQIdx);
+      if (Number.isInteger(p.examMCQCorrect)) state.examMCQCorrect = Math.max(0, p.examMCQCorrect);
+      if (typeof p.examBuiltForLvl === 'string' && LEVELS.includes(p.examBuiltForLvl)) state.examBuiltForLvl = p.examBuiltForLvl;
       if (Number.isInteger(p.examWPoolIdx)) state.examWPoolIdx = Math.max(0, p.examWPoolIdx);
+      if (Number.isInteger(p.examWCorrect)) state.examWCorrect = Math.max(0, p.examWCorrect);
       if (Number.isInteger(p.examVPoolIdx)) state.examVPoolIdx = Math.max(0, p.examVPoolIdx);
+      if (Number.isInteger(p.examVCorrect)) state.examVCorrect = Math.max(0, p.examVCorrect);
+      if (p.examPhase === 'mcq' || p.examPhase === 'written' || p.examPhase === 'voice' || p.examPhase === 'results') state.examPhase = p.examPhase;
+      if (p.examResults && typeof p.examResults === 'object') state.examResults = p.examResults;
       if (Array.isArray(p.listenedPodcasts)) state.listenedPodcasts = p.listenedPodcasts.filter(id => typeof id === 'string');
       if (Array.isArray(p.reviewedWords)) state.reviewedWords = p.reviewedWords.filter(id => typeof id === 'string');
       state.reviewStep = p.reviewStep === 1 ? 1 : 0;
@@ -2002,12 +2078,11 @@
       state.unlockedIdx = 0;
       state.selectedLevel = 'Kümülatif';
       state.currentIdx = 0;
-      state.examWPassed = 0;
-      state.examVPassed = 0;
-      state.examWPool = null;
-      state.examVPool = null;
-      state.examWPoolIdx = 0;
-      state.examVPoolIdx = 0;
+      state.examMCQPool = null; state.examWPool = null; state.examVPool = null;
+      state.examMCQIdx = 0; state.examWPoolIdx = 0; state.examVPoolIdx = 0;
+      state.examMCQCorrect = 0; state.examWCorrect = 0; state.examVCorrect = 0;
+      state.examPhase = 'mcq';
+      state.examResults = null;
       state.examBuiltForLvl = null;
       state.listenedPodcasts = [];
       state.reviewedWords = [];
@@ -2749,21 +2824,180 @@
       return arr;
     }
 
-    // Builds a shuffled mixed pool drawn from the current level and all lower levels
-    // that have an exam (e.g. C1 has none, so it falls back to A0–B2).
-    function buildExamPool(curLvl) {
+    // Builds three shuffled pools (MCQ → written → voice) from cards at the
+    // current level and all lower levels. Fresh shuffle each attempt = no rote
+    // memorization. Written and voice use different question formats so they
+    // are never the same question.
+    function buildExamPools(curLvl) {
       const upto = LEVELS.indexOf(curLvl);
-      const levels = upto >= 0 ? LEVELS.slice(0, upto + 1).filter(l => EXAMS[l]) : [];
-      const wPool = [], vPool = [];
-      levels.forEach(l => {
-        (EXAMS[l].written || []).forEach(q => wPool.push({ lvl: l, q }));
-        (EXAMS[l].voice || []).forEach(q => vPool.push({ lvl: l, q }));
+      const levels = upto >= 0 ? LEVELS.slice(0, upto + 1) : [];
+      const cards = levels.flatMap(l => (C.CARDS || []).filter(c => c.level === l));
+      if (cards.length === 0) return;
+
+      // ----- MCQ: 50 questions (Spanish → pick correct Turkish meaning) -----
+      const mcqCount = Math.min(50, cards.length);
+      const mcqCards = shuffle([...cards]).slice(0, mcqCount);
+      const mcqPool = mcqCards.map(c => {
+        const correct = c.tr;
+        const distractors = shuffle(cards.filter(x => x.id !== c.id && x.tr !== correct))
+          .slice(0, 3)
+          .map(x => x.tr);
+        const options = shuffle([correct, ...distractors]);
+        return { id: c.id, es: c.es, tr: correct, options, correctIndex: options.indexOf(correct) };
       });
+
+      // ----- Written: up to 100 (translate / fill-in-the-blank / incomplete) -----
+      const wCount = Math.min(100, cards.length);
+      const wCards = shuffle([...cards]).slice(0, wCount);
+      const wPool = wCards.map((c, i) => {
+        const type = i % 3 === 0 ? 'fillblank' : i % 3 === 1 ? 'incomplete' : 'translate';
+        const words = c.es.split(/\s+/).filter(Boolean);
+        let prompt, target;
+        if (type === 'translate') {
+          prompt = c.tr; target = c.es;
+        } else if (type === 'fillblank') {
+          const bi = Math.floor(Math.random() * words.length);
+          const blanked = [...words]; blanked[bi] = '____';
+          prompt = c.tr + '  →  ' + blanked.join(' ');
+          target = c.es;
+        } else {
+          const cut = Math.max(1, Math.floor(words.length / 2));
+          prompt = c.tr + '  →  ' + words.slice(0, cut).join(' ') + ' …';
+          target = c.es;
+        }
+        return { id: c.id, prompt, target, type };
+      });
+
+      // ----- Voice: up to 100 (speak the Spanish sentence aloud) -----
+      const vCount = Math.min(100, cards.length);
+      const vCards = shuffle([...cards]).slice(0, vCount);
+      const vPool = vCards.map(c => ({
+        id: c.id, es: c.es,
+        kw: (c.keywords || []).slice(0, 6),
+        tr: c.tr, en: c.en
+      }));
+
+      shuffle(mcqPool);
       shuffle(wPool);
       shuffle(vPool);
+
+      state.examMCQPool = mcqPool;
       state.examWPool = wPool;
       state.examVPool = vPool;
       state.examBuiltForLvl = curLvl;
+      // Indices / phase / results are reset by renderExam only on a genuinely new attempt.
+    }
+
+    function renderMCQQuestion() {
+      const pool = state.examMCQPool;
+      const idx = state.examMCQIdx;
+      const q = pool[idx];
+      const total = pool.length;
+      document.getElementById('examMCQIndex').textContent = `${isEn() ? 'Question ' : 'Soru '}${idx + 1} / ${total}`;
+      document.getElementById('examMCQPrompt').textContent = q.es;
+      document.getElementById('examMCQFeedback').classList.add('hidden');
+      const opts = document.getElementById('examMCQOptions');
+      opts.replaceChildren();
+      q.options.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-3 py-2.5 rounded-xl border border-slate-700 text-sm text-left';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          const correct = oi === q.correctIndex;
+          if (correct) state.examMCQCorrect += 1;
+          btn.className = correct
+            ? 'px-3 py-2.5 rounded-xl border border-emerald-500 bg-emerald-500/20 txt-emerald text-sm text-left font-bold'
+            : 'px-3 py-2.5 rounded-xl border border-rose-500 bg-rose-500/20 txt-rose text-sm text-left font-bold';
+          [...opts.children].forEach(b => { b.disabled = true; });
+          state.examMCQIdx += 1;
+          saveState();
+          setTimeout(() => advanceExamPhase(), 700);
+        });
+        opts.appendChild(btn);
+      });
+    }
+
+    function renderWrittenQuestion() {
+      const pool = state.examWPool;
+      const idx = state.examWPoolIdx;
+      const q = pool[idx];
+      const total = pool.length;
+      document.getElementById('examWIndex').textContent = `${isEn() ? 'Question ' : 'Soru '}${idx + 1} / ${total}`;
+      document.getElementById('examWPrompt').textContent = q.prompt;
+      document.getElementById('examWInput').value = '';
+      document.getElementById('examWFeedback').classList.add('hidden');
+      document.getElementById('examWInput').disabled = false;
+      document.getElementById('examWSubmitBtn').disabled = false;
+    }
+
+    function renderVoiceQuestion() {
+      const pool = state.examVPool;
+      const idx = state.examVPoolIdx;
+      const q = pool[idx];
+      const total = pool.length;
+      document.getElementById('examVIndex').textContent = `${isEn() ? 'Sentence ' : 'Cümle '}${idx + 1} / ${total}`;
+      document.getElementById('examVPrompt').textContent = q.es;
+      document.getElementById('examVInput').value = '';
+      document.getElementById('examVFeedback').classList.add('hidden');
+      document.getElementById('examVInput').disabled = false;
+      document.getElementById('examVCheckBtn').disabled = false;
+    }
+
+    function renderExamResults() {
+      const curLvl = LEVELS[state.unlockedIdx];
+      const nextLvl = LEVELS[state.unlockedIdx + 1];
+      const mcqTotal = state.examMCQPool.length;
+      const wTotal = state.examWPool.length;
+      const vTotal = state.examVPool.length;
+      const mcqAvg = mcqTotal ? Math.round((state.examMCQCorrect / mcqTotal) * 100) : 0;
+      const wAvg = wTotal ? Math.round((state.examWCorrect / wTotal) * 100) : 0;
+      const vAvg = vTotal ? Math.round((state.examVCorrect / vTotal) * 100) : 0;
+      const totalAvg = Math.round((mcqAvg + wAvg + vAvg) / 3);
+      const passed = totalAvg >= 85;
+
+      state.examResults = { mcqAvg, wAvg, vAvg, totalAvg, passed };
+
+      document.getElementById('examResultMCQ').textContent = `%${mcqAvg}`;
+      document.getElementById('examResultW').textContent = `%${wAvg}`;
+      document.getElementById('examResultV').textContent = `%${vAvg}`;
+      document.getElementById('examResultTotal').textContent = `%${totalAvg}`;
+
+      const passMsg = passed
+        ? (isEn() ? `🎉 Passed! General average %${totalAvg} ≥ 85 — next level unlocked.` : `🎉 Geçti! Genel ortalama %${totalAvg} ≥ 85 — sonraki seviye açıldı.`)
+        : (isEn() ? `Not passed. General average %${totalAvg} < 85. Retry to advance.` : `Geçilemedi. Genel ortalama %${totalAvg} < 85. İlerlemek için yeniden dene.`);
+      document.getElementById('examResultPass').textContent = passMsg;
+
+      document.getElementById('examResultsPanel').classList.remove('hidden');
+
+      if (passed && state.unlockedIdx < LEVELS.length - 1) {
+        state.unlockedIdx += 1;
+        state.examMCQPool = null; state.examWPool = null; state.examVPool = null;
+        state.examBuiltForLvl = null;
+        state.selectedLevel = 'Kümülatif';
+        document.getElementById('examResultBanner').classList.remove('hidden');
+        document.getElementById('examUnlockHeading').textContent = ui('examUnlockTitle');
+        document.getElementById('examUnlockText').textContent = nextLvl
+          ? (isEn() ? `${curLvl} passed! ${nextLvl} unlocked.` : `${curLvl} geçildi! ${nextLvl} açıldı.`)
+          : (isEn() ? 'All levels complete!' : 'Tüm seviyeler tamamlandı!');
+        saveState();
+        showToast(isEn()
+          ? `🔓 Congratulations! ${nextLvl} unlocked!`
+          : `🔓 Tebrikler! ${nextLvl} açıldı!`);
+      }
+      saveState();
+    }
+
+    function advanceExamPhase() {
+      if (state.examPhase === 'mcq') {
+        state.examPhase = 'written';
+      } else if (state.examPhase === 'written') {
+        state.examPhase = 'voice';
+      } else if (state.examPhase === 'voice') {
+        state.examPhase = 'results';
+      }
+      saveState();
+      renderExam();
     }
 
     function renderExam() {
@@ -2771,63 +3005,60 @@
       const nextLvl = LEVELS[state.unlockedIdx + 1];
       document.getElementById('examTitle').textContent = `${curLvl}${isEn() ? ' Final Exam' : ' Final Sınavı'}`;
       document.getElementById('examSubtitle').textContent = nextLvl
-        ? (isEn() ? `Pass both written and speaking exams to unlock ${nextLvl}.` : `${nextLvl} kilidini açmak için Yazılı ve Sesli testleri %100 geçmelisin.`)
+        ? (isEn() ? `Complete 3 exam parts (MCQ → Written → Speaking) to unlock ${nextLvl}.` : `${nextLvl} kilidini açmak için 3 sınav bölümünü tamamlayın (Çoktan Seçmeli → Yazılı → Sesli).`)
         : (isEn() ? 'You completed every level!' : 'Tüm seviyeleri tamamladın!');
-      if (!state.examWPool || state.examBuiltForLvl !== curLvl) {
-        buildExamPool(curLvl);
-        state.examWPoolIdx = 0;
-        state.examVPoolIdx = 0;
-      }
-      const wPool = state.examWPool, vPool = state.examVPool;
-      const wTotal = wPool.length, vTotal = vPool.length;
-      state.examWPassed = Math.min(state.examWPassed, wTotal);
-      state.examVPassed = Math.min(state.examVPassed, vTotal);
-      document.getElementById('examWrittenStatusText').textContent = `${state.examWPassed} / ${wTotal} ${isEn() ? 'Completed' : 'Tamamlandı'}`;
-      document.getElementById('examVoiceStatusText').textContent = `${state.examVPassed} / ${vTotal} ${isEn() ? 'Completed' : 'Tamamlandı'}`;
-      const wDone = state.examWPassed >= wTotal, vDone = state.examVPassed >= vTotal;
-      document.getElementById('examWrittenPanel').classList.toggle('hidden', wDone);
-      document.getElementById('examVoicePanel').classList.toggle('hidden', vDone);
-      if (!wDone) {
-        document.getElementById('examWIndex').textContent = `${isEn() ? 'Question ' : 'Soru '}${state.examWPoolIdx + 1} / ${wTotal}`;
-        document.getElementById('examWPrompt').textContent = bi(wPool[state.examWPoolIdx].q, 'mean');
-        document.getElementById('examWInput').value = '';
-      }
-      if (!vDone) {
-        document.getElementById('examVIndex').textContent = `${isEn() ? 'Sentence ' : 'Cümle '}${state.examVPoolIdx + 1} / ${vTotal}`;
-        document.getElementById('examVPrompt').textContent = bi(vPool[state.examVPoolIdx].q, 'mean');
-        document.getElementById('examVInput').value = '';
-      }
-      const banner = document.getElementById('examUnlockBanner');
-      if (wDone && vDone) {
-        banner.classList.remove('hidden');
-        document.getElementById('examUnlockText').textContent = nextLvl
-          ? (isEn() ? `${curLvl} passed! ${nextLvl} unlocked.` : `${curLvl} geçildi! ${nextLvl} açıldı.`)
-          : (isEn() ? 'A0–B2 complete!' : 'A0–B2 tamamlandı!');
-      } else {
-        banner.classList.add('hidden');
-      }
-    }
 
-    function checkLevelUnlock() {
-      const wTotal = state.examWPool ? state.examWPool.length : 0;
-      const vTotal = state.examVPool ? state.examVPool.length : 0;
-      if (state.examWPassed >= wTotal && state.examVPassed >= vTotal) {
-        if (state.unlockedIdx < LEVELS.length - 1) {
-          state.unlockedIdx += 1;
-          state.examWPoolIdx = 0; state.examWPassed = 0; state.examVPoolIdx = 0; state.examVPassed = 0;
-          state.examWPool = null; state.examVPool = null; state.examBuiltForLvl = null;
-          state.selectedLevel = 'Kümülatif';
-          document.getElementById('examWFeedback').classList.add('hidden');
-          document.getElementById('examVFeedback').classList.add('hidden');
-          saveState();
-          showToast(isEn()
-            ? `🔓 Congratulations! ${LEVELS[state.unlockedIdx]} unlocked!`
-            : `🔓 Tebrikler! ${LEVELS[state.unlockedIdx]} açıldı!`);
-          renderAll();
-        } else {
-          saveState();
-          renderExam();
-        }
+      ['examMCQPanel', 'examWrittenPanel', 'examVoicePanel', 'examResultsPanel'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('examResultBanner').classList.add('hidden');
+
+      // Build pools for a new attempt / level change
+      const levelChanged = state.examBuiltForLvl !== curLvl;
+      if (!state.examMCQPool || !state.examWPool || !state.examVPool || levelChanged) {
+        buildExamPools(curLvl);
+      }
+      // Reset indices only on a genuinely new attempt (fresh level or no phase yet)
+      if (levelChanged || !state.examPhase) {
+        state.examMCQIdx = 0; state.examWPoolIdx = 0; state.examVPoolIdx = 0;
+        state.examMCQCorrect = 0; state.examWCorrect = 0; state.examVCorrect = 0;
+        state.examPhase = 'mcq';
+        state.examResults = null;
+      }
+
+      const phase = state.examPhase || 'mcq';
+      document.getElementById('examPhaseText').textContent = phase === 'mcq'
+        ? (isEn() ? 'Part 1: Multiple Choice' : 'Faz 1: Çoktan Seçmeli')
+        : phase === 'written'
+          ? (isEn() ? 'Part 2: Written Exam' : 'Faz 2: Yazılı Sınav')
+          : phase === 'voice'
+            ? (isEn() ? 'Part 3: Speaking Exam' : 'Faz 3: Sesli Sınav')
+            : (isEn() ? 'Results' : 'Sonuçlar');
+
+      const mcqTotal = state.examMCQPool.length;
+      const wTotal = state.examWPool.length;
+      const vTotal = state.examVPool.length;
+      const mcqDone = state.examMCQIdx >= mcqTotal;
+      const wDone = state.examWPoolIdx >= wTotal;
+      const vDone = state.examVPoolIdx >= vTotal;
+      document.getElementById('examMCQStatusText').textContent = `${mcqDone ? mcqTotal : Math.min(state.examMCQIdx + 1, mcqTotal)} / ${mcqTotal}`;
+      document.getElementById('examWStatusText').textContent = `${wDone ? wTotal : Math.min(state.examWPoolIdx + 1, wTotal)} / ${wTotal}`;
+      document.getElementById('examVStatusText').textContent = `${vDone ? vTotal : Math.min(state.examVPoolIdx + 1, vTotal)} / ${vTotal}`;
+
+      if (phase === 'results') {
+        renderExamResults();
+        return;
+      }
+
+      if (phase === 'mcq') {
+        document.getElementById('examMCQPanel').classList.remove('hidden');
+        renderMCQQuestion();
+      } else if (phase === 'written') {
+        document.getElementById('examWrittenPanel').classList.remove('hidden');
+        renderWrittenQuestion();
+      } else if (phase === 'voice') {
+        document.getElementById('examVoicePanel').classList.remove('hidden');
+        renderVoiceQuestion();
       }
     }
 
@@ -3620,47 +3851,56 @@
       }
     });
 
-    // Exam Listeners
+    // Exam Listeners — phased MCQ → written → voice → results
     document.getElementById('restartExamBtn').addEventListener('click', () => {
-      state.examWPoolIdx = 0; state.examWPassed = 0; state.examVPoolIdx = 0; state.examVPassed = 0;
-      state.examWPool = null; state.examVPool = null; state.examBuiltForLvl = null;
+      state.examMCQPool = null; state.examWPool = null; state.examVPool = null;
+      state.examBuiltForLvl = null;
+      state.examMCQIdx = 0; state.examWPoolIdx = 0; state.examVPoolIdx = 0;
+      state.examMCQCorrect = 0; state.examWCorrect = 0; state.examVCorrect = 0;
+      state.examPhase = 'mcq';
+      state.examResults = null;
+      document.getElementById('examMCQFeedback').classList.add('hidden');
       document.getElementById('examWFeedback').classList.add('hidden');
       document.getElementById('examVFeedback').classList.add('hidden');
+      document.getElementById('examResultBanner').classList.add('hidden');
       saveState();
       renderExam();
     });
+    document.getElementById('examResultsRestartBtn').addEventListener('click', () => {
+      document.getElementById('restartExamBtn').click();
+    });
     document.getElementById('examWListenBtn').addEventListener('click', () => {
-      const curLvl = LEVELS[state.unlockedIdx];
-      if (!state.examWPool || state.examBuiltForLvl !== curLvl) { buildExamPool(curLvl); state.examWPoolIdx = 0; state.examVPoolIdx = 0; }
       const item = state.examWPool && state.examWPool[state.examWPoolIdx];
-      if (item) speakSpanish(item.q.es);
+      if (item) speakSpanish(item.target);
     });
     document.getElementById('examWSubmitBtn').addEventListener('click', () => {
-      const curLvl = LEVELS[state.unlockedIdx];
-      if (!state.examWPool || state.examBuiltForLvl !== curLvl) { buildExamPool(curLvl); state.examWPoolIdx = 0; state.examVPoolIdx = 0; }
       const item = state.examWPool && state.examWPool[state.examWPoolIdx];
       if (!item) return;
-      const q = item.q;
       const fb = document.getElementById('examWFeedback');
       fb.classList.remove('hidden');
       const userNorm = normalizeText(document.getElementById('examWInput').value);
-      const validSet = new Set([normalizeText(q.es), ...(q.accept || []).map(normalizeText)]);
-      if (userNorm && validSet.has(userNorm)) {
+      const targetNorm = normalizeText(item.target);
+      const passed = userNorm && userNorm === targetNorm;
+      if (passed) {
+        state.examWCorrect += 1;
         fb.className = 'rounded-xl p-3 text-xs font-semibold fb-ok';
         fb.textContent = isEn() ? '✅ Correct!' : '✅ Doğru!';
-        state.examWPassed += 1;
-        if (state.examWPoolIdx < state.examWPool.length - 1) state.examWPoolIdx += 1;
-        logDailyAction('reviews');
-        saveState();
-        renderCoachAndHeader();
-        renderExam();
-        checkLevelUnlock();
       } else {
+        // No correction on wrong answers: just mark and move on
         fb.className = 'rounded-xl p-3 text-xs font-semibold fb-err';
-        fb.textContent = `${isEn() ? '❌ Not an exact match. Correct answer: ' : '❌ Tam eşleşmedi. Doğrusu: '}${q.es}`;
+        fb.textContent = isEn() ? '❌ Incorrect.' : '❌ Yanlış.';
       }
+      document.getElementById('examWInput').disabled = true;
+      document.getElementById('examWSubmitBtn').disabled = true;
+      logDailyAction('reviews');
+      state.examWPoolIdx += 1;
+      saveState();
+      renderCoachAndHeader();
+      setTimeout(() => advanceExamPhase(), 700);
     });
     document.getElementById('examVMicBtn').addEventListener('click', () => {
+      const item = state.examVPool && state.examVPool[state.examVPoolIdx];
+      if (!item) return;
       startVoiceRecognition(
         live => { document.getElementById('examVInput').value = live; },
         finalTxt => { document.getElementById('examVInput').value = finalTxt; document.getElementById('examVCheckBtn').click(); },
@@ -3668,20 +3908,34 @@
       );
     });
     document.getElementById('examVCheckBtn').addEventListener('click', () => {
-      const curLvl = LEVELS[state.unlockedIdx];
-      if (!state.examVPool || state.examBuiltForLvl !== curLvl) { buildExamPool(curLvl); state.examWPoolIdx = 0; state.examVPoolIdx = 0; }
       const item = state.examVPool && state.examVPool[state.examVPoolIdx];
       if (!item) return;
-      const vq = item.q;
-      if (evaluateSpeech(document.getElementById('examVInput').value, vq.es, vq.kw, document.getElementById('examVFeedback'), 85)) {
-        state.examVPassed += 1;
-        if (state.examVPoolIdx < state.examVPool.length - 1) state.examVPoolIdx += 1;
-        logDailyAction('speaks');
-        saveState();
-        renderCoachAndHeader();
-        renderExam();
-        checkLevelUnlock();
+      const fb = document.getElementById('examVFeedback');
+      fb.classList.remove('hidden');
+      // 85% threshold, no correction on wrong answers — evaluateSpeech without resultEl
+      const spoken = document.getElementById('examVInput').value;
+      const spokenNorm = stripDiacritics(normalizeText(spoken));
+      const targetNorm = stripDiacritics(normalizeText(item.es));
+      const kw = (item.kw || []).map(k => stripDiacritics(normalizeText(k))).filter(Boolean);
+      const spokenWords = new Set(spokenNorm.split(' ').filter(Boolean));
+      const matched = kw.filter(k => spokenNorm.includes(k));
+      const score = kw.length ? Math.round((matched.length / kw.length) * 100) : (spokenNorm === targetNorm ? 100 : 0);
+      const passed = spokenNorm === targetNorm || score >= 85;
+      if (passed) {
+        state.examVCorrect += 1;
+        fb.className = 'rounded-xl p-3 text-xs font-semibold fb-ok';
+        fb.textContent = isEn() ? `✅ Correct! (%${score})` : `✅ Doğru! (%${score})`;
+      } else {
+        fb.className = 'rounded-xl p-3 text-xs font-semibold fb-err';
+        fb.textContent = isEn() ? `❌ Incorrect. (%${score})` : `❌ Yanlış. (%${score})`;
       }
+      document.getElementById('examVInput').disabled = true;
+      document.getElementById('examVCheckBtn').disabled = true;
+      logDailyAction('speaks');
+      state.examVPoolIdx += 1;
+      saveState();
+      renderCoachAndHeader();
+      setTimeout(() => advanceExamPhase(), 700);
     });
 
     // Logic Studio Listeners
