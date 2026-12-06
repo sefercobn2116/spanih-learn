@@ -10,7 +10,7 @@
 ## Tech Stack
 
 - **HTML/JS:** Vanilla JavaScript, single-file PWA (`index.html` + `curriculum.js`)
-- **Styling:** Tailwind CSS v3.4.17 (built into `app.css` from `tailwind.input.css`)
+- **Styling:** Tailwind CSS v3.4.17 (built into `app.css` from `tailwind.input.css`) + dark 3D immersive design system in `<style>` block of `index.html` (animated mesh background, 3D flip cards, glass surfaces, papel picado drift, entrance animation)
 - **Speech:** Web Speech API (`speechSynthesis` + `SpeechRecognition`/`webkitSpeechRecognition`)
 - **Persistence:** `localStorage` (schemaVersion 2); optional Supabase sync via `supabase-config.js` (gitignored, never committed)
 - **PWA:** Service Worker (`sw.js`), manifest (`manifest.webmanifest`), icon (`pwa-icon.svg`)

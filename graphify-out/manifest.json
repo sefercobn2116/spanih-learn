@@ -1,8 +1,8 @@
 {
   "app.css": {
-    "mtime": 1796518031.4049509,
-    "seen": 1796518032.8072329,
-    "ast_hash": "631877a686ee43f4a5a1858f9ed19dec",
+    "mtime": 1796519907.6239376,
+    "seen": 1796519909.1081593,
+    "ast_hash": "828d58c573b6beaf9ac77a558eb2539c",
     "semantic_hash": ""
   },
   "curriculum.js": {
@@ -18,9 +18,9 @@
     "semantic_hash": "6d5ed0ecb49fe14ff79026273c1103d3"
   },
   "sw.js": {
-    "mtime": 1796519113.9312043,
-    "seen": 1796519115.585416,
-    "ast_hash": "841400ee91113264b8b088a28e74cb92",
+    "mtime": 1796519551.1597912,
+    "seen": 1796519552.7041447,
+    "ast_hash": "0cf030cffd830d66a0ce9a5b327bf380",
     "semantic_hash": ""
   },
   "tailwind.input.css": {
@@ -37,15 +37,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796518904.973907,
-    "seen": 1796518906.4521348,
-    "ast_hash": "4028989f9c1f7a3ee608c4d8991d5b7d",
+    "mtime": 1796520575.629025,
+    "seen": 1796520579.4597838,
+    "ast_hash": "e57bd3b468c553336ab7f35478975773",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796519106.6053123,
-    "seen": 1796519108.336437,
-    "ast_hash": "ebdc11fe7634b909be3ed030c4cab0e3",
+    "mtime": 1796520507.8472757,
+    "seen": 1796520509.4841597,
+    "ast_hash": "d085d78a3d7bc2d89ca196182498df2f",
     "semantic_hash": ""
   },
   "pwa-icon.svg": {
@@ -127,27 +127,21 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796518887.6130395,
-    "seen": 1796518889.2972772,
-    "ast_hash": "19a06dec32a3ce4a0c134d881929661c",
-    "semantic_hash": ""
-  },
-  "tmp_analyze_curriculum.js": {
-    "mtime": 1796518849.3434992,
-    "seen": 1796518850.8793566,
-    "ast_hash": "709ba35782fda9b2f39db495de7790db",
-    "semantic_hash": ""
-  },
-  "tmp_check2.js": {
-    "mtime": 1796519029.5216086,
-    "seen": 1796519030.9359403,
-    "ast_hash": "3d366228119c31139cea30f94135057d",
+    "mtime": 1796520556.9523487,
+    "seen": 1796520560.7897844,
+    "ast_hash": "52516d5d96f564c224b3613e1c3e6abf",
     "semantic_hash": ""
   },
   ".claude/skills/superdesign/SKILL.md": {
     "mtime": 1796519097.1221123,
     "seen": 1796519108.336437,
     "ast_hash": "ccb857d691c6c2ff6d8c8803c7dfb203",
+    "semantic_hash": ""
+  },
+  "C\uf03aUserssefercDocumentsGitHubspanih-learnespanol-mockup.html": {
+    "mtime": 1796519558.6090324,
+    "seen": 1796519620.8653946,
+    "ast_hash": "369f3460da1fb1f974f90702fbec4dae",
     "semantic_hash": ""
   }
 }

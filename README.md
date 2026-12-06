@@ -56,6 +56,20 @@ Her seviyenin final sınavı üç fazdan oluşur ve sırayla (bir soru alla bir)
 
 Soru havuzu mevcut seviyenin **ve tüm alt seviyelerinin** sınavlarından kümülatif olarak oluşturulur, her denemede yeniden karıştırılır (ezberleme önlenir). Geçiş kuralı: 3 sınavın ortalaması **≥ %85** → sonraki seviye açılır. Sonuçlar ve puanlar `localStorage`’da (schemaVersion 2) saklanır; Supabase eşleştirilirse bulutta da senkronize olur.
 
+## 3D Immersive Design
+
+The app features a dark, immersive 3D design system built directly into `index.html` (no external UI framework):
+
+- **Animated mesh background** — 5 drifting gradient orbs in brand colors (indigo, teal, rose, amber, emerald) that move continuously behind the content
+- **Papel picado drift** — animated Mexican flag-style banners in the header that float gently
+- **3D flip cards** — flashcards with `preserve-3d` perspective and smooth rotation on tap
+- **Glass surfaces** — backdrop-blurred panels with subtle borders and depth shadows
+- **Entrance animation** — app shell scales up on first load
+- **3D score cards** — exam result cards with `rotateX`/`rotateY` tilt on hover
+- **Voice pulse animation** — recording state indicated by expanding ripple effect
+
+All 6 tabs (Review/Cards/Conversation/Exam/Logic/Podcast), the 3-phase exam, SRS, roleplay, shadowing, and TR/EN i18n are unchanged — only the visual layer was redesigned.
+
 ## Data and privacy
 
 The public app has no admin page or browser-side GitHub write capability. App content is maintained through authenticated repository commits and published by GitHub Actions. Supabase Auth handles account credentials; the browser only receives the project URL and publishable/anon key. Row Level Security restricts progress records to their owner.
