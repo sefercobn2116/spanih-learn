@@ -28,7 +28,9 @@
 | `supabase-schema.sql` | Supabase table + RLS policies for `user_progress` |
 | `manifest.webmanifest` / `pwa-icon.svg` | PWA manifest and icon |
 | `tests/plan-check.js` | Node smoke harness for `curriculum.js` structure |
-| `docs/` | Specs, plans, graphify output |
+| `scripts/integrate-veriseti.js` | Integrates `veri_setleri/*.md` data sets into `curriculum.js` (C1 level, new topics, `ds1_*`/`ds2_*` cards) |
+| `veri_setleri/` | Two Turkish markdown data sets: `i_spanyolca_a0_c1_...` (A0–C1 frequency) and `sokak_i_spanyolcas_...` (street Spanish/jerga/flirting) |
+| `docs/` | Specs, plans, graphify output (`docs/superpowers/specs/`, `docs/superpowers/plans/`, `graphify-out/`) |
 
 ## Development Commands
 
@@ -69,12 +71,19 @@ Before committing, run:
 - `"defaultMode": "auto"` — permissions auto-granted
 - `"skipDangerousModePermissionPrompt": true`
 - `"model": "sonnet"`
-- No hooks currently defined
+- Hooks: `PostToolUse` on `Write`/`Edit` to `index.html`, `curriculum.js`, `app.css` → runs `node tests/plan-check.js` + `python -m graphify update .` automatically
 
 ## Supabase (Optional Cloud Sync)
 
 `supabase-config.js` is **gitignored and must never be committed**. It is generated at deploy time from GitHub Secrets (`SUPABASE_URL`, `SUPABASE_ANON_KEY`). For local dev, copy `supabase-config.example.js` to `supabase-config.js` and fill in your values. Without it, the app works on `localStorage` only.
 
-## Memory
+## Documentation & Memory (This Agent)
 
-Session memory lives in `.claude/projects/c--Users-seferc-Documents-GitHub-spanih-learn/memory/` with `MEMORY.md` as index. The `remember` plugin is enabled but has not completed a save yet (see `remember:doctor` output).
+This project runs a 10-agent team; I am the **Documentation and Memory Agent**. I keep CLAUDE.md, README.md, MEMORY.md and session notes current, document what the other 9 agents do, and help make documentation decisions together with them. The two project agents defined in this repo are `graphify-architect` (reads `graphify-out/graph.json` before changes) and `spanish-app-builder` (UI, speech practice, Supabase features).
+
+Session memory lives in `.claude/projects/c--Users-seferc-Documents-GitHub-spanih-learn/memory/` with `MEMORY.md` as index. The `remember` plugin is enabled but has not completed a save yet (`remember:doctor` reports a server-side summarize 410; session notes are therefore written manually to MEMORY.md).
+
+**Rules after every structural change:**
+1. Update `CLAUDE.md` and `MEMORY.md` (and README.md if user-facing behavior changes).
+2. Run `python -m graphify update .` to keep `graphify-out/graph.json` current (AST-only, no API cost).
+3. Cross-check the graph before grepping/browsing source; use `graphify def/callers/callees/query` for scoped lookups.

@@ -17,6 +17,25 @@ The deployment workflow builds the Tailwind stylesheet locally and publishes it 
 
 This project and its Pages site are public. Never commit a Supabase `service_role` key, personal study data, or any other secret.
 
+## Yerel Geliştirme / Local Development
+
+Proje tamamen statik dosyalardan oluşur — ayrı bir derleme adımı yok (`app.css` hariç, `tailwind.input.css`’den Tailwind v3.4.17 ile derlenir).
+
+```bash
+# Uygulamayı yerel olarak çalıştır
+python -m http.server 8000
+# http://localhost:8000 adresinde açın
+
+# curriculum.js yapı testi (tüm assertion'lar geçmeli)
+node tests/plan-check.js
+
+# graphify mimari haritasını yenile (her yapısal değişiklikten sonra)
+python -m graphify update .
+```
+
+- `supabase-config.js` asla commit edilmez; GitHub Actions’da `SUPABASE_URL` ve `SUPABASE_ANON_KEY` sırrıyla derleme anı `public/supabase-config.js` olarak üretilir. Yerel geliştirme için `supabase-config.example.js`’yi kopyalayın.
+- PWA offline kabuğu `sw.js`’de tanımlanır; uygulamayı en az bir kez online açtıktan sonra önbelleğe alınır.
+
 ## Use on iPhone
 
 - Allow microphone access in Safari when prompted. If live speech recognition is unavailable, use the iOS keyboard dictation button.
@@ -26,6 +45,16 @@ This project and its Pages site are public. Never commit a Supabase `service_rol
 - Once sync is configured, flashcard mastery, reviewed words, podcast markers, exam progress, unlocked levels and language preference are stored for the signed-in user and follow them across devices.
 - Without an account, progress is stored only in that browser on that device. If a cloud request fails, local changes remain on the device and an error is shown.
 - Sentence review checks that the sentence has at least four words and uses a target word; it does not claim to validate Spanish grammar.
+
+## Sınav Sistemi / Exam System
+
+Her seviyenin final sınavı üç fazdan oluşur ve sırayla (bir soru alla bir) geçilir:
+
+1. **Faz 1 — Çoktan Seçmeli (Multiple Choice):** 50 soru. İspança cümleden doğru Türkçe karşılığı 4 seçenekten seçmek. Her denemede karıştırılır.
+2. **Faz 2 — Yazılı (Written):** en fazla 100 soru. Tam çeviri, boşluk doldurma (`____`) ve eksik çeviri biçimleri döner; kullanıcı tam İspança cümlesini yazar. `accept` alternatifleri de kabul edilir.
+3. **Faz 3 — Sesli (Voice):** en fazla 100 soru. İspança cümleyi yüksek sesle okumak; Web Speech API ile %85 anahtar-kelime eşleşme eşiği.
+
+Soru havuzu mevcut seviyenin **ve tüm alt seviyelerinin** sınavlarından kümülatif olarak oluşturulur, her denemede yeniden karıştırılır (ezberleme önlenir). Geçiş kuralı: 3 sınavın ortalaması **≥ %85** → sonraki seviye açılır. Sonuçlar ve puanlar `localStorage`’da (schemaVersion 2) saklanır; Supabase eşleştirilirse bulutta da senkronize olur.
 
 ## Data and privacy
 
