@@ -43,9 +43,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796520507.8472757,
-    "seen": 1796520509.4841597,
-    "ast_hash": "d085d78a3d7bc2d89ca196182498df2f",
+    "mtime": 1796570560.0995128,
+    "seen": 1796570562.799277,
+    "ast_hash": "819db2f73b25d19be66945f2f7df60f3",
     "semantic_hash": ""
   },
   "pwa-icon.svg": {
@@ -136,12 +136,6 @@
     "mtime": 1796519097.1221123,
     "seen": 1796519108.336437,
     "ast_hash": "ccb857d691c6c2ff6d8c8803c7dfb203",
-    "semantic_hash": ""
-  },
-  "C\uf03aUserssefercDocumentsGitHubspanih-learnespanol-mockup.html": {
-    "mtime": 1796519558.6090324,
-    "seen": 1796519620.8653946,
-    "ast_hash": "369f3460da1fb1f974f90702fbec4dae",
     "semantic_hash": ""
   }
 }
