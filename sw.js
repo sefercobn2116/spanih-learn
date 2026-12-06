@@ -1,5 +1,5 @@
 const CACHE_NAME = 'espanol-b2-shell-v8';
-const APP_SHELL = ['./', './index.html', './curriculum.js', './app.css', './manifest.webmanifest', './pwa-icon.svg', './supabase-config.js'];
+const APP_SHELL = ['./', './index.html', './curriculum.js', './app.css', './manifest.webmanifest', './pwa-icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(

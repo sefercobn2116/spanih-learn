@@ -1520,7 +1520,7 @@
       const lang = isEn() ? 'En' : 'Tr';
       const alt = isEn() ? 'en' : 'tr';
       if (obj[`${field}${lang}`] !== undefined) return obj[`${field}${lang}`];
-      if (field === 'mean' || field === '') return obj[alt] || obj.tr || obj.en || '';
+      if (field === 'mean' || field === '') return lang === 'tr' ? (obj.tr || obj.en || '') : (obj.en || obj.tr || '');
       return obj[field] || '';
     }
 
